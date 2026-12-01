@@ -21,9 +21,9 @@ register: almost
 
 ## はじめに
 
-[Rustでテストフィクスチャーを別クレートに切り出したら自クレートの単体テストが壊れた](https://zenn.dev/ultimatile/articles/rust-test-fixtures-cfg-test-dev-dep)では、フィクスチャーをクレート内に`#[cfg(any(test, feature = "test-fixtures"))] pub mod`で置き、自クレートの統合テストからは自己dev-dependencyでfeatureを有効にする方法を紹介しました。この自己dev-dependencyはpathだけで指定するので、crates.ioに公開したパッケージからは消えます。そのため公開されたパッケージでは、この統合テストがビルドできません。それでも`cargo publish`は通ります。
+以前の記事[Rustでテストフィクスチャーを別クレートに切り出したら自クレートの単体テストが壊れた](https://zenn.dev/ultimatile/articles/rust-test-fixtures-cfg-test-dev-dep)では、フィクスチャーをクレート内に`#[cfg(any(test, feature = "test-fixtures"))] pub mod`で置き、自クレートの統合テストからは自己dev-dependencyでfeatureを有効にする方法を紹介しました。この自己dev-dependencyはpathだけで指定するので、crates.ioに公開したパッケージからは消えます。そのため公開されたパッケージでは、この統合テストがビルドできません。それでも`cargo publish`は通ります。
 
-公開しないフィクスチャー用クレートや、兄弟クレートのテスト専用featureをpathだけのdev-dependencyで使う場合も同じです。手元のワークスペースで公開済みの`.crate`を展開してビルドすると、libは通るのに、単体テスト・統合テスト・bench・exampleのテストが`unresolved import`（`E0432` / `E0433`）でコンパイルできませんでした。exampleの本体がこうしたdev-dependencyを使っていれば、展開したパッケージでは`cargo build --examples`が`E0433`で落ちますが、その場合もverifyは通ります。
+公開しないフィクスチャー用クレートや、兄弟クレートのテスト専用featureをpathだけのdev-dependencyで使う場合も同じです。手元のワークスペースで公開済みの`.crate`を展開してビルドすると、libは通るのに、単体テスト・統合テスト・bench・exampleのテストが`unresolved import`（[`E0432`](https://doc.rust-lang.org/error_codes/E0432.html) / [`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)）でコンパイルできませんでした。exampleの本体がこうしたdev-dependencyを使っていれば、展開したパッケージでは`cargo build --examples`が[`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)で落ちますが、その場合もverifyは通ります。
 
 影響を受けるのは、`.crate`を展開してその中でビルドする場合です。[cargo#14685](https://github.com/rust-lang/cargo/issues/14685)では、その例としてDebianなどのディストリビューションが挙がっています。利用者が自分のプロジェクトから依存先を使うときは、cargoは依存先のdev-dependencyをそもそも使いません。git cloneしたリポジトリではpathの依存がそのまま解決されるので、こちらも問題は起きません。
 
@@ -65,9 +65,9 @@ foo = { path = ".", features = ["test-fixtures"] }
 2. `target/package/packaged-targets/`に`tar -m`で展開する。
 3. 展開した各パッケージで、兄弟を`--config 'patch.crates-io.<name>.path="..."'`で互いに指したうえで、次の3つのコマンドをdefaultと`--all-features`の両方で走らせる。
 
-| コマンド                            | 確かめること                                             |
-| ----------------------------------- | -------------------------------------------------------- |
-| `cargo build --lib`                 | 利用者が実際に得るlibのビルド                          |
+| コマンド                            | 確かめること                                            |
+| ----------------------------------- | ------------------------------------------------------- |
+| `cargo build --lib`                 | 利用者が実際に得るlibのビルド                           |
 | `cargo build --all-targets`         | exampleを実行ファイルとしてビルドできるか               |
 | `cargo test --all-targets --no-run` | テストハーネスをビルドできるか（exampleのテストを含む） |
 
@@ -85,11 +85,11 @@ pre-release-hook = ["sh", "-c", "exec \"$WORKSPACE_ROOT/scripts/check-packaged-t
 
 チェックを入れると、すでに壊れているターゲットで落ちます。公開されたパッケージはcrates.ioから解決できる依存だけでビルドされるので、直し方は、落ちたdev-dependencyがその条件で解決できるかどうかで3通りに分かれます。
 
-| dev-dependencyの相手              | パッケージでの解決                                         | 直し方                                                 |
-| ---------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------ |
-| 兄弟クレート                       | crates.ioから解決できる                                   | `version`を付ける                                     |
+| dev-dependencyの相手               | パッケージでの解決                                        | 直し方                                              |
+| ---------------------------------- | --------------------------------------------------------- | --------------------------------------------------- |
+| 兄弟クレート                       | crates.ioから解決できる                                   | `version`を付ける                                   |
 | 自分自身                           | crates.ioの自分とパッケージの自分が両方リンクされて壊れる | 自己dev-dependencyに頼るターゲットを`exclude`で外す |
-| 公開しないフィクスチャー用クレート | 解決できない                                               | 使う側のクレートの中へ移す                             |
+| 公開しないフィクスチャー用クレート | 解決できない                                              | 使う側のクレートの中へ移す                          |
 
 ### 兄弟クレートにはversionを付ける
 
@@ -102,7 +102,7 @@ bar = { path = "../bar", version = "0.1.0", features = ["test-fixtures"] }
 
 ### 自己dev-dependencyは直せないので、ターゲットを外す
 
-自己dev-dependencyにも`version`は書けます。ワークスペースではビルドが通り、パッケージにも残ります。しかし展開したパッケージをcrates.ioに解決させると、crates.ioにある自分とパッケージ自身の2つがリンクされ、統合テストとbenchがすべて`E0464`（multiple candidates for rlib dependency）で落ちます。
+自己dev-dependencyにも`version`は書けます。ワークスペースではビルドが通り、パッケージにも残ります。しかし展開したパッケージをcrates.ioに解決させると、crates.ioにある自分とパッケージ自身の2つがリンクされ、統合テストとbenchがすべて[`E0464`](https://doc.rust-lang.org/error_codes/E0464.html)（multiple candidates for rlib dependency）で落ちます。
 
 そこで、自己dev-dependency経由でしかフィクスチャーに届かないターゲットは、`exclude`でパッケージから外します。
 
@@ -113,9 +113,9 @@ exclude = ["/tests/", "/benches/"]
 
 ターゲットのルートファイルを外すと、cargoはそのターゲットをmanifestから消し、`warning: ignoring test 'x' as 'tests/x.rs' is not included in the published package`のように知らせます。明示的に宣言した`[[bench]]`も同じ扱いです。
 
-パターンはgitignoreと同じ形式なので、先頭に`/`を付けてパッケージのルートに固定します。`tests/`と書くと、`src/`の下にある単体テスト用のモジュールディレクトリ（`src/foo/tests/`など）にも一致し、libのテストビルドが`E0583`（file not found for module）で壊れます。
+パターンはgitignoreと同じ形式なので、先頭に`/`を付けてパッケージのルートに固定します。`tests/`と書くと、`src/`の下にある単体テスト用のモジュールディレクトリ（`src/foo/tests/`など）にも一致し、libのテストビルドが[`E0583`](https://doc.rust-lang.org/error_codes/E0583.html)（file not found for module）で壊れます。
 
-`exclude`で外せるのはターゲット単位です。`mod tests;`が参照するモジュールファイルを外しても`mod tests;`の宣言は残るので、そのターゲットのテストビルドが`E0583`になります。libの単体テストがフィクスチャーを使っている場合は、次の方法が必要です。
+`exclude`で外せるのはターゲット単位です。`mod tests;`が参照するモジュールファイルを外しても`mod tests;`の宣言は残るので、そのターゲットのテストビルドが[`E0583`](https://doc.rust-lang.org/error_codes/E0583.html)になります。libの単体テストがフィクスチャーを使っている場合は、次の方法が必要です。
 
 ### 公開しないフィクスチャー用クレートは、使う側のクレートの中へ移す
 
