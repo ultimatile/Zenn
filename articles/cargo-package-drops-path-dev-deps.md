@@ -1,5 +1,5 @@
 ---
-title: "dev-dependency を path で指定したクレートは、壊れたまま cargo publish できてしまう"
+title: "dev-dependencyをpathで指定したクレートは、壊れたまま`cargo publish`できてしまう"
 emoji: "📦"
 type: "tech"
 topics: ["rust", "cargo"]
@@ -12,8 +12,8 @@ register: almost
 ## TL;DR
 
 - dev-dependencyを`version`なしのpathだけで指定したクレートは、それを使うテスト・bench・exampleが公開されたパッケージでビルドできなくても、`cargo publish`が通る。影響は`.crate`を展開してその中でビルドする場合に限られ、libは壊れない。
-- `cargo package`はそうしたdev-dependencyを警告なしに落とすが、それを使うターゲットの宣言はmanifestに残す。公開前のビルド確認（verify）がビルドするのはlibとbinだけなので、壊れたターゲットはリリースまでのどこでもコンパイルされない。
-- 防ぐには、リリースの手順に自動チェックを組み込み、展開したパッケージの全ターゲットをビルドさせる。
+- `cargo publish`は`.crate`を作るとき、そうしたdev-dependencyを警告なしに落とすが、それを使うターゲットの宣言はmanifestに残す。公開前のビルド確認（verify）がビルドするのはlibとbinだけなので、壊れたターゲットはリリースまでのどこでもコンパイルされない。
+- 対策は自前で用意する必要がある。リリースの手順に自動チェックを組み込み、展開したパッケージの全ターゲットをビルドさせる。
 - チェックを通すための直し方は、落ちたdev-dependencyの相手で決まる。兄弟クレートなら`version`を付ける。自己dev-dependencyは直せないので、それに頼るターゲットを`exclude`で外す。公開しないフィクスチャー用クレートは、使う側のクレートの中へ移す。
 
 :::
@@ -24,23 +24,23 @@ register: almost
 
 手元のワークスペースで公開済みの`.crate`を展開してビルドすると、libは通るのに、単体テスト・統合テスト・bench・exampleのテストが`unresolved import`（[`E0432`](https://doc.rust-lang.org/error_codes/E0432.html) / [`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)）でコンパイルできませんでした。どのクレートも`cargo publish`は通っていました。
 
-ただし、困るのは`.crate`を展開してその中でビルドする人だけです。[cargo#14685](https://github.com/rust-lang/cargo/issues/14685)では、その例としてDebianなどのディストリビューションが挙がっています。利用者が自分のプロジェクトから依存先を使うときは、cargoは依存先のdev-dependencyをそもそも使いません。git cloneしたリポジトリではpathの依存がそのまま解決されるので、こちらも問題は起きません。
+ただし、困るのは`.crate`を展開してその中でビルドする人だけです。[Cargoのissue #14685](https://github.com/rust-lang/cargo/issues/14685)では、その例としてDebianなどのディストリビューションが挙がっています。利用者が自分のプロジェクトから依存先を使うときは、cargoは依存先のdev-dependencyをそもそも使いません。git cloneしたリポジトリではpathの依存がそのまま解決されるので、こちらも問題は起きません。
 
 確認した環境はcargo 1.100.0と[cargo-release](https://github.com/crate-ci/cargo-release) 1.1.2です。
 
 ## cargo publishが黙って通る理由
 
-[`cargo publish`](https://doc.rust-lang.org/cargo/commands/cargo-publish.html)の処理は、おおまかに次の順に進みます。[`cargo package`](https://doc.rust-lang.org/cargo/commands/cargo-package.html)は、このうち1と2だけを行うコマンドです。
+[`cargo publish`](https://doc.rust-lang.org/cargo/commands/cargo-publish.html)の処理は、おおまかに次の順に進みます。段階名の括弧内は、端末に出る表示です。
 
-1. パッケージ化: `Cargo.toml`を公開用に書き換え（正規化）、ソースと一緒に`.crate`という圧縮ファイルにまとめる。
-2. verify: `.crate`を展開してビルドし、ビルドできることを確かめる（`--no-verify`で省略できる）。
-3. アップロード: `.crate`をcrates.ioに送る。
+1. パッケージ化（`Packaging`）: `Cargo.toml`を公開用に書き換え（正規化）、ソースと一緒に`.crate`という圧縮ファイルにまとめる。
+2. verify（`Verifying`）: `.crate`を展開してビルドし、ビルドできることを確かめる（`--no-verify`で省略できる）。
+3. アップロード（`Uploading`）: `.crate`をcrates.ioに送る。
 
-pathだけのdev-dependencyは1で消え、それで壊れたターゲットを2はビルドしません。
+pathだけのdev-dependencyは最初のパッケージ化の段階で消え、それで壊れたターゲットは2のverifyでビルドされません。パッケージ化とverifyだけを行うコマンドが[`cargo package`](https://doc.rust-lang.org/cargo/commands/cargo-package.html)で、後で組む自動チェックではこちらを使います。
 
 ### pathだけのdev-dependencyは黙って落ちる
 
-crates.ioに置かれたパッケージにとって、ワークスペース内のパスは意味を持ちません。`cargo package`は依存の`path`を取り除き、`version`の要求だけを残します。`version`のないpath依存の扱いは、通常の依存とdev-dependencyで違います。通常の依存なら、`cargo package`は`all dependencies must have a version requirement specified when packaging`というエラーで止まります。dev-dependencyは、警告もなくパッケージのmanifestから消えます。
+[crates.io](https://crates.io)に置かれたパッケージにとって、ワークスペース内のパスは意味を持ちません。そこでパッケージ化では、依存の`path`が取り除かれ、`version`の要求だけが残ります。`version`のないpath依存の扱いは、通常の依存とdev-dependencyで異なります。通常の依存なら、`cargo publish`は`all dependencies must have a version requirement specified when publishing`というエラーで止まります。dev-dependencyは、警告もなくパッケージのmanifestから消えます。
 
 次の3つの形のdev-dependencyは、どれもパッケージから消えます。
 
@@ -48,9 +48,9 @@ crates.ioに置かれたパッケージにとって、ワークスペース内�
 [dev-dependencies]
 # 公開しないフィクスチャー用クレート
 fixtures = { path = "../fixtures" }
-# 兄弟クレートのテスト専用 feature
+# 兄弟クレートのテスト専用feature
 bar = { path = "../bar", features = ["test-fixtures"] }
-# 自分自身のテスト専用 feature（自己dev-dependency）
+# 自分自身のテスト専用feature（自己dev-dependency）
 foo = { path = ".", features = ["test-fixtures"] }
 ```
 
@@ -60,17 +60,17 @@ foo = { path = ".", features = ["test-fixtures"] }
 
 verifyのビルドが選ぶターゲットは、素の`cargo build`と同じで、libとbinだけです。cargoのソースでは、verifyを行う`run_verify`が`CompileFilter::Default`でビルドし、ビルド時の既定のターゲットは`is_bin() || is_lib()`で選ばれます。verifyにほかのターゲットまでビルドさせるオプションもありません。
 
-テストまでverifyさせる提案はcargo#14685にあります。cargoチームはさらに設計が必要だとして、まずプラグインで試すことを勧めており、issueは2026年11月時点でopenのままです。
+テストまでverifyさせる提案は[Cargoのissue #14685](https://github.com/rust-lang/cargo/issues/14685)にあります。cargoチームはさらに設計が必要だとして、まずプラグインで試すことを勧めており、issueは2026年11月時点でopenのままです。
 
 結果として、dev-dependencyが落ちて壊れたテスト・bench・exampleは、リリースまでの経路で一度もコンパイルされません。exampleの本体がこうしたdev-dependencyを使っている場合も、展開したパッケージでは`cargo build --examples`が[`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)で落ちますが、verifyは通ります。
 
 ## リリース前の自動チェック: 展開したパッケージの全ターゲットをビルドする
 
-この問題の面倒をcargoが見てくれない以上、リリースの手順の中に自前でチェックを組み込むしかありません。cargo-releaseの`pre-release-hook`から、以下を実行するスクリプトを走らせます（[実装例](https://github.com/ultimatile/ariadnetor/blob/5fd12549e91e212bcde1491bed948db1134182ac/scripts/check-packaged-targets.sh)）。
+cargoがこの問題の面倒を見てくれない以上、リリースの手順の中に自前でチェックを組み込むしかありません。cargo-releaseの`pre-release-hook`から、以下を実行するスクリプトを走らせます（[実装例](https://github.com/ultimatile/ariadnetor/blob/5fd12549e91e212bcde1491bed948db1134182ac/scripts/check-packaged-targets.sh)）。
 
 1. `cargo package --workspace --no-verify`で全クレートの`.crate`を作る。
 2. `target/package/packaged-targets/`に`tar -m`で展開する。
-3. 展開した各パッケージで、兄弟を`--config 'patch.crates-io.<name>.path="..."'`で互いに指したうえで、次の3つのコマンドをdefaultと`--all-features`の両方で走らせる。
+3. 展開した各パッケージについて、兄弟クレートへの依存を`--config 'patch.crates-io.<name>.path="..."'`で兄弟の展開先に差し替える。そのうえで、次の3つのコマンドをdefaultと`--all-features`の両方について走らせる。
 
 | コマンド                            | 確かめること                                            |
 | ----------------------------------- | ------------------------------------------------------- |
@@ -86,7 +86,7 @@ verifyのビルドが選ぶターゲットは、素の`cargo build`と同じで�
 pre-release-hook = ["sh", "-c", "exec \"$WORKSPACE_ROOT/scripts/check-packaged-targets.sh\""]
 ```
 
-フックはクレートごとに1回ずつ、commitとpublishの前に走ります。0以外で終われば、commitもpublishもされずにリリースが止まります。展開先・展開の仕方・兄弟の解決を上のようにしているのは、ほかの組み方では問題が起きるためです。詳しくは補遺に書きました。
+フックはクレートごとに1回ずつ、commitとpublishの前に走ります。0以外で終われば、commitもpublishもされずにリリースが止まります。展開先・展開の仕方・兄弟の解決を上のようにしているのは、ほかの組み方では問題が起きるためです。詳しくは[補遺](#補遺: チェックを組むときの落とし穴)に書きました。
 
 ## チェックを通すための直し方
 
@@ -157,7 +157,7 @@ mod tests;
 
 ## まとめ
 
-`cargo package`は`version`のないpathだけのdev-dependencyを黙って落とし、それを使うターゲットの宣言は残します。verifyはlibとbinしかビルドしないので、そうしたdev-dependencyを持つクレートは、テスト・bench・exampleが壊れたままでも`cargo publish`が通ります。これを防ぐには、展開したパッケージの全ターゲットをビルドする自動チェックを、リリースの手順に組み込みます。チェックで失敗したら、兄弟クレートへのdev-dependencyには`version`を付け、自己dev-dependencyに頼るターゲットはルートに固定した`exclude`で外し、libの単体テストが使うフィクスチャーはクレートの中に`#[cfg(any(test, feature = "test-fixtures"))] pub mod`で置きます。
+`cargo publish`はパッケージ化で、`version`のないpathだけのdev-dependencyを黙って落とし、それを使うターゲットの宣言は残します。verifyはlibとbinしかビルドしないので、そうしたdev-dependencyを持つクレートは、テスト・bench・exampleが壊れたままでも公開できてしまいます。これを防ぐには、展開したパッケージの全ターゲットをビルドする自動チェックを、リリースの手順に組み込みます。チェックで失敗したら、兄弟クレートへのdev-dependencyには`version`を付け、自己dev-dependencyに頼るターゲットはルートに固定した`exclude`で外し、libの単体テストが使うフィクスチャーはクレートの中に`#[cfg(any(test, feature = "test-fixtures"))] pub mod`で置きます。
 
 ## 補遺: チェックを組むときの落とし穴
 
@@ -169,7 +169,7 @@ mod tests;
 
 cargoのverifyは、`cargo package --workspace`のとき、未公開の兄弟を内部の`tmp-registry` overlayで解決しています。このoverlayは外からは使えません。cargo#14685でcargoチームのメンバーが、dependency confusion攻撃を避けるために意図して公開していないと説明しています。
 
-代わりに、展開した各パッケージを`--config 'patch.crates-io.<name>.path="..."'`で互いに指します。patchが効くのはversion要求に合う場合だけですが、ワークスペースのpath依存のversion要求はもともと相手のversionに合っていないとビルドできないので、展開したパッケージにもそのまま合います。
+代わりに、兄弟クレートへの依存を`--config 'patch.crates-io.<name>.path="..."'`で兄弟の展開先に差し替えます。patchが効くのはversion要求に合う場合だけですが、ワークスペースのpath依存のversion要求はもともと相手のversionに合っていないとビルドできないので、展開したパッケージにもそのまま合います。
 
 ### 展開先で親ワークスペースが見つかる
 
