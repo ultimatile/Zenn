@@ -11,25 +11,32 @@ register: almost
 
 ## TL;DR
 
-- dev-dependencyを`version`なしのpathだけで指定したクレートは、それを使うテスト・bench・exampleが公開されたパッケージでビルドできなくても、`cargo publish`が通る。libは壊れない。
-- `cargo package`はそうしたdev-dependencyを警告なしに落とすが、それを使うターゲットの宣言はmanifestに残す。verifyがビルドするのはlibとbinだけなので、壊れたターゲットはリリースまでのどこでもコンパイルされない。
+- dev-dependencyを`version`なしのpathだけで指定したクレートは、それを使うテスト・bench・exampleが公開されたパッケージでビルドできなくても、`cargo publish`が通る。影響は`.crate`を展開してその中でビルドする場合に限られ、libは壊れない。
+- `cargo package`はそうしたdev-dependencyを警告なしに落とすが、それを使うターゲットの宣言はmanifestに残す。公開前のビルド確認（verify）がビルドするのはlibとbinだけなので、壊れたターゲットはリリースまでのどこでもコンパイルされない。
 - 防ぐには、リリースの手順に自動チェックを組み込み、展開したパッケージの全ターゲットをビルドさせる。
 - チェックを通すための直し方は、落ちたdev-dependencyの相手で決まる。兄弟クレートなら`version`を付ける。自己dev-dependencyは直せないので、それに頼るターゲットを`exclude`で外す。公開しないフィクスチャー用クレートは、使う側のクレートの中へ移す。
-- 影響を受けるのは、`.crate`を展開してその中でビルドする場合に限られる。利用者のプロジェクトからは、依存先のdev-dependencyはそもそも使われない。
 
 :::
 
 ## はじめに
 
-以前の記事[Rustでテストフィクスチャーを別クレートに切り出したら自クレートの単体テストが壊れた](https://zenn.dev/ultimatile/articles/rust-test-fixtures-cfg-test-dev-dep)では、フィクスチャーをクレート内に`#[cfg(any(test, feature = "test-fixtures"))] pub mod`で置き、自クレートの統合テストからは自己dev-dependencyでfeatureを有効にする方法を紹介しました。この自己dev-dependencyはpathだけで指定するので、crates.ioに公開したパッケージからは消えます。そのため公開されたパッケージでは、この統合テストがビルドできません。それでも`cargo publish`は通ります。
+以前の記事[Rustでテストフィクスチャーを別クレートに切り出したら自クレートの単体テストが壊れた](https://zenn.dev/ultimatile/articles/rust-test-fixtures-cfg-test-dev-dep)では、フィクスチャーをクレート内に`#[cfg(any(test, feature = "test-fixtures"))] pub mod`で置き、自クレートの統合テストからは自己dev-dependencyでfeatureを有効にする方法を紹介しました。この自己dev-dependencyはpathだけで指定するので、crates.ioに公開したパッケージからは消えます。公開しないフィクスチャー用クレートや、兄弟クレートのテスト専用featureをpathだけのdev-dependencyで使う場合も同じです。
 
-公開しないフィクスチャー用クレートや、兄弟クレートのテスト専用featureをpathだけのdev-dependencyで使う場合も同じです。手元のワークスペースで公開済みの`.crate`を展開してビルドすると、libは通るのに、単体テスト・統合テスト・bench・exampleのテストが`unresolved import`（[`E0432`](https://doc.rust-lang.org/error_codes/E0432.html) / [`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)）でコンパイルできませんでした。exampleの本体がこうしたdev-dependencyを使っていれば、展開したパッケージでは`cargo build --examples`が[`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)で落ちますが、その場合もverifyは通ります。
+手元のワークスペースで公開済みの`.crate`を展開してビルドすると、libは通るのに、単体テスト・統合テスト・bench・exampleのテストが`unresolved import`（[`E0432`](https://doc.rust-lang.org/error_codes/E0432.html) / [`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)）でコンパイルできませんでした。どのクレートも`cargo publish`は通っていました。
 
-影響を受けるのは、`.crate`を展開してその中でビルドする場合です。[cargo#14685](https://github.com/rust-lang/cargo/issues/14685)では、その例としてDebianなどのディストリビューションが挙がっています。利用者が自分のプロジェクトから依存先を使うときは、cargoは依存先のdev-dependencyをそもそも使いません。git cloneしたリポジトリではpathの依存がそのまま解決されるので、こちらも問題は起きません。
+ただし、困るのは`.crate`を展開してその中でビルドする人だけです。[cargo#14685](https://github.com/rust-lang/cargo/issues/14685)では、その例としてDebianなどのディストリビューションが挙がっています。利用者が自分のプロジェクトから依存先を使うときは、cargoは依存先のdev-dependencyをそもそも使いません。git cloneしたリポジトリではpathの依存がそのまま解決されるので、こちらも問題は起きません。
 
 確認した環境はcargo 1.100.0と[cargo-release](https://github.com/crate-ci/cargo-release) 1.1.2です。
 
 ## cargo publishが黙って通る理由
+
+[`cargo publish`](https://doc.rust-lang.org/cargo/commands/cargo-publish.html)の処理は、おおまかに次の順に進みます。[`cargo package`](https://doc.rust-lang.org/cargo/commands/cargo-package.html)は、このうち1と2だけを行うコマンドです。
+
+1. パッケージ化: `Cargo.toml`を公開用に書き換え（正規化）、ソースと一緒に`.crate`という圧縮ファイルにまとめる。
+2. verify: `.crate`を展開してビルドし、ビルドできることを確かめる（`--no-verify`で省略できる）。
+3. アップロード: `.crate`をcrates.ioに送る。
+
+pathだけのdev-dependencyは1で消え、それで壊れたターゲットを2はビルドしません。
 
 ### pathだけのdev-dependencyは黙って落ちる
 
@@ -51,11 +58,11 @@ foo = { path = ".", features = ["test-fixtures"] }
 
 ### verifyはlibとbinしかビルドしない
 
-`cargo package`と`cargo publish`は、既定でパッケージを展開してビルドするverifyを行います。ただし、このビルドが選ぶターゲットは素の`cargo build`と同じで、libとbinだけです。cargoのソースでは、verifyを行う`run_verify`が`CompileFilter::Default`でビルドし、ビルド時の既定のターゲットは`is_bin() || is_lib()`で選ばれます。verifyにほかのターゲットまでビルドさせるオプションもありません。
+verifyのビルドが選ぶターゲットは、素の`cargo build`と同じで、libとbinだけです。cargoのソースでは、verifyを行う`run_verify`が`CompileFilter::Default`でビルドし、ビルド時の既定のターゲットは`is_bin() || is_lib()`で選ばれます。verifyにほかのターゲットまでビルドさせるオプションもありません。
 
 テストまでverifyさせる提案はcargo#14685にあります。cargoチームはさらに設計が必要だとして、まずプラグインで試すことを勧めており、issueは2026年11月時点でopenのままです。
 
-結果として、dev-dependencyが落ちて壊れたテスト・bench・exampleは、リリースまでの経路で一度もコンパイルされません。
+結果として、dev-dependencyが落ちて壊れたテスト・bench・exampleは、リリースまでの経路で一度もコンパイルされません。exampleの本体がこうしたdev-dependencyを使っている場合も、展開したパッケージでは`cargo build --examples`が[`E0433`](https://doc.rust-lang.org/error_codes/E0433.html)で落ちますが、verifyは通ります。
 
 ## リリース前の自動チェック: 展開したパッケージの全ターゲットをビルドする
 
