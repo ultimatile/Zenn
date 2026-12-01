@@ -3,7 +3,7 @@ title: "dev-dependencyをpathで指定したクレートは、壊れたまま`ca
 emoji: "📦"
 type: "tech"
 topics: ["rust", "cargo"]
-published: false
+published: true
 register: almost
 ---
 
@@ -86,7 +86,7 @@ cargoがこの問題の面倒を見てくれない以上、リリースの手順
 pre-release-hook = ["sh", "-c", "exec \"$WORKSPACE_ROOT/scripts/check-packaged-targets.sh\""]
 ```
 
-フックはクレートごとに1回ずつ、commitとpublishの前に走ります。0以外で終われば、commitもpublishもされずにリリースが止まります。展開先・展開の仕方・兄弟の解決を上のようにしているのは、ほかの組み方では問題が起きるためです。詳しくは[補遺](#補遺: チェックを組むときの落とし穴)に書きました。
+フックはクレートごとに1回ずつ、cargo-releaseがversionを更新した後、リリースcommitを作る前に走ります。0以外で終われば、リリースcommitも`cargo publish`も行われずに止まります。展開先・展開の仕方・兄弟の解決を上のようにしているのは、ほかの組み方では問題が起きるためです。詳しくは[補遺](#補遺%3A-チェックを組むときの落とし穴)に書きました。
 
 ## チェックを通すための直し方
 
