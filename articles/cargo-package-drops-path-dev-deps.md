@@ -1,5 +1,5 @@
 ---
-title: "dev-dependencyをpathで指定したクレートは、壊れたまま`cargo publish`できてしまう"
+title: "dev-dependencyをpathで指定したクレートは、壊れたままcargo publishできてしまう"
 emoji: "📦"
 type: "tech"
 topics: ["rust", "cargo"]
