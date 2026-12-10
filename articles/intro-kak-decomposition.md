@@ -7,13 +7,26 @@ published: false
 register: joutai
 ---
 
+<!-- textlint-disable ja-technical-writing/no-mix-dearu-desumasu -->
+
+:::message
+この記事は [量子コンピューター Advent Calendar 2026](https://qiita.com/advent-calendar/2026/quantum) n日目の記事です。
+
+<!-- textlint-enable ja-technical-writing/no-mix-dearu-desumasu -->
+
+:::
+
 ## はじめに
 
-任意の$n$量子ビットユニタリ演算は1量子ビットゲートと2量子ビットゲートの列に分解できるが、実験的制約からゲート数の最小化が重要である。特に2量子ビットゲートのCNOT分解は中心的課題であり、任意の2量子ビットゲート$U \in SU(4)$は**最大3 CNOTと15個の1量子ビットゲート**で最適に実現できることが知られている[^vw04]。
+任意の$n$量子ビットユニタリゲートは、1量子ビットゲートとCNOTの組み合わせで表せる[^barenco95]が、表現に必要なCNOT数については一般には知られていない。2量子ビットゲートでは、必要なCNOT数は3以下であることが示されている[^vw04]。
 
-本記事ではこの結果の基礎となる**KAK分解**（Cartan分解の特殊ケース）を解説し、最後にPythonによる小さな実装（PoC）でアルゴリズムの主要部分を確認する。
+**KAK（Weyl）分解**は、2量子ビットゲートから局所演算を切り出し、残る非局所部分を3つのパラメータで表す。KAK分解を用いると2量子ビットゲートを同値類に分割でき、対応する同値類から必要なCNOT数がわかる。
 
-[^vw04]: F. Vatan and C. Williams, "Optimal quantum circuits for general two-qubit gates", Phys. Rev. A **69**, 032315 (2004).
+本記事ではKAK分解を解説し、CNOT最適性について述べた後、KAK分解のアルゴリズムと実装方法について解説する。
+
+[^barenco95]: A. Barenco et al., ["Elementary gates for quantum computation"](https://arxiv.org/abs/quant-ph/9503016), Phys. Rev. A **52**, 3457 (1995).
+
+[^vw04]: F. Vatan and C. Williams, ["Optimal quantum circuits for general two-qubit gates"](https://doi.org/10.1103/PhysRevA.69.032315), Phys. Rev. A **69**, 032315 (2004).
 
 ## KAK（Weyl）分解
 
@@ -62,15 +75,17 @@ math{font-size:18px}
 
 $SU(4)$は15次元リー群で、KAK分解は12パラメータの局所演算と3パラメータの非局所演算に分離する。**3パラメータ$(c_x, c_y, c_z)$が2量子ビットゲートの非局所的性質を完全に特徴づける**ことが本記事のひとつの主題である。
 
-## Weyl chamberと正準クラスベクトル
+### 局所同値とWeyl chamber
 
-$U, V \in SU(4)$が**局所演算を除いて同値**であるとは、$U(2)$の元$R_1, R_0, S_1, S_0$が存在して
+$U, V \in SU(4)$が**局所演算を除いて同値**であるとは、$U(2)$の元$R_1, R_2, S_1, S_2$が存在して
 
 $$
-U = (R_1 \otimes R_0)\, V\, (S_1 \otimes S_0)
+U = (R_1 \otimes R_2)\, V\, (S_1 \otimes S_2)
 $$
 
-と書けることである。この同値関係$\sim$は$SU(4)$を**同値類**に分割し、各同値類は正準パラメータ$(c_x, c_y, c_z)$で特徴づけられる。これを**クラスベクトル**と呼ぶ。
+と書けることである。この関係で互いに同値なゲートの集合を**局所同値類**（local equivalence class）と呼ぶ[^zhang03]。各同値類を特徴づける正準パラメータ$(c_x, c_y, c_z)$を**クラスベクトル**と呼ぶ。
+
+[^zhang03]: J. Zhang et al., ["Geometric theory of nonlocal two-qubit operations"](https://arxiv.org/abs/quant-ph/0209120), Phys. Rev. A **67**, 042313 (2003), Sec. III A.
 
 正準パラメータには冗長性があり、3種類の**クラス保存変換**が存在する:
 
@@ -219,215 +234,25 @@ label.row.all{display:block;color:var(--mu);padding:2px 6px}
 </style>
 ```
 
-1 CNOTで実現できるのは点$B$（CNOT）の1点だけである。CNOT 1個の前後に局所ゲートを付けた回路は、定義により局所演算を除いてCNOTと同値だからである。線分$OB$は制御位相ゲート$\mathrm{CP}(\lambda) = \mathrm{diag}(1, 1, 1, \mathrm{e}^{\mathrm{i}\lambda})$の族（$c_x = \lambda/4$）にあたり、CNOTを「半分」にした$\sqrt{\mathrm{CNOT}}$（$\lambda = \pi/2$）もここに位置づけられる。ただし底面$c_z = 0$上の点なので、必要なCNOTは2個である。
+図では$c_x$を$\pi/2$まで許すWeyl chamberを使った。以降のCNOT数の判定と正準化には、同じ局所同値類を表す別の規約を使う。
 
-なお、ここで描いた領域は$c_x$を$\pi/2$まで許す**フルなWeyl chamber**であり、後述の実装が折り畳む**縮約Weyl chamber**（$\pi/4 \ge c_x \ge c_y \ge |c_z|$）はこの四面体をさらにクラス保存変換で還元したものである。
+$$
+\frac{\pi}{4} \ge c_x \ge c_y \ge |c_z|,\qquad c_x = \frac{\pi}{4}\ \text{なら}\ c_z \ge 0
+$$
 
 :::message
-**非局所とエンタングリングの区別**: $A \otimes B$で書けないゲートは**非局所**（non-local）と呼ばれるが、すべてがエンタングリングゲートとは限らない。SWAPは非局所だが積状態を積状態に写すためエンタングリングパワー$\mathrm{EP}(\mathrm{SWAP}) = 0$である（後述）。
+積状態からエンタングルメントを生成するには非局所ゲートが必要だが、すべての非局所ゲートがエンタングルメントを生成できるわけではない。例えば、SWAPは非局所ゲートだが、任意の積状態$|a\rangle|b\rangle$を積状態$|b\rangle|a\rangle$へ写す。
 :::
 
-## Magic基底
+### 代表的なゲート
 
-Bell状態に近いエンタングル基底を取ると、$SU(4)$の構造が劇的に簡単になる。**Magic基底**[^magic-conv]と呼ばれるユニタリ行列$\mathcal{B}$を以下で定義する:
-
-$$
-\mathcal{B} = \frac{1}{\sqrt{2}} \begin{pmatrix}
-1 & \mathrm{i} & 0 & 0 \\
-0 & 0 & \mathrm{i} & 1 \\
-0 & 0 & \mathrm{i} & -1 \\
-1 & -\mathrm{i} & 0 & 0
-\end{pmatrix}
-$$
-
-この行列の各列はBell状態の変種（最大エンタングル状態）であり、
-
-$$
-|\Phi_0\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}},\quad |\Phi_1\rangle = \mathrm{i}\,\frac{|00\rangle - |11\rangle}{\sqrt{2}}
-$$
-
-$$
-|\Phi_2\rangle = \mathrm{i}\,\frac{|01\rangle + |10\rangle}{\sqrt{2}},\quad |\Phi_3\rangle = \frac{|01\rangle - |10\rangle}{\sqrt{2}}
-$$
-
-[^magic-conv]: 文献によって列の順序や$\mathcal{B} U \mathcal{B}^\dagger$ vs $\mathcal{B}^\dagger U \mathcal{B}$の両方が異なる。本記事ではQiskitの規約$M = \mathcal{B}^\dagger U \mathcal{B}$を採用する。
-
-### 同型$SU(2) \otimes SU(2) \cong SO(4)$
-
-KAK分解の数学的基礎をなすのは次の同型である:
-
-$$
-A, C \in SU(2) \;\Longrightarrow\; \mathcal{B}^\dagger (A \otimes C)\, \mathcal{B} \in SO(4)
-$$
-
-すなわちmagic基底で見ると、**局所ゲートのテンソル積は実直交変換になる**。逆に、$O \in SO(4)$ならば$\mathcal{B}\, O\, \mathcal{B}^\dagger \in SU(2) \otimes SU(2)$である。両者は2対1準同型$\Phi: SU(2) \times SU(2) \to SO(4)$で結ばれており、$(A, C)$と$(-A, -C)$が同じ$SO(4)$の元に写る。
-
-### KAK分解のmagic基底表現
-
-KAK分解をmagic基底に変換すると、
-
-$$
-M = \mathcal{B}^\dagger U \mathcal{B} = K_m \cdot D \cdot K'_m
-$$
-
-ここで$K_m, K'_m \in SO(4)$、$D = \mathrm{diag}(\mathrm{e}^{\mathrm{i}d_0}, \mathrm{e}^{\mathrm{i}d_1}, \mathrm{e}^{\mathrm{i}d_2}, \mathrm{e}^{\mathrm{i}d_3})$。
-
-つまり**局所演算は実直交行列** $SO(4)$として、**非局所部分は対角位相行列** $D$として現れる。これがKAK分解アルゴリズムの主舞台になる。
-
-## アルゴリズム: $N = M^T M$とTakagi分解
-
-### $N$の構造
-
-$M = \mathcal{B}^\dagger U \mathcal{B}$に対し$N = M^T M$とおく（**転置**であり、共役転置ではない）。
-
-KAK分解を代入し、$K_m, K'_m \in SO(4)$より$K_m^T K_m = I$かつ$D^T = D$なので
-
-$$
-N = M^T M = {K'_m}^T \cdot D^2 \cdot K'_m
-$$
-
-これは$N$の**Takagi分解**にほかならない。Takagi分解とは、対称行列$N = N^T$に対して$V^T N V = \Lambda$（対角）を満たすユニタリ$V$を求める分解で、通常の固有値分解$P^{-1} N P = \Lambda$と異なり左側が転置になる。
-
-$V = {K'_m}^T$が求まれば、$D^2$の固有値から位相$d_k$が、$M = K_m D V^T$から$K_m = M V D^{-1}$が得られる。
-
-### Hermitianトリック
-
-$N$は対称かつユニタリだがHermitianではないため、直接`eigh`（Hermitian行列の固有値分解）で対角化できない。かといってTakagi分解の**標準形**（Autonne–Takagi標準形）$N = U\Sigma U^T$をそのまま使うこともできない。標準形は$\Sigma$を実非負対角、すなわち特異値に取るが、$N$はユニタリなので特異値はすべて1で$\Sigma = I$となり、$N = UU^T$に潰れてしまう。位相の情報が$\Sigma$側に残らないうえ、$U$は実直交行列の分だけ不定である（$O$を実直交として$(UO)(UO)^T = UU^T$）。ここで欲しいのは$D^2$の位相$d_k$と、magic基底経由で$SU(2) \otimes SU(2)$へ戻すための**実**直交な$V$のほうである。
-
-求める形が存在すること自体は初等的に示せる。$N = A + \mathrm{i}B$と実部・虚部に分けると、$N = N^T$より$A, B$はともに実対称であり、$N^\dagger = \bar{N} = A - \mathrm{i}B$から
-
-$$
-N^\dagger N = A^2 + B^2 + \mathrm{i}[A, B] = I
-$$
-
-実部と虚部を比べて$A^2 + B^2 = I$かつ$[A, B] = 0$を得る。**可換な実対称行列は実直交行列で同時対角化できる**ので、$V^T A V$と$V^T B V$がどちらも実対角となる$V \in O(4)$が存在し、$V^T N V = D^2$が求める対角ユニタリである。つまり難所は分解の存在ではなく、**この同時対角化が縮退点で数値的に不安定化する**点である。以下はその扱いを述べる。
-
-$A$と$B$が可換であることから、実係数$a, b$のどの組についても$aA + bB$の固有ベクトルは、固有値が単純である限り$A$と$B$の共通固有ベクトルになる。どの$(a, b)$を選ぶかには自由度があり、本記事は$(a, b) = (1, 1)$を取る。すなわち
-
-$$
-H_1 = \mathrm{Re}(N) + \mathrm{Im}(N) = \frac{(1-\mathrm{i})N + (1+\mathrm{i})N^\dagger}{2}
-$$
-
-は**実対称行列**になる。固有値は$\sqrt{2}\sin(2\phi_k + \pi/4)$（$\phi_k$は$D^2$の位相の半分）。
-
-自由度があるとはいえ$(a, b) = (1, 0)$、つまり$\mathrm{Re}(N)$単独は取れない。CNOTのようなゲートでは$\mathrm{Re}(N) = 0$になり、全固有値が0で完全に縮退してしまうからである。$\mathrm{Im}(N)$を混ぜるのはこの退化を避けるためであり、$(1, 1)$はその最も単純な選び方にすぎない。
-
-### 2段階固有分解
-
-$H_1$の`eigh`で得た固有ベクトル行列$V_\mathrm{tmp}$には、$H_1$の縮退固有空間内で**自由度が残る**。これを解消するため、もう1つの実対称行列
-
-$$
-H_2 = \mathrm{Re}(N) - \mathrm{Im}(N)
-$$
-
-を導入する。$H_2$の固有値は$\sqrt{2}\cos(2\phi_k + \pi/4)$で、$H_1$と異なるパターンを持つ。
-
-ただし**ここで注意が必要**で、$V_\mathrm{tmp}^\dagger H_2 V_\mathrm{tmp}$全体に2段目の`eigh`をかけると、$H_1$ブロック間の混合が許容されてしまい、特定のドレッシングされた入力（例: $(\pi/8, \pi/8, c)$近傍で$H_1$が3重縮退する点）で同時対角化が破綻する[^cluster-bug]。
-
-**固有値クラスタ**とは、$H_1$の固有値を昇順に並べた$\lambda_1 \le \cdots \le \lambda_4$を、隣接する組が
-
-$$
-|\lambda_{k+1} - \lambda_k| < \max\!\left(\tau_\mathrm{rel}\,\max(|\lambda_k|, |\lambda_{k+1}|),\ \tau_\mathrm{abs}\right)
-$$
-
-を満たす限り繋いでできる極大な連続部分列である（$\tau_\mathrm{rel} = 10^{-4}$、$\tau_\mathrm{abs} = 10^{-12}$）。相対しきい値に絶対床$\tau_\mathrm{abs}$を噛ませるのは、固有値が0を通過する場合に相対判定が機能しないためである。
-
-クラスタ単位で扱う理由は摂動の効き方にある。クラスタ$\mathcal{C}$と残りの固有値の分離を$\delta = \min_{\lambda \in \mathcal{C},\, \mu \notin \mathcal{C}}|\lambda - \mu|$とすると、Davis–Kahanの$\sin\Theta$定理により、摂動$E$に対する不変部分空間のずれは$\|\sin\Theta\| \lesssim \|E\|/\delta$で抑えられる。クラスタ内部の個々の固有ベクトルは内部ギャップが0に近づくと定まらないが、クラスタ全体が張る部分空間は外側の分離$\delta$でしか劣化しない。2段目の`eigh`をこの部分空間の内側に閉じ込めるのはそのためである。
-
-これを踏まえ、$V_\mathrm{tmp}$の列を$H_1$の固有値クラスタにグループ化し、**各クラスタ内に制限した** $V_g^\dagger H_2 V_g$ごとに`eigh`を適用する。これを本記事では**クラスタ制限つき2段eigh**（cluster-restricted simultaneous diagonalization）と呼ぶ。クラスタ内の回転$R_g$をスキャッターして得た4×4回転$R$から、最終的な固有ベクトル行列は
-
-$$
-V = V_\mathrm{tmp} R
-$$
-
-となる。
-
-[^cluster-bug]: 当初の素朴な実装（global eigh）はこの3重縮退点で$O(1)$のFrobenius round-trip誤差を生じていた。しきい値$\tau_\mathrm{rel}, \tau_\mathrm{abs}$は、`eigh`の固有ベクトル精度劣化（誤差$\sim$ ulp $\cdot \|N\| / \mathrm{gap}$）を吸収するように選んでいる。
-
-最後に各列の最大絶対値要素を実正にして位相を固定し、$\det(V) = +1$を強制（必要なら第0列を反転）して$V \in SO(4)$を保証する。
-
-#### Qiskitはどうしているか
-
-$(a, b)$の選び方に自由度がある、という同じ事実をQiskitは逆向きに使う。Rust実装[^qiskit-rs]は$(a, b)$を標準正規分布から引いて$aA + bB$を`eigh`し、得た$P$と$D$が$PDP^T = N$（Qiskitのコード中では`m2`）を$10^{-13}$の精度で満たすかを検査して、通らなければ引き直す。
-
-```rust
-// Mixing them together _should_ account for any degeneracy problems, but it's not
-// guaranteed, so we repeat it a little bit.  The fixed seed is to make failures
-// deterministic; the value is not important.
-let mut state = Pcg64Mcg::seed_from_u64(2023);
-```
-
-これを最大100回繰り返し、すべて失敗すると`TwoQubitWeylDecomposition: failed to diagonalize M2`で例外になる。シードは固定なので実行ごとの再現性はあるものの、縮退点でgenericな$(a, b)$を引ける保証は上のコメントにあるとおり無く、この例外は繰り返し報告されている[^qiskit-issues]。
-
-なおQiskitは高対称点の不安定性に対して`Specialization`という仕掛けも持つが、これは対角化を迂回するものではない。ランダム対角化は常に先に走り、そこから得た$(c_x, c_y, c_z)$が高対称クラス（Id類・SWAP類・Controlled類・fSim類など）の近傍にあれば、そのクラスの厳密な分解へスナップして返す、という後段の正準化である。
-
-本記事の方針はこれと対になる。$(a, b)$を$(1, 1)$と$(1, -1)$に固定したうえで、引き直しの代わりに残った縮退をクラスタ制限で決定的に潰す。リトライも失敗パスも持たない。
-
-[^qiskit-rs]: `crates/synthesis/src/two_qubit_decompose/weyl_decomposition.rs`, [Qiskit](https://github.com/Qiskit/qiskit), Apache-2.0。
-
-[^qiskit-issues]: Qiskit issue [#3637](https://github.com/Qiskit/qiskit/issues/3637), [#4159](https://github.com/Qiskit/qiskit/issues/4159), [#7120](https://github.com/Qiskit/qiskit/issues/7120)。
-
-### 正準パラメータの抽出
-
-magic基底で$\exp(\mathrm{i}(c_x\sigma_{1x}\sigma_{2x} + c_y\sigma_{1y}\sigma_{2y} + c_z\sigma_{1z}\sigma_{2z}))$が対角化されることから、slot encodingは
-
-$$
-\begin{aligned}
-d_0 &= c_x - c_y + c_z, & d_1 &= -c_x + c_y + c_z, \\
-d_2 &= c_x + c_y - c_z, & d_3 &= -c_x - c_y - c_z
-\end{aligned}
-$$
-
-となる[^slot-fix]。逆変換はソート不要でペア和から直接:
-
-$$
-c_x = \frac{d_0 + d_2}{2},\quad c_y = \frac{d_1 + d_2}{2},\quad c_z = \frac{d_0 + d_1}{2}
-$$
-
-[^slot-fix]: 複数の文献規約が混在する領域なので、$\mathcal{B}^\dagger \sigma_{1x}\sigma_{2x} \mathcal{B}$等を自分で対角化して整合性を確認するのが安全。
-
-## 計算基底への復元
-
-magic基底の結果を計算基底に戻す:
-
-$$
-K' = \mathcal{B}\, V^T\, \mathcal{B}^\dagger,\qquad K = \mathcal{B}\, (M V D^{-1})\, \mathcal{B}^\dagger
-$$
-
-同型$SO(4) \cong SU(2) \otimes SU(2)$より$K, K' \in SU(2) \otimes SU(2)$なので、各層を$A \otimes B$の形にテンソル積分解できる。実装では16要素から最大絶対値要素をピボットに取って$A, B$を抽出する。
-
-## Weyl chamber縮約
-
-ここまでで得た$(c_x, c_y, c_z)$は一般に標準のWeyl chamberに属さない。Cirqの`kak_canonicalize_vector`をC++に移植したアルゴリズム[^cirq]で、3種のクラス保存変換を**生成子**として実装し、変換のたびに対応する単一量子ビットCliffordを2×2因子に**吸収**させて、縮約Weyl chamber
-
-$$
-\frac{\pi}{4} \ge c_x \ge c_y \ge |c_z| \ge 0,\qquad c_z \ge 0 \text{ if } c_x = \frac{\pi}{4}
-$$
-
-に折り畳む。
-
-[^cirq]: `cirq-core/cirq/linalg/decompositions.py`, [Cirq](https://github.com/quantumlib/Cirq), Apache-2.0.
-
-決定論的なシーケンスで:
-
-1. 各$c_k$を$(-\pi/4, \pi/4]$に収める（`canonical_shift`）
-2. $|c_0| \ge |c_1| \ge |c_2|$になるようバブルソート
-3. $c_0 < 0$なら`negate(0, 2)`（負を$c_2$に逃がす）
-4. $c_1 < 0$なら`negate(1, 2)`
-5. $c_2$を再フォールド
-6. 半端境界tiebreak（$c_x = \pi/4$面で$c_z \ge 0$を強制）
-
-各操作で対応するCliffordを左右の2×2因子に左乗・右乗することで$U = K \cdot \exp(\mathrm{i}\,\vec{c}\cdot\vec{\Sigma}) \cdot K'$がグローバル位相を除いて不変に保たれる。
-
-## 具体例
-
-### CNOT
+#### CNOT
 
 $$
 \mathrm{CNOT} = |0\rangle\langle 0| \otimes I + |1\rangle\langle 1| \otimes \sigma_x
 $$
 
-直接計算で$\mathrm{CNOT} \sim \mathrm{e}^{\mathrm{i}(\pi/4)\sigma_{1x}\sigma_{2x}}$が示せる（局所ユニタリで$\sigma_{1x}\sigma_{2z} \to \sigma_{1x}\sigma_{2x}$に変換）。よって正準クラスベクトルは
+$\mathrm{CNOT}=\exp(\mathrm{i}\pi(I-\sigma_{1z})(I-\sigma_{2x})/4)$を展開すると、局所演算を除いて$\exp(\mathrm{i}(\pi/4)\sigma_{1z}\sigma_{2x})$となる。量子ビット1の軸をHadamardで$z$から$x$に変えると、正準クラスベクトルは
 
 $$
 (c_x, c_y, c_z) = \left(\frac{\pi}{4}, 0, 0\right)
@@ -435,7 +260,7 @@ $$
 
 Weyl chamberでは辺$OA_1$の中点$B$に位置する。
 
-### SWAP
+#### SWAP
 
 $\sigma_{1x}\sigma_{2x}, \sigma_{1y}\sigma_{2y}, \sigma_{1z}\sigma_{2z}$の積関係を用いると
 
@@ -445,27 +270,41 @@ $$
 
 正準クラスベクトルは$(\pi/4, \pi/4, \pi/4)$、Weyl chamberの頂点$A_3$。$\det(\mathrm{SWAP}) = -1$なのでSWAP自身は$SU(4)$には属さないが、$\mathrm{e}^{\mathrm{i}\pi/4}\mathrm{SWAP} \in SU(4)$である。
 
-数値計算的には$N = M^T M = -\mathrm{i}\,I$となり全固有値が縮退する特殊ケース。実装では「$M$がmagic基底で対角」となる入力を統一的に検出する**diagonal-M bypass**を用いる[^diag-bypass]。
+#### $\sqrt{\mathrm{CNOT}}$
 
-[^diag-bypass]: $|M[r, c]|_\mathrm{max\ off\text{-}diag} < 10^{-10}$なら$V = I$とおき、$d_k = \arg(M[k, k])$を直接読む。SWAP頂点（$N \propto I$）だけでなくWeyl chamberの境界（$c_x = c_y$等で2段eighの縮退部分空間が曖昧）まで統一的に処理できる。
+CNOTの指数表示で角度を半分に取ると、$\sqrt{\mathrm{CNOT}} \sim \mathrm{e}^{\mathrm{i}(\pi/8)\sigma_{1x}\sigma_{2x}}$を得る。正準クラスベクトルは$(\pi/8, 0, 0)$で、図では線分$OB$の中点にあたる。
 
-### $\sqrt{\mathrm{CNOT}}$
+## 局所同値類と最小CNOT数
 
-CNOTの議論から自然に$\sqrt{\mathrm{CNOT}} \sim \mathrm{e}^{\mathrm{i}(\pi/8)\sigma_{1x}\sigma_{2x}}$。正準クラスベクトルは$(\pi/8, 0, 0)$、線分$OB$の中点。
+局所演算で同値なゲートは、同じ最小CNOT数を持つ。片方の回路の前後に1量子ビットゲートを足せば、CNOTを増やさずにもう片方の回路を作れるためである。上の正準領域では、非局所部分のパラメータから次のように判定できる[^sbm04]。
 
-## 最適回路構成
+| 正準パラメータ                  | 代表例                        | 最小CNOT数 |
+| ------------------------------- | ----------------------------- | ---------- |
+| $c_x = c_y = c_z = 0$           | 恒等演算                      | 0          |
+| $(c_x, c_y, c_z) = (\pi/4,0,0)$ | CNOT                          | 1          |
+| $c_z = 0$（上の2点を除く）      | $\sqrt{\mathrm{CNOT}}$、iSWAP | 2          |
+| $c_z \ne 0$                     | SWAP                          | 3          |
 
-### $SO(4)$ゲート: 2 CNOT
+[^sbm04]: V. V. Shende, S. S. Bullock and I. L. Markov, ["Recognizing small-circuit structure in two-qubit operators"](https://arxiv.org/abs/quant-ph/0308045), Phys. Rev. A **70**, 012310 (2004).
 
-$U \in SO(4)$ならば$\mathcal{B} U \mathcal{B}^\dagger = A \otimes C$。Magic基底変換$\mathcal{B}$は1個のCNOTで実現できる[^vw04]ので、$SO(4)$ゲートは
+### CNOTが2個以下で足りる条件
+
+CNOTを使わなければ回路は局所演算であり、原点に対応する。CNOTが1個なら、その前後にあるのは局所演算だけなので、CNOTと同じ点に属する。
+
+CNOTが2個なら、各CNOTを標的側のHadamardで$\mathrm{CZ}$に置き換えられる。2つの$\mathrm{CZ}$の間にある1量子ビットゲートを$R_z R_y R_z$に分解し、$\mathrm{CZ}$と可換な$R_z$を外側の局所演算へ移す。中央には次の回路が残る。
 
 $$
-U = \underbrace{\mathcal{B}^\dagger}_\text{1 CNOT}\,(A \otimes C)\,\underbrace{\mathcal{B}}_\text{1 CNOT}
+\begin{aligned}
+V(a,b)
+&=\mathrm{CZ}\,R_{1y}(a) R_{2y}(b)\,\mathrm{CZ}\\
+&=\exp\!\left(\frac{\mathrm{i}}{2}
+      (a\,\sigma_{1y}\sigma_{2z}+b\,\sigma_{1z}\sigma_{2y})\right).
+\end{aligned}
 $$
 
-合計**2 CNOT + 12個の1量子ビットゲート**で実現される。
+ここでは$R_{j\alpha}(\theta)=\exp(\mathrm{i}\theta\sigma_{j\alpha}/2)$とした。最後の等式は$\mathrm{CZ}$によるパウリ演算子の共役から得られる。各量子ビットの軸を局所演算で選び直すと、2つの項は$XX$と$YY$になる。正準化してもゼロ成分を最後に置けるため、2 CNOTで実現できるクラスは$c_z=0$に限られる。逆に、$c_z=0$の正準ユニタリは$a=2c_x$、$b=2c_y$として同じ回路から作れる。
 
-### $SU(4)$ゲート: 3 CNOT
+### 3個のCNOTで任意のゲートを作る
 
 KAK分解の左右の局所ゲートはCNOTを必要としない。したがって、中央の正準ユニタリ
 
@@ -477,7 +316,7 @@ $$
 
 を3 CNOTで構成できれば、任意の2量子ビットゲートにも3 CNOTで十分である。以下では、その具体的な回路を与え、行列として$U_d$に一致することを確認する[^vw04]。
 
-回転ゲートは$R_{j\alpha}(\theta)=\exp(\mathrm{i}\theta\sigma_{j\alpha}/2)$と定義する。下付き添字$j$はサイト、$\alpha$は回転軸を表す。1量子ビット上の行列表現は
+回転ゲート$R_{j\alpha}(\theta)$の下付き添字$j$は量子ビット、$\alpha$は回転軸を表す。1量子ビット上の行列表現は
 
 $$
 R_y(\theta)=\begin{pmatrix}
@@ -533,11 +372,12 @@ $$
 
 最後に、両端の固定$R_z$回転をKAK分解の局所ゲートに吸収する。4個の局所$SU(2)$ゲートをそれぞれ3個の$R_y,R_z$によるEuler回転に分解すると12個、中央に残る可変回転が3個なので、グローバル位相を除いて**最大3 CNOT + 15個の1量子ビット回転ゲート**で実現できる。一般の$U\in U(4)$についても、$SU(4)$に正規化する際のグローバル位相を除けば同じ上限が成り立つ。
 
-### CNOT数の最適性
+SWAPの正準パラメータは$c_z=\pi/4$なので、実現には少なくとも3個のCNOTが必要である。上の回路構成は3個で十分であることを示しており、この上限は最悪の場合に達成される。
 
-SWAPゲートの実現には少なくとも3個のCNOTが必要である[^vw04]。これを示すため、積状態から生成されるエンタングルメントの平均、**エンタングリングパワー** $\mathrm{EP}(U)$を定義する。
+:::details エンタングリングパワーによるSWAPの下限の別証明
+SWAPに必要なCNOT数の下限は、積状態から生成されるエンタングルメントの平均、**エンタングリングパワー** $\mathrm{EP}(U)$からも導ける。
 
-#### 出力状態のエンタングルメントを測る
+**出力状態のエンタングルメントを測る**
 
 正規化された2量子ビット純粋状態を
 
@@ -568,7 +408,7 @@ $$
 
 となる。つまり、出力の4つの振幅から2×2行列の行列式を計算するだけでよい。積状態では$T$のランクが1なので$E=0$。Bell状態$(|00\rangle+|11\rangle)/\sqrt2$では$\rho_1=I/2$となり、$E=1/2$である。この正規化では$0\le E\le1/2$で、$E=0$となる純粋状態は積状態に限られる。
 
-#### 入力をどう平均するか
+**入力をどう平均するか**
 
 各入力量子ビットを独立にBloch球面上の一様分布から選ぶ。具体的には
 
@@ -591,7 +431,7 @@ $$
 
 EPの具体的な値は、この入力分布と測度の正規化に依存する。例えば計算基底4状態だけの平均では、CNOTも積状態しか出力しないため平均は0になる。また、測度を$2E$に変更すればEPも2倍になる。以下では一貫して、球面一様分布と$E=1-\operatorname{tr}(\rho_1^2)$を使う。
 
-#### 球面積分を36個の入力で厳密に計算する
+**球面積分を36個の入力で厳密に計算する**
 
 Pauli各軸の固有状態からなる6状態
 
@@ -632,15 +472,15 @@ $$
 
 と$\boldsymbol m$についての同じ関係だけが必要になる。球面一様分布では回転対称性と$|\boldsymbol n|^2=1$からこの関係を得る。一方、6方向$\pm x,\pm y,\pm z$を等確率で選んでも同じ関係が成り立つ。両量子ビットを独立に選ぶため、36入力の平均が球面積分に一致する。
 
-#### CNOTとSWAPで計算する
+**CNOTとSWAPで計算する**
 
 CNOTの36入力を数えると、次のようになる。制御側を量子ビット1、標的側を量子ビット2とする。
 
-| 制御側の入力 | 標的側の入力 | 組合せ数 | 出力の$E$ |
-| --- | --- | --- | --- |
-| $X,Y$の固有状態（4状態） | $Y,Z$の固有状態（4状態） | 16 | $1/2$ |
-| $Z$の固有状態（2状態） | 任意の6状態 | 12 | 0 |
-| $X,Y$の固有状態（4状態） | $X$の固有状態（2状態） | 8 | 0 |
+| 制御側の入力             | 標的側の入力             | 組合せ数 | 出力の$E$ |
+| ------------------------ | ------------------------ | -------- | --------- |
+| $X,Y$の固有状態（4状態） | $Y,Z$の固有状態（4状態） | 16       | $1/2$     |
+| $Z$の固有状態（2状態）   | 任意の6状態              | 12       | 0         |
+| $X,Y$の固有状態（4状態） | $X$の固有状態（2状態）   | 8        | 0         |
 
 例えば$|+\rangle|0\rangle$はBell状態になる。より一般には、制御側が$X,Y$の固有状態なら$|0\rangle,|1\rangle$の振幅の絶対値が等しい。標的側を$Y,Z$の固有状態$|t\rangle$にすると、$|t\rangle$と$X|t\rangle$が直交するので、出力は最大エンタングル状態になる。制御側が$Z$の固有状態の場合や、標的側が$X$の固有状態の場合は積状態のままである。
 
@@ -652,7 +492,7 @@ $$
 
 SWAPは任意の積状態を積状態に写すので$\mathrm{EP}(\mathrm{SWAP})=0$である。同じ理由で局所ゲートも$\mathrm{EP}(A\otimes B)=0$となる。
 
-#### 局所ゲートを付けてもEPは変わらない
+**局所ゲートを付けてもEPは変わらない**
 
 出力側に$A\otimes B$を作用させると、縮約密度行列は$\rho_1\mapsto A\rho_1A^\dagger$となる。純度$\operatorname{tr}(\rho_1^2)$が変わらないため、各入力について$E$は不変である。
 
@@ -664,7 +504,7 @@ $$
 
 入力側の不変性には、平均する分布の選択が効いている。任意の入力分布で成り立つ性質ではない。
 
-#### 2 CNOT以下ではSWAPを作れない
+**2 CNOT以下ではSWAPを作れない**
 
 背理法で、SWAPが2 CNOT以下で実現できると仮定する。
 
@@ -688,37 +528,7 @@ $$
 \end{aligned}
 $$
 
-を得る。次のコードで、部分トレースの定義と同値な行列式の計算から、この式を確かめられる。基底順は$|00\rangle,|01\rangle,|10\rangle,|11\rangle$、回転の符号は前節と同じである。
-
-```python
-import numpy as np
-
-states = np.array([
-    [1, 0], [0, 1], [1, 1], [1, -1], [1, 1j], [1, -1j],
-], dtype=complex)
-states /= np.linalg.norm(states, axis=1, keepdims=True)
-
-def ep(U):
-    values = []
-    for s in states:
-        for t in states:
-            T = (U @ np.kron(s, t)).reshape(2, 2)
-            values.append(2 * abs(np.linalg.det(T)) ** 2)
-    return np.mean(values)
-
-def ry(theta):
-    c, s = np.cos(theta / 2), np.sin(theta / 2)
-    return np.array([[c, s], [-s, c]])
-
-CNOT = np.eye(4)[[0, 1, 3, 2]]
-SWAP = np.eye(4)[[0, 2, 1, 3]]
-CZ = np.diag([1, 1, 1, -1])
-print(ep(CNOT), ep(SWAP))  # 約0.2222222222222222, 0.0
-
-a, b = 0.3, 0.7  # 自由に変えて確かめる
-V = CZ @ np.kron(ry(a), ry(b)) @ CZ
-print(ep(V), (2 / 9) * (1 - np.cos(a)**2 * np.cos(b)**2))
-```
+を得る。
 
 $\mathrm{EP}(V(a,b))=\mathrm{EP}(\mathrm{SWAP})=0$には$\cos^2a=\cos^2b=1$が必要なので、$a,b\in\pi\mathbb Z$となる。このとき各$R_y$は位相を除いて$I$または$\sigma_y$である。さらに
 
@@ -728,72 +538,178 @@ $$
 $$
 
 より、$V(a,b)$はどの場合も局所ゲートに退化する。両端の局所ゲートを戻しても局所ゲートなので、SWAPとは一致せず矛盾する。$\square$
+:::
 
-上で示した「任意のゲートを3 CNOT以下で構成できる」という上限と、SWAPによる「2 CNOT以下では実現できないゲートがある」という下限が一致する。したがって、一般の2量子ビットゲートを実現するためのCNOT数は**最悪の場合に3個で最適**である。すべてのゲートに3個必要という意味ではなく、局所ゲートやCNOT自身などはより少ない個数で実現できる。
+## KAK分解の計算手順
 
-### Chamber位置別分岐
+入力は$4\times4$のユニタリ行列$U_0$である。まず$U=U_0/\det(U_0)^{1/4}$として、グローバル位相を分けて$U\in SU(4)$にする。次にmagic基底へ移り、実対称行列の同時対角化から非局所部分を求める。最後に、左右の局所演算を復元して正準領域に移す。
 
-実装では[^impl]、縮約Weyl chamber内の$(c_x, c_y, c_z)$の位置に応じて0/1/2/3 CNOTを使い分ける（Cirqの閉形式から移植）:
+### Magic基底
 
-| 位置                           | 対応クラス  | CNOT数 |
-| ------------------------------ | ----------- | ------ |
-| $c_x = c_y = c_z = 0$          | 恒等        | 0      |
-| $c_x = \pi/4$, $c_y = c_z = 0$ | CNOT類      | 1      |
-| $c_z = 0$面（上記以外）        | $SO(4)$類   | 2      |
-| chamber内点                    | 一般$SU(4)$ | 3      |
+Magic基底[^magic-conv]は、Bell状態に位相を掛けて作る直交基底である。基底ベクトルを列に並べたユニタリ行列を$\mathcal{B}$とする。
 
-[^impl]: 1 CNOT分岐の述語は他より厳しく$5 \times 10^{-10}$（zero軸testの$10^{-9}$より約2倍狭い）に設定している。1 CNOTは$(\pi/4, 0, 0)$以外のクラスを実現できないため、内点を1 CNOT分岐に誤ルーティングすると間違ったユニタリを出力するためである。一方2 CNOT分岐への誤ルーティングではユニタリ誤差が$|c_z|$自身で抑えられるため、緩いtoleranceを使う。
+$$
+\mathcal{B} = \frac{1}{\sqrt{2}} \begin{pmatrix}
+1 & \mathrm{i} & 0 & 0 \\
+0 & 0 & \mathrm{i} & 1 \\
+0 & 0 & \mathrm{i} & -1 \\
+1 & -\mathrm{i} & 0 & 0
+\end{pmatrix}
+$$
 
-## PythonによるPoC
+この行列の各列はBell状態の変種（最大エンタングル状態）であり、
 
-ここまでのアルゴリズムをnumpy/scipyで実装する。中核は以下の5ステップ:
+$$
+|\Phi_0\rangle = \frac{|00\rangle + |11\rangle}{\sqrt{2}},\quad |\Phi_1\rangle = \mathrm{i}\,\frac{|00\rangle - |11\rangle}{\sqrt{2}}
+$$
 
-```python
-import numpy as np
-from scipy.linalg import eigh
+$$
+|\Phi_2\rangle = \mathrm{i}\,\frac{|01\rangle + |10\rangle}{\sqrt{2}},\quad |\Phi_3\rangle = \frac{|01\rangle - |10\rangle}{\sqrt{2}}
+$$
 
-B = (1 / np.sqrt(2)) * np.array([
-    [1,  1j, 0,  0 ],
-    [0,  0,  1j, 1 ],
-    [0,  0,  1j, -1],
-    [1, -1j, 0,  0 ],
-])
+[^magic-conv]: 文献によって列の順序や$\mathcal{B} U \mathcal{B}^\dagger$ vs $\mathcal{B}^\dagger U \mathcal{B}$の両方が異なる。本記事ではQiskitの規約$M = \mathcal{B}^\dagger U \mathcal{B}$を採用する。
 
-def kak_decompose(U):
-    # 1. SU(4)正規化
-    U = U / np.linalg.det(U) ** 0.25
-    # 2. magic基底へ
-    M = B.conj().T @ U @ B
-    # 3. N = M^T M（転置）
-    N = M.T @ M
-    # 4. Hermitianトリック+ クラスタ制限つき2段eighでVを求める
-    V = simultaneous_eigenbasis(N)
-    # 5. slot encodingから(cx, cy, cz)
-    d = np.angle(np.diag(V.conj().T @ N @ V)) / 2
-    cx = (d[0] + d[2]) / 2
-    cy = (d[1] + d[2]) / 2
-    cz = (d[0] + d[1]) / 2
-    # ... K1, K2復元+テンソル積分解+ Weyl chamber縮約...
-    return cx, cy, cz, K1L, K1R, K2L, K2R
-```
+この基底では、1量子ビットゲートのテンソル積が実直交行列になる。
 
-実装全体は[こちら](https://github.com/ultimatile/Zenn/tree/main/programs/intro-kak-decomposition)に置いた。代表的な入力での出力:
+$$
+A, C \in SU(2) \;\Longrightarrow\; \mathcal{B}^\dagger (A \otimes C)\, \mathcal{B} \in SO(4)
+$$
 
-```
-Identity:           (cx, cy, cz) = (0,        0,        0       )    err = 0
-CNOT:               (cx, cy, cz) = (π/4,      0,        0       )    err = 2.3e-16
-sqrt(CNOT):         (cx, cy, cz) = (π/8,      0,        0       )    err = 8.8e-16
-SWAP·e^(iπ/4):      (cx, cy, cz) = (π/4,      π/4,      π/4     )    err = 3.6e-16
-random SU(4):       (cx, cy, cz) = ...任意のchamber内点...      err < 2e-14
-```
+逆に、$O \in SO(4)$ならば$\mathcal{B}\, O\, \mathcal{B}^\dagger$は1量子ビットゲートのテンソル積である。この対応は2対1準同型$\Phi: SU(2) \times SU(2) \to SO(4)$で、$(A, C)$と$(-A, -C)$が同じ$SO(4)$の元に写る。
 
-100個のHaarランダム$SU(4)$と、$H_1$が3重縮退する$(\pi/8, \pi/8, c)$resonance ridge上のdressed入力20個でround-trip誤差$< 10^{-9}$を確認できる。
+KAK分解をmagic基底で表すと、中央の非局所部分も対角行列になる。
+
+$$
+M = \mathcal{B}^\dagger U \mathcal{B} = K_m \cdot D \cdot K'_m
+$$
+
+ここで$K_m, K'_m \in SO(4)$、$D = \mathrm{diag}(\mathrm{e}^{\mathrm{i}d_0}, \mathrm{e}^{\mathrm{i}d_1}, \mathrm{e}^{\mathrm{i}d_2}, \mathrm{e}^{\mathrm{i}d_3})$。
+
+### 対称ユニタリ行列の実部と虚部を同時対角化する
+
+$M=\mathcal{B}^\dagger U\mathcal{B}$から$N=M^TM$を作る。$T$は共役を取らない転置である。$K_m^T K_m=I$なので、左側の局所演算が消える。
+
+$$
+N={K'_m}^T D^2 K'_m
+$$
+
+$N$は対称かつユニタリである。実部と虚部を$N=A+\mathrm{i}B$と書くと、$A$と$B$は実対称であり、
+
+$$
+N^\dagger N=A^2+B^2+\mathrm{i}[A,B]=I
+$$
+
+の虚部から$[A,B]=0$が分かる。したがって$A$と$B$を同時に対角化する実直交行列$V$が存在する。必要に応じて列を1つ反転すれば$V\in SO(4)$にできる。$V^TNV=D^2$とおけば、右側の局所演算の候補は$K'_m=V^T$である。
+
+### 固有位相からWeylパラメータを求める
+
+$D^2$の各固有値の偏角を半分にして$d_k$を得る。平方根には符号の自由度があり、$\det(D^2)=1$から$\det D$は$\pm 1$となる。$\det D=-1$なら1つの$d_k$に$\pi$を足して$\det D=1$にする。最後に、位相因子を保ったまま1つの$d_k$を$2\pi$の整数倍だけ動かし、$\sum_k d_k=0$とする。
+
+各位相$d_k$には、$XX$、$YY$、$ZZ$の対応する固有値が符号として現れる。
+
+$$
+\begin{aligned}
+d_0 &= c_x - c_y + c_z, & d_1 &= -c_x + c_y + c_z, \\
+d_2 &= c_x + c_y - c_z, & d_3 &= -c_x - c_y - c_z
+\end{aligned}
+$$
+
+この符号の組は、magic基底の列の順序で決まる[^slot-fix]。逆に、$d_k$の組からWeylパラメータを求められる。
+
+$$
+c_x = \frac{d_0 + d_2}{2},\quad c_y = \frac{d_1 + d_2}{2},\quad c_z = \frac{d_0 + d_1}{2}
+$$
+
+[^slot-fix]: 複数の文献規約が混在する領域なので、$\mathcal{B}^\dagger \sigma_{1x}\sigma_{2x} \mathcal{B}$等を自分で対角化して整合性を確認するのが安全。
+
+### 局所演算を復元し、Weyl chamberに移す
+
+$M=K_mDV^T$から、左の局所演算は$K_m=MVD^{-1}$となる。この行列はユニタリで$K_m^TK_m=I$も満たすため、実直交行列である。$\det M=\det V=\det D=1$なので、$K_m\in SO(4)$となる。左右の局所演算を計算基底へ戻す。
+
+$$
+K' = \mathcal{B}\, V^T\, \mathcal{B}^\dagger,\qquad K = \mathcal{B}\, (M V D^{-1})\, \mathcal{B}^\dagger
+$$
+
+$K$と$K'$はそれぞれ$A\otimes C$の形に分解できる。実装例では、4×4行列のうち絶対値が最大の要素を含む2×2ブロックを使って片方の因子を復元し、残りの因子を各ブロックとの比例関係から求める。
+
+前半で示した正準領域に収めるため、シフト、反転、交換を次の順で適用する[^cirq]。
+
+1. 各成分を$(-\pi/4, \pi/4]$に収める
+2. $|c_x| \ge |c_y| \ge |c_z|$になるよう成分を交換する
+3. $c_x < 0$なら$c_x$と$c_z$の符号を反転する
+4. $c_y < 0$なら$c_y$と$c_z$の符号を反転する
+5. $c_z$を$(-\pi/4,\pi/4]$に収める
+6. $c_x=\pi/4$かつ$c_z<0$なら、$c_x$のシフトと$c_x,c_z$の符号反転で$c_z\ge 0$にする
+
+各操作で対応するCliffordを左右の2×2因子に左乗・右乗することで$U = K \cdot \exp(\mathrm{i}\,\vec{c}\cdot\vec{\Sigma}) \cdot K'$がグローバル位相を除いて不変に保たれる。
+
+[^cirq]: `cirq-core/cirq/linalg/decompositions.py`, [Cirq](https://github.com/quantumlib/Cirq), Apache-2.0.
+
+### 縮退点での数値計算
+
+同時対角化には、$H_1=A+B$の固有空間を求め、それぞれの固有空間の中で$H_2=A-B$を対角化する方法がある。和と差の両方が対角になれば、$A$と$B$も同じ基底で対角になる。
+
+:::details 近接固有値をまとめて扱う実装
+$A$と$B$が可換であることから、実係数$a, b$のどの組についても$aA + bB$の固有ベクトルは、固有値が単純である限り$A$と$B$の共通固有ベクトルになる。どの$(a, b)$を選ぶかには自由度があり、本記事は$(a, b) = (1, 1)$を取る。すなわち
+
+$$
+H_1 = \mathrm{Re}(N) + \mathrm{Im}(N) = \frac{(1-\mathrm{i})N + (1+\mathrm{i})N^\dagger}{2}
+$$
+
+は実対称行列で、固有値は$\sqrt{2}\sin(2d_k+\pi/4)$となる。
+
+CNOTでは$\mathrm{Re}(N)=0$になるため、実部だけでは全固有値が縮退する。虚部を混ぜた$H_1$を使うと、この縮退を避けられる。
+
+$H_1$の`eigh`で得た固有ベクトル行列$V_\mathrm{tmp}$には、$H_1$の縮退固有空間内で**自由度が残る**。これを解消するため、もう1つの実対称行列
+
+$$
+H_2 = \mathrm{Re}(N) - \mathrm{Im}(N)
+$$
+
+を導入する。$H_2$の固有値は$\sqrt{2}\cos(2d_k+\pi/4)$である。
+
+2回目の対角化は$H_1$の縮退固有空間の中で行う。$H_2$全体の対角化では、$H_1$の異なる固有空間の間で固有ベクトルが混ざりうる。その結果、同時対角化が崩れる[^cluster-bug]。
+
+**固有値クラスタ**とは、$H_1$の固有値を昇順に並べた$\lambda_1 \le \cdots \le \lambda_4$を、隣接する組が
+
+$$
+|\lambda_{k+1} - \lambda_k| < \max\!\left(\tau_\mathrm{rel}\,\max(|\lambda_k|, |\lambda_{k+1}|),\ \tau_\mathrm{abs}\right)
+$$
+
+を満たす限り繋いでできる極大な連続部分列である（$\tau_\mathrm{rel} = 10^{-4}$、$\tau_\mathrm{abs} = 10^{-12}$）。固有値が0に近づくと、相対しきい値も小さくなる。絶対しきい値$\tau_\mathrm{abs}$はこの場合の下限を与える。
+
+クラスタ単位で扱う理由は摂動の効き方にある。クラスタ$\mathcal{C}$と残りの固有値の分離を$\delta = \min_{\lambda \in \mathcal{C},\, \mu \notin \mathcal{C}}|\lambda - \mu|$とすると、Davis–Kahanの$\sin\Theta$定理により、摂動$E$に対する不変部分空間のずれは$\|\sin\Theta\| \lesssim \|E\|/\delta$で抑えられる。クラスタ内部の個々の固有ベクトルは内部ギャップが0に近づくと定まらないが、クラスタ全体が張る部分空間は外側の分離$\delta$でしか劣化しない。2段目の`eigh`をこの部分空間の内側に閉じ込めるのはそのためである。
+
+$V_\mathrm{tmp}$の列を$H_1$の固有値クラスタに分け、クラスタごとに$V_g^T H_2 V_g$を対角化する。各クラスタの回転$R_g$をブロック対角に並べた行列を$R$とすると、最終的な固有ベクトル行列は
+
+$$
+V = V_\mathrm{tmp} R
+$$
+
+となる。
+
+[^cluster-bug]: 当初の実装では、$(c_x,c_y,c_z)=(\pi/8,\pi/8,c)$に現れる$H_1$の3重縮退点で、再構成のFrobeniusノルム誤差が$O(1)$になった。しきい値$\tau_\mathrm{rel}, \tau_\mathrm{abs}$は、固有値の間隔が狭いときに固有ベクトルの精度が下がることを考慮している。
+
+各列の絶対値が最大の成分を正にして符号をそろえる。必要に応じて列を1つ反転し、$\det V=1$にする。
+
+SWAPをmagic基底で表すと$M$が対角になり、$N$の固有値はすべて同じになる。このように$M$が対角なら、$V=I$として$M$の対角成分から直接位相を読める。実装例では、非対角成分の絶対値がすべて$10^{-10}$未満ならこの経路を使う。
+:::
+
+:::details Qiskitの実装
+Qiskitも$A$と$B$の線形結合を使う。初回は固定の係数で対角化し、復元誤差が許容範囲を超えた場合は、固定シードの乱数で係数を選び直す[^qiskit-rs]。
+
+`Specialization`は標準の分解を得た後の処理である。指定の忠実度を満たす範囲で、恒等演算やSWAPなどの高対称なクラスに近い結果を、そのクラスの分解に置き換える。
+:::
+
+[^qiskit-rs]: Qiskitの[Weyl分解のRust実装](https://github.com/Qiskit/qiskit/blob/main/crates/synthesis/src/two_qubit_decompose/weyl_decomposition.rs)。
+
+分解の実装は[サンプルプログラム](https://github.com/ultimatile/Zenn/tree/main/programs/intro-kak-decomposition)に置いた。
 
 ## おわりに
 
 KAK分解は2量子ビットゲートを「3パラメータの非局所部分」と「12パラメータの局所部分」に分離し、CNOT数の上限・下限を体系的に議論する基盤を与える。Cartan分解という抽象的な数学的構造が、量子回路コンパイルという具体的な工学問題に直結している好例といえる。
 
-実装は数値的には自明でなく、特に縮退点での`eigh`固有空間の自由度の取り扱い（クラスタ制限つき2段eigh、diagonal-M bypass）が要点となる。
+行列から回路を作るには、magic基底で得た正準パラメータから必要なCNOT数を判定し、そのクラスに対応する回路の前後に復元した局所演算を加える。
 
 ## 参考文献
 
@@ -801,5 +717,5 @@ KAK分解は2量子ビットゲートを「3パラメータの非局所部分」
 - S.S. Bullock, I.L. Markov, "An arbitrary two-qubit computation in 23 elementary gates or less", Phys. Rev. A **68**, 012318 (2003). arXiv: [quant-ph/0211002](https://arxiv.org/abs/quant-ph/0211002).
 - R.R. Tucci, "An Introduction to Cartan's KAK Decomposition for QC Programmers", arXiv: [quant-ph/0507171](https://arxiv.org/abs/quant-ph/0507171).
 - N. Khaneja, R. Brockett, S.J. Glaser, Phys. Rev. A **63**, 032308 (2001).
-- Qiskit `TwoQubitWeylDecomposition`実装.
+- Qiskit [`TwoQubitWeylDecomposition`](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.synthesis.TwoQubitWeylDecomposition).
 - Cirq `kak_canonicalize_vector`実装. `cirq-core/cirq/linalg/decompositions.py`, [Cirq](https://github.com/quantumlib/Cirq) (Apache-2.0).
