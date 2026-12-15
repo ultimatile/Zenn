@@ -2,7 +2,7 @@
 title: "KAK分解入門"
 emoji: "🦀"
 type: "tech" # tech: 技術記事/ idea: アイデア
-topics: ["量子コンピュータ", "量子ゲート", "テンソルネットワーク", "cpp"]
+topics: ["量子コンピュータ"]
 published: false
 register: joutai
 ---
