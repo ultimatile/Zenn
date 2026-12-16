@@ -1,6 +1,6 @@
-// Bond energies <S_x . S_{x+1}> of the n = 12 open Heisenberg chain ground state
-// (two-site DMRG, chi = 128). The reference site c = 6 and the mirror center
-// x = 5.5 are marked.
+// Nearest-neighbour correlations <S_x . S_{x+1}> of the n = 12 open Heisenberg
+// chain ground state (exact diagonalization). The reference site c = 6 and the
+// mirror center x = 5.5 are marked.
 #import "@preview/cetz:0.4.2"
 
 #set page(width: auto, height: auto, margin: 8pt)
@@ -13,20 +13,18 @@
 )
 #let energies = labels.map(float)
 
-#let strong = rgb("#3b6fb6")
-#let weak = rgb("#9dbbe3")
+#let bar-fill = rgb("#6f97d0")
 #let ref-fill = orange.lighten(55%)
 
 #cetz.canvas(length: 1cm, {
   import cetz.draw: *
 
   let dx = 0.9 // distance between sites
-  let ys = 5.0 // plot height per unit of energy
+  let ys = 5.0 // plot height per unit of correlation
   let bw = 0.55 // bar width
   let n = 12
   let pos(i) = i * dx
-  let y0 = 0.0 // energy 0
-  let yv(e) = y0 + e * ys
+  let yv(e) = e * ys
 
   // y axis with ticks
   line((-0.6, yv(0)), (-0.6, yv(-0.7)), stroke: 0.7pt)
@@ -42,11 +40,10 @@
   // zero line
   line((-0.6, yv(0)), (pos(n - 1) + 0.4, yv(0)), stroke: 0.7pt)
 
-  // bars, centered on the bond between sites i and i+1
+  // bars, centered between sites i and i+1
   for (i, e) in energies.enumerate() {
     let xm = (pos(i) + pos(i + 1)) / 2
-    let fill = if calc.even(i) { strong } else { weak }
-    rect((xm - bw / 2, yv(0)), (xm + bw / 2, yv(e)), fill: fill, stroke: 0.5pt + luma(30%))
+    rect((xm - bw / 2, yv(0)), (xm + bw / 2, yv(e)), fill: bar-fill, stroke: 0.5pt + luma(30%))
     content((xm, yv(e) - 0.25), text(0.6em)[$#labels.at(i).replace("-", "−")$])
   }
 
@@ -61,7 +58,7 @@
   }
   content((pos(6), yc + 0.42), text(0.75em)[$c$])
 
-  // mirror center
+  // mirror center, interrupted around the value label of the central bar
   let xm = (pos(5) + pos(6)) / 2
   let mirror = (paint: blue, thickness: 0.9pt, dash: "dashed")
   line((xm, yv(0) + 0.25), (xm, yv(energies.at(5)) - 0.08), stroke: mirror)
@@ -69,12 +66,8 @@
 
   // legend
   let yl = yc - 1.05
-  rect((0.0, yl - 0.12), (0.3, yl + 0.12), fill: strong, stroke: 0.5pt + luma(30%))
-  content((0.4, yl), anchor: "west", text(0.75em, jp[強いボンド]))
-  rect((2.4, yl - 0.12), (2.7, yl + 0.12), fill: weak, stroke: 0.5pt + luma(30%))
-  content((2.8, yl), anchor: "west", text(0.75em, jp[弱いボンド]))
-  line((4.8, yl), (5.2, yl), stroke: (paint: blue, thickness: 0.9pt, dash: "dashed"))
-  content((5.3, yl), anchor: "west", text(0.75em, fill: blue, jp[鏡映中心]))
-  circle((7.25, yl), radius: 0.12, fill: ref-fill, stroke: 0.8pt)
-  content((7.45, yl), anchor: "west", text(0.75em)[#jp[参照サイト] $c = 6$])
+  line((2.4, yl), (2.8, yl), stroke: mirror)
+  content((2.9, yl), anchor: "west", text(0.75em, fill: blue, jp[鏡映中心]))
+  circle((5.25, yl), radius: 0.12, fill: ref-fill, stroke: 0.8pt)
+  content((5.45, yl), anchor: "west", text(0.75em)[#jp[参照サイト] $c = 6$])
 })
