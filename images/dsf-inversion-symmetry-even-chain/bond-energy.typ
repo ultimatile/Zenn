@@ -56,18 +56,13 @@
     circle((pos(i), yc), radius: 0.17, fill: if i == 6 { ref-fill } else { white }, stroke: 0.8pt)
     content((pos(i), yc - 0.4), text(0.7em)[$#i$])
   }
-  content((pos(6), yc + 0.42), text(0.75em)[$c$])
+  content((pos(6) + 0.3, yc + 0.42), text(0.75em)[$c = 6$])
 
-  // mirror center, interrupted around the value label of the central bar
+  // mirror center, interrupted around the value label of the central bar,
+  // labeled at its top end
   let xm = (pos(5) + pos(6)) / 2
   let mirror = (paint: blue, thickness: 0.9pt, dash: "dashed")
-  line((xm, yv(0) + 0.25), (xm, yv(energies.at(5)) - 0.08), stroke: mirror)
+  line((xm, yv(0) + 0.35), (xm, yv(energies.at(5)) - 0.08), stroke: mirror)
   line((xm, yv(energies.at(5)) - 0.42), (xm, yc - 0.25), stroke: mirror)
-
-  // legend
-  let yl = yc - 1.05
-  line((2.4, yl), (2.8, yl), stroke: mirror)
-  content((2.9, yl), anchor: "west", text(0.75em, fill: blue, jp[鏡映中心]))
-  circle((5.25, yl), radius: 0.12, fill: ref-fill, stroke: 0.8pt)
-  content((5.45, yl), anchor: "west", text(0.75em)[#jp[参照サイト] $c = 6$])
+  content((xm + 0.12, yv(0) + 0.35), anchor: "west", text(0.75em, fill: blue, jp[鏡映中心]))
 })

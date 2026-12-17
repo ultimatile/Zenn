@@ -15,8 +15,8 @@
   let c = 3
   let R = 1.6
   let r = 0.26
-  // site i at angle measured so that c sits on the right and c + n/2 on the left
-  let ang(i) = (i - c) * 360deg / n
+  // c at the top, the opposite site c + n/2 at the bottom; sites run clockwise
+  let ang(i) = 90deg - (i - c) * 360deg / n
   let p(i) = (R * calc.cos(ang(i)), R * calc.sin(ang(i)))
 
   // bonds, the periodic bond (n-1, 0) included
@@ -30,23 +30,21 @@
     line((ax + r * ux, ay + r * uy), (bx - r * ux, by - r * uy), stroke: 1.1pt)
   }
 
-  // mirror axis through c and the opposite site
-  line((-R - 0.6, 0), (R + 0.6, 0), stroke: (paint: blue, thickness: 0.9pt, dash: "dashed"))
+  // vertical mirror axis through c and the opposite site
+  let mirror = (paint: blue, thickness: 0.9pt, dash: "dashed")
+  line((0, -R - 0.6), (0, R + 0.6), stroke: mirror)
+  content((0.12, -R - 0.6), anchor: "west", text(0.8em, fill: blue, jp[鏡映軸]))
 
-  // sites
+  // sites; those on the axis are labeled beside it, the others outside the ring
   for i in range(n) {
     let (x, y) = p(i)
     circle((x, y), radius: r, fill: if i == c { ref-fill } else { white }, stroke: 1pt)
-    if calc.abs(y) < 1e-9 {
-      // sites on the mirror axis: label above, off the dashed line
-      content((x, y + 0.5), text(0.8em)[$#i$])
+    if calc.abs(x) < 1e-9 {
+      let lab = if i == c { $c = #i$ } else { $#i$ }
+      content((x + 0.4, y), anchor: "west", text(0.8em, lab))
     } else {
       let s = 1.0 + 0.55 / R
       content((x * s, y * s), text(0.8em)[$#i$])
     }
   }
-  content((p(c).at(0) + 0.55, -0.38), text(0.8em)[$c$])
-
-  // legend
-  content((0, -R - 0.95), text(0.8em)[#text(fill: blue)[#jp[破線：鏡映軸]] #h(1.2em) #jp[色付き：参照サイト] $c = 3$])
 })

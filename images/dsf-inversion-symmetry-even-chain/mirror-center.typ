@@ -16,7 +16,7 @@
 
   // one chain of n sites, drawn at height y, centered so that the mirror
   // centers of both chains line up at x = 0
-  let chain(n, y, title) = {
+  let chain(n, y, title, label-mirror: false) = {
     let c = calc.floor(n / 2)
     let x0 = -(n - 1) / 2 * dx
     let pos(i) = x0 + i * dx
@@ -35,12 +35,15 @@
     // reference site label
     content((pos(c), y + 0.75), text(0.85em)[$c = #c$])
     // mirror center
-    line((0, y - 0.42), (0, y + 0.42), stroke: (paint: blue, thickness: 0.9pt, dash: "dashed"))
+    let top = if label-mirror { y + 1.0 } else { y + 0.42 }
+    line((0, y - 0.42), (0, top), stroke: (paint: blue, thickness: 0.9pt, dash: "dashed"))
+    if label-mirror {
+      content((-0.12, top), anchor: "east", text(0.8em, fill: blue)[#jp[鏡映中心] $x = (n-1)\/2$])
+    }
     content((x0 - 1.5, y), title)
   }
 
-  chain(6, 0, [$n = 6$])
+  chain(6, 0, [$n = 6$], label-mirror: true)
   chain(7, -2.4, [$n = 7$])
 
-  content((0, -3.7), text(0.85em)[#text(fill: blue)[#jp[破線：鏡映中心] $x = (n-1)\/2$] #h(1.5em) #jp[色付き：参照サイト] $c = floor(n\/2)$])
 })
