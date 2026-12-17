@@ -27,6 +27,7 @@ register: almost
 
 | cuQuantum | cuTensorNet |        CUDA         |    CC[^5]     |          NVHPC           |         cuTENSOR         |
 | :-------: | :---------: | :-----------------: | :-----------: | :----------------------: | :----------------------: |
+|   26.12   |   2.16.0    |       12, 13        | 7.5<=CC<=12.1 |         N/A[^8]         |          2.9.0+          |
 |   26.11   |   2.15.0    |       12, 13        | 7.5<=CC<=12.1 |          26.11+          |          2.8.0+          |
 |   26.09   |   2.14.0    |       12, 13        | 7.5<=CC<=12.1 |          26.11+          |          2.8.0+          |
 |   26.06   |   2.13.0    |       12, 13        | 7.5<=CC<=12.1 |          26.3+           |   2.5.0+ (2.7.0 rec.)    |
@@ -63,6 +64,8 @@ register: almost
 [^4]: CUDA 12・13ともにCC>=7.0が必要です。後述の[nvhpc同梱cutensorバージョン](#nvhpc%E5%90%8C%E6%A2%B1%E3%81%AEcutensor%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3)の表を参照してください。
 
 [^5]: CCの範囲はcuTENSOR由来の制約です。[cuTENSORの対応CC](#cutensorの対応cc)を参照してください。
+
+[^8]: [cuQuantum 26.12.0のリリースノート](https://docs.nvidia.com/cuda/cuquantum/26.12.0/cuquantum-sdk-release-notes.html)でcuTensorNet 2.16.0が確認できます。[cuTensorNet 2.16.0のリリースノート](https://docs.nvidia.com/cuda/cuquantum/26.12.0/cutensornet/release-notes.html#cutensornet-v2-16-0)ではcuTENSOR 2.9.0以上が必須ですが、同バージョンの[概要のPrerequisites](https://docs.nvidia.com/cuda/cuquantum/26.12.0/cutensornet/index.html)では2.8.0以上と記載されています。本表ではバージョン固有のリリースノートのより厳しい要件を採用しています。CUDAの対応メジャーバージョンは同概要、CCの範囲は[cuTENSOR 2.9.0の対応SM一覧](https://docs.nvidia.com/cuda/cutensor/2.9.0/index.html#support)に基づきます。最新の正式版NVHPC 26.11の[同梱コンポーネント表](https://docs.nvidia.com/hpc-sdk/archive/26.11/release-notes/index.html#release-component-versions)ではCUDA 12・13ともに同梱cuTENSORは最大2.8.1であるため、同梱版のみでは要件を満たしません。別途cuTENSOR 2.9.0以上を導入する場合はこの限りではありません。なお、実験的な分散QR/SVDにはcuTENSOR 2.9.xおよびcuSOLVERMp 0.10.xが必要です。
 
 ## NVHPC同梱のcuTENSORバージョン
 
