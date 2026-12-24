@@ -1,0 +1,5 @@
+# Prose is normalized by textlint, not Prettier. Prettier rewrites emphasis
+# markers, and since 3.9.9 it no longer parses $...$ inside emphasis as math,
+# which escapes or rewrites the underscores in TeX subscripts.
+articles/
+books/
