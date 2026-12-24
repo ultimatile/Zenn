@@ -1,5 +1,5 @@
-// Periodic chain of n = 6 sites: the mirror axis through any site c passes
-// through the opposite site, so every site is a mirror center even for even n.
+// Periodic chain of N = 6 sites (numbered from 1): the mirror axis through any site c passes
+// through the opposite site, so every site is a mirror center even for even N.
 #import "@preview/cetz:0.4.2"
 
 #set page(width: auto, height: auto, margin: 8pt)
@@ -40,11 +40,11 @@
     let (x, y) = p(i)
     circle((x, y), radius: r, fill: if i == c { ref-fill } else { white }, stroke: 1pt)
     if calc.abs(x) < 1e-9 {
-      let lab = if i == c { $c = #i$ } else { $#i$ }
+      let lab = if i == c { $c = #(i + 1)$ } else { $#(i + 1)$ }
       content((x + 0.4, y), anchor: "west", text(0.8em, lab))
     } else {
       let s = 1.0 + 0.55 / R
-      content((x * s, y * s), text(0.8em)[$#i$])
+      content((x * s, y * s), text(0.8em)[$#(i + 1)$])
     }
   }
 })

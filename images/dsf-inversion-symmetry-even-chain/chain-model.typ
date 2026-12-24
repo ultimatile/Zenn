@@ -1,4 +1,4 @@
-// Open spin-1/2 Heisenberg chain H = J sum_x S_x . S_{x+1} on sites x = 0, ..., n-1.
+// Open spin-1/2 Heisenberg chain H = J sum_i S_i . S_{i+1} on sites i = 1, ..., N.
 #import "@preview/cetz:0.4.2"
 
 #set page(width: auto, height: auto, margin: 8pt)
@@ -11,12 +11,12 @@
   let r = 0.28
   // x positions of the drawn sites and their labels; `none` marks the gap.
   let sites = (
-    (0.0, $0$),
-    (1.2, $1$),
-    (2.4, $2$),
+    (0.0, $1$),
+    (1.2, $2$),
+    (2.4, $3$),
     (none, none),
-    (4.8, $n-2$),
-    (6.0, $n-1$),
+    (4.8, $N-1$),
+    (6.0, $N$),
   )
 
   // bonds

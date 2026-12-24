@@ -1,6 +1,6 @@
-// Nearest-neighbour correlations <S_x . S_{x+1}> of the n = 12 open Heisenberg
-// chain ground state (exact diagonalization). The reference site c = 6 and the
-// mirror center x = 5.5 are marked.
+// Nearest-neighbour correlations <S_i . S_{i+1}> of the N = 12 open Heisenberg
+// chain ground state (exact diagonalization). Sites are numbered from 1; the reference site c = 7 and the
+// mirror center i = 6.5 are marked.
 #import "@preview/cetz:0.4.2"
 
 #set page(width: auto, height: auto, margin: 8pt)
@@ -35,7 +35,7 @@
       line((-0.6, yv(e)), (pos(n - 1) + 0.4, yv(e)), stroke: (paint: luma(85%), thickness: 0.4pt))
     }
   }
-  content((-1.75, yv(-0.35)), angle: 90deg, text(0.85em)[$chevron.l bold(S)_x dot bold(S)_(x+1) chevron.r$])
+  content((-1.75, yv(-0.35)), angle: 90deg, text(0.85em)[$chevron.l bold(S)_i dot bold(S)_(i+1) chevron.r$])
 
   // zero line
   line((-0.6, yv(0)), (pos(n - 1) + 0.4, yv(0)), stroke: 0.7pt)
@@ -54,9 +54,9 @@
   }
   for i in range(n) {
     circle((pos(i), yc), radius: 0.17, fill: if i == 6 { ref-fill } else { white }, stroke: 0.8pt)
-    content((pos(i), yc - 0.4), text(0.7em)[$#i$])
+    content((pos(i), yc - 0.4), text(0.7em)[$#(i + 1)$])
   }
-  content((pos(6) + 0.3, yc + 0.42), text(0.75em)[$c = 6$])
+  content((pos(6) + 0.3, yc + 0.42), text(0.75em)[$c = 7$])
 
   // mirror center, interrupted around the value label of the central bar,
   // labeled at its top end
