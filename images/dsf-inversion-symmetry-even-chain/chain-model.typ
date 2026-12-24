@@ -43,7 +43,4 @@
   // open ends
   content((-0.5, 0), anchor: "east", text(0.85em, jp[開放端]))
   content((6.5, 0), anchor: "west", text(0.85em, jp[開放端]))
-
-  // Hamiltonian
-  content((3.0, -1.65), $H = J display(sum_(x=0)^(n-2)) bold(S)_x dot bold(S)_(x+1)$)
 })
