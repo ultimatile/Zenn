@@ -27,7 +27,7 @@ $$
 
 ### 円を離れる一歩と円に沿う一歩
 
-もっとも小さいユニタリ群から始める．$1\times1$のユニタリ行列とは$\bar zz=1$，すなわち$|z|=1$を満たす複素数$z$のことなので，$U(1)$は複素平面の単位円周$S^1$である．目的函数には
+もっとも小さいユニタリ群から始める．$1\times1$のユニタリ行列とは$z^\ast z=1$（$z^\ast$は$z$の複素共役），すなわち$|z|=1$を満たす複素数$z$のことなので，$U(1)$は複素平面の単位円周$S^1$である．目的函数には
 
 $$
 f(z)=|z-b|^2
@@ -39,15 +39,15 @@ $$
 f(\mathrm{e}^{\mathrm{i}\theta})=1+r^2-2r\cos(\theta-\varphi)
 $$
 
-となる（余弦定理そのものである）．最小は$\theta=\varphi$，すなわち$z^*=b/|b|$（$b$を原点方向に円へ射影した点）と読み取れる．これは[以前の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes)で扱った「与えられた行列に最も近いユニタリ行列を求める問題」（ユニタリProcrustes問題の特殊形）の$n=1$の場合にほかならず，$b=(b/|b|)\,|b|$は$1\times1$の[極分解](https://en.wikipedia.org/wiki/Polar_decomposition)である．答えがわかっている問題をあえて勾配法で解き，一歩一歩を図と手計算で確かめるのが本節の趣旨である．
+となる（余弦定理そのものである）．最小は$\theta=\varphi$，すなわち$z_\mathrm{opt}=b/|b|$（$b$を原点方向に円へ射影した点）と読み取れる．これは[以前の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes)で扱った「与えられた行列に最も近いユニタリ行列を求める問題」（ユニタリProcrustes問題の特殊形）の$n=1$の場合にほかならず，$b=(b/|b|)\,|b|$は$1\times1$の[極分解](https://en.wikipedia.org/wiki/Polar_decomposition)である．答えがわかっている問題をあえて勾配法で解き，一歩一歩を図と手計算で確かめるのが本節の趣旨である．
 
 勾配には，複素数・行列のままで扱える定義を使う．実数値函数$f$の微小変化を実内積で
 
 $$
-\mathrm{d}f=\langle\nabla f,\mathrm{d}z\rangle_{\mathbb{R}},\qquad\langle u,v\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}(\bar uv)
+\mathrm{d}f=\langle\nabla f,\mathrm{d}z\rangle_{\mathbb{R}},\qquad\langle u,v\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}(u^\ast v)
 $$
 
-と書いたときの$\nabla f$を勾配と定める．[Newton-Schulz法の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes-newton-schulz)の「行列値函数の勾配」の節と同じ定義で，複素平面$\mathbb{C}$を実平面$\mathbb{R}^2$とみなしたときの通常の勾配に一致する．$f(z)=|z-b|^2$なら$\mathrm{d}f=\overline{\mathrm{d}z}\,(z-b)+\overline{(z-b)}\,\mathrm{d}z=2\operatorname{Re}\bigl(\overline{(z-b)}\,\mathrm{d}z\bigr)$より
+と書いたときの$\nabla f$を勾配と定める．[Newton-Schulz法の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes-newton-schulz)の「行列値函数の勾配」の節と同じ定義で，複素平面$\mathbb{C}$を実平面$\mathbb{R}^2$とみなしたときの通常の勾配に一致する．$f(z)=|z-b|^2$なら$\mathrm{d}f=(\mathrm{d}z)^\ast\,(z-b)+(z-b)^\ast\,\mathrm{d}z=2\operatorname{Re}\bigl((z-b)^\ast\,\mathrm{d}z\bigr)$より
 
 $$
 \nabla f=2(z-b)
@@ -67,7 +67,7 @@ $$
 
 ### 接空間とLie代数$\mathfrak{u}(1)$
 
-「円に沿って動く」を微分の言葉にする．円上を走る曲線$z(t)\in S^1$（$z(0)=z$）は$|z(t)|^2=1$を保つので，微分すると$\operatorname{Re}(\bar z\dot z)=0$．つまり$\bar z\dot z$は純虚数で，$|z|=1$より$\dot z\in\mathrm{i}\mathbb{R}z$となる．点$z$で円に接する方向の全体
+「円に沿って動く」を微分の言葉にする．円上を走る曲線$z(t)\in S^1$（$z(0)=z$）は$|z(t)|^2=1$を保つので，微分すると$\operatorname{Re}(z^\ast\dot z)=0$．つまり$z^\ast\dot z$は純虚数で，$|z|=1$より$\dot z\in\mathrm{i}\mathbb{R}z$となる．点$z$で円に接する方向の全体
 
 $$
 T_zS^1=\{\mathrm{i}\omega z\mid\omega\in\mathbb{R}\}=\mathrm{i}\mathbb{R}\,z
@@ -86,24 +86,24 @@ $$
 あとは勾配の接方向成分を取り出せば，円に沿った最急降下が組み上がる．$\nabla f$の$T_zS^1$への直交射影は
 
 $$
-\operatorname{grad}f(z)=\langle\mathrm{i}z,\nabla f\rangle_{\mathbb{R}}\,\mathrm{i}z=Sz,\qquad S\coloneqq\operatorname{skew}(\nabla f\,\bar z),\quad\operatorname{skew}(w)\coloneqq\frac{w-\bar w}{2}
+\operatorname{grad}f(z)=\langle\mathrm{i}z,\nabla f\rangle_{\mathbb{R}}\,\mathrm{i}z=Sz,\qquad S\coloneqq\operatorname{skew}(\nabla f\,z^\ast),\quad\operatorname{skew}(w)\coloneqq\frac{w-w^\ast}{2}
 $$
 
 と書ける．$\operatorname{skew}$は複素数の純虚部分$\mathrm{i}\operatorname{Im}w$を取り出す操作である．2つ目の等号はよい練習問題なので，まず手で確かめてから下のdetailsと突き合わせてほしい．この$\operatorname{grad}f$が**Riemann勾配**，つまり多様体上での勾配の姿である．降下の一歩は，接ベクトル$-\eta\operatorname{grad}f(z)=-\eta Sz$を初速とする測地線に沿って
 
 $$
-z_{k+1}=\mathrm{e}^{-\eta S_k}z_k,\qquad S_k=\operatorname{skew}\bigl(\nabla f(z_k)\,\bar z_k\bigr)
+z_{k+1}=\mathrm{e}^{-\eta S_k}z_k,\qquad S_k=\operatorname{skew}\bigl(\nabla f(z_k)\,z_k^\ast\bigr)
 $$
 
 と取る．$S_k$は純虚数なので$|\mathrm{e}^{-\eta S_k}|=1$であり，$|z_{k+1}|=|z_k|=1$が厳密に保たれる．射影も正規化も要らない．
 
 :::details Riemann勾配の式の確認
 
-$z$での単位接ベクトルは$\mathrm{i}z$なので，射影の係数は$\langle\mathrm{i}z,\nabla f\rangle_{\mathbb{R}}=\operatorname{Re}(\overline{\mathrm{i}z}\,\nabla f)=\operatorname{Re}(-\mathrm{i}\bar z\nabla f)=\operatorname{Im}(\bar z\nabla f)$である．よって射影は$\operatorname{Im}(\bar z\nabla f)\,\mathrm{i}z=\bigl(\mathrm{i}\operatorname{Im}(\nabla f\,\bar z)\bigr)z=\operatorname{skew}(\nabla f\,\bar z)\,z=Sz$となる（複素数の積は可換なので$\bar z\nabla f=\nabla f\,\bar z$）．
+$z$での単位接ベクトルは$\mathrm{i}z$なので，射影の係数は$\langle\mathrm{i}z,\nabla f\rangle_{\mathbb{R}}=\operatorname{Re}((\mathrm{i}z)^\ast\,\nabla f)=\operatorname{Re}(-\mathrm{i}z^\ast\nabla f)=\operatorname{Im}(z^\ast\nabla f)$である．よって射影は$\operatorname{Im}(z^\ast\nabla f)\,\mathrm{i}z=\bigl(\mathrm{i}\operatorname{Im}(\nabla f\,z^\ast)\bigr)z=\operatorname{skew}(\nabla f\,z^\ast)\,z=Sz$となる（複素数の積は可換なので$z^\ast\nabla f=\nabla f\,z^\ast$）．
 
 :::
 
-なお$1\times1$では「純虚部分を取る」と書いたが，複素数$w$を$1\times1$行列とみれば$\bar w$は随伴$w^\dagger$であり，$\operatorname{skew}(w)=(w-w^\dagger)/2$は「反Hermite部分を取る」操作である．この形のまま$n\times n$へ持ち上がる．
+なお$1\times1$では「純虚部分を取る」と書いたが，複素数$w$を$1\times1$行列とみれば$w^\ast$は随伴$w^\dagger$であり，$\operatorname{skew}(w)=(w-w^\dagger)/2$は「反Hermite部分を取る」操作である．この形のまま$n\times n$へ持ち上がる．
 
 ### 角度で見れば1次元の勾配降下
 
@@ -117,7 +117,7 @@ $$
 
 :::details 角度の微分との一致の確認
 
-本文で求めた$f(\mathrm{e}^{\mathrm{i}\theta})=1+r^2-2r\cos(\theta-\varphi)$より$f'(\theta)=2r\sin(\theta-\varphi)$．一方$\nabla f\,\bar z=2(z-b)\bar z=2(1-b\bar z)$より$S=\mathrm{i}\operatorname{Im}\bigl(2(1-b\bar z)\bigr)=-2\mathrm{i}\operatorname{Im}(b\bar z)=2\mathrm{i}\operatorname{Im}(\bar bz)=2\mathrm{i}r\sin(\theta-\varphi)=\mathrm{i}f'(\theta)$となる．
+本文で求めた$f(\mathrm{e}^{\mathrm{i}\theta})=1+r^2-2r\cos(\theta-\varphi)$より$f'(\theta)=2r\sin(\theta-\varphi)$．一方$\nabla f\,z^\ast=2(z-b)z^\ast=2(1-bz^\ast)$より$S=\mathrm{i}\operatorname{Im}\bigl(2(1-bz^\ast)\bigr)=-2\mathrm{i}\operatorname{Im}(bz^\ast)=2\mathrm{i}\operatorname{Im}(b^\ast z)=2\mathrm{i}r\sin(\theta-\varphi)=\mathrm{i}f'(\theta)$となる．
 
 :::
 
@@ -146,7 +146,7 @@ print(abs(abs(z) - 1))      # 4.4e-16: never left the circle
 | ---- | ---- |
 | $\mathrm{i}\mathbb{R}$（単位元での接方向） | Lie代数$\mathfrak{u}(n)$ |
 | $\mathrm{i}\mathbb{R}\,z$ | 接空間$T_U$ |
-| $\operatorname{skew}(\nabla f\,\bar z)\,z$ | Riemann勾配$\operatorname{grad}f$ |
+| $\operatorname{skew}(\nabla f\,z^\ast)\,z$ | Riemann勾配$\operatorname{grad}f$ |
 | $\mathrm{i}\alpha\mapsto\mathrm{e}^{\mathrm{i}\alpha}$ | 指数写像（測地線） |
 | $w/\vert w\vert$への正規化 | レトラクション（極分解射影） |
 
@@ -227,7 +227,7 @@ $$
 U_{k+1}=\mathrm{e}^{-\eta S_k}U_k,\qquad S_k=\operatorname{skew}\bigl(\nabla f(U_k)\,U_k^\dagger\bigr),\qquad\operatorname{skew}(M)\coloneqq\frac{M-M^\dagger}{2}
 $$
 
-となる．円の式で$\bar z$を$U^\dagger$に読み替えただけである．性質を並べる．
+となる．円の式で$z^\ast$を$U^\dagger$に読み替えただけである．性質を並べる．
 
 - 制約が厳密に保たれる: $\mathrm{e}^{-\eta S_k}$がユニタリなので$U_{k+1}^\dagger U_{k+1}=U_k^\dagger U_k=I_n$．丸め誤差以外で多様体から離れない．ステップ幅が大きすぎても制約が壊れるのではなく「回りすぎる」だけである．
 - 降下方向である: $\frac{\mathrm{d}}{\mathrm{d}t}f(\mathrm{e}^{-tS}U)\big|_{t=0}=-\|S\|_\mathrm{F}^2\leq0$で，$S\neq0$なら必ず$f$が下がる向きに出発する．
