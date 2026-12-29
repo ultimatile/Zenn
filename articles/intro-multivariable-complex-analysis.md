@@ -62,7 +62,7 @@ $$
 「一点で複素微分可能」と「その点の周りで正則」は少し違う条件です。
 複素解析で強力な定理を使うときは、たいてい一点だけで微分可能という条件ではなく、点の周りの小さな円板上で正則であるという条件を置きます。
 
-$z = x + iy$と書いて$f(z) = u(x, y) + i v(x, y)$と分解すると、$f$が十分滑らかな場合、複素微分可能性はCauchy-Riemann方程式
+$z = x + \mathrm{i}y$と書いて$f(z) = u(x, y) + \mathrm{i} v(x, y)$と分解すると、$f$が十分滑らかな場合、複素微分可能性はCauchy-Riemann方程式
 
 $$
 \frac{\partial u}{\partial x} = \frac{\partial v}{\partial y}, \qquad
@@ -76,12 +76,12 @@ $$
 \frac{\partial}{\partial z}
 = \frac{1}{2}\left(
 \frac{\partial}{\partial x}
-- i \frac{\partial}{\partial y}
+- \mathrm{i} \frac{\partial}{\partial y}
 \right), \qquad
 \frac{\partial}{\partial \bar{z}}
 = \frac{1}{2}\left(
 \frac{\partial}{\partial x}
-+ i \frac{\partial}{\partial y}
++ \mathrm{i} \frac{\partial}{\partial y}
 \right)
 $$
 
@@ -101,7 +101,7 @@ $|z|^2$は実微分可能どころか滑らかな函数ですが、$\bar{z}$に�
 点を
 
 $$
-z = (z_1, \ldots, z_n), \qquad z_j = x_j + i y_j
+z = (z_1, \ldots, z_n), \qquad z_j = x_j + \mathrm{i} y_j
 $$
 
 と書きます。
@@ -127,12 +127,12 @@ $$
 \frac{\partial}{\partial z_j}
 = \frac{1}{2}\left(
 \frac{\partial}{\partial x_j}
-- i \frac{\partial}{\partial y_j}
+- \mathrm{i} \frac{\partial}{\partial y_j}
 \right), \qquad
 \frac{\partial}{\partial \bar{z}_j}
 = \frac{1}{2}\left(
 \frac{\partial}{\partial x_j}
-+ i \frac{\partial}{\partial y_j}
++ \mathrm{i} \frac{\partial}{\partial y_j}
 \right)
 $$
 
@@ -166,8 +166,8 @@ $$
 $f$が円板の近傍で正則なら、
 
 $$
-f(a) = \frac{1}{2\pi i} \int_{|\zeta-a|=r}
-\frac{f(\zeta)}{\zeta-a} d\zeta
+f(a) = \frac{1}{2\pi \mathrm{i}} \int_{|\zeta-a|=r}
+\frac{f(\zeta)}{\zeta-a} \mathrm{d}\zeta
 $$
 
 が成り立ちます。
@@ -185,13 +185,13 @@ $$
 
 $$
 f(z)
-= \frac{1}{(2\pi i)^n}
+= \frac{1}{(2\pi \mathrm{i})^n}
 \int_{|\zeta_1-a_1|=r_1}
 \cdots
 \int_{|\zeta_n-a_n|=r_n}
 \frac{f(\zeta_1,\ldots,\zeta_n)}
 {(\zeta_1-z_1)\cdots(\zeta_n-z_n)}
-d\zeta_n \cdots d\zeta_1
+\mathrm{d}\zeta_n \cdots \mathrm{d}\zeta_1
 $$
 
 が成り立ちます。
@@ -376,14 +376,14 @@ $$
 たとえば
 
 $$
-f(z)=z^2+1,\qquad f(z)=e^z
+f(z)=z^2+1,\qquad f(z)=\mathrm{e}^z
 $$
 
 はいずれも整函数です。
 多変数では
 
 $$
-f(z_1,z_2)=z_1^2+z_1z_2+e^{z_2}
+f(z_1,z_2)=z_1^2+z_1z_2+\mathrm{e}^{z_2}
 $$
 
 のようなものが整函数です。
@@ -437,14 +437,14 @@ $f$が有界なら$g$も有界なので、一変数のLiouvilleの定理から$g
 これは多変数正則函数を調べるときの基本的な手筋です。
 
 ただし物理で出てくる函数に対して「有界」という仮定はかなり強いです。
-たとえば$e^{-z^2}$は実軸上では減衰しますが、虚軸方向では$e^{y^2}$のように増大します。
+たとえば$\mathrm{e}^{-z^2}$は実軸上では減衰しますが、虚軸方向では$\mathrm{e}^{y^2}$のように増大します。
 複素化した変数全体で有界であることは、実軸上で有界であることよりはるかに強い条件です。
 
 量子力学で正則函数を使う代表例としてBargmann-Fock表示があります。
 そこでは状態を整函数として表しますが、単に有界な整函数を見るのではなく、Gaussian重み付きの内積
 
 $$
-\int_{\mathbb{C}^n} |f(z)|^2 e^{-|z|^2} d\mu(z)
+\int_{\mathbb{C}^n} |f(z)|^2 \mathrm{e}^{-|z|^2} \mathrm{d}\mu(z)
 $$
 
 のような条件を課します。

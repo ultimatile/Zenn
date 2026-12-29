@@ -416,14 +416,14 @@ $$
 |\psi(\theta,\varphi)\rangle
 =\cos\frac{\theta}{2}|0\rangle
 +\mathrm{e}^{\mathrm{i}\varphi}\sin\frac{\theta}{2}|1\rangle,
-\qquad d\mu=\frac{\sin\theta\,d\theta\,d\varphi}{4\pi},
+\qquad \mathrm{d}\mu=\frac{\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi}{4\pi},
 \quad 0\le\theta\le\pi,\quad 0\le\varphi<2\pi
 $$
 
 として、
 
 $$
-\mathrm{EP}(U)=\int d\mu(\psi_1)\,d\mu(\psi_2)\,
+\mathrm{EP}(U)=\int \mathrm{d}\mu(\psi_1)\,\mathrm{d}\mu(\psi_2)\,
 E\!\left(U|\psi_1\rangle|\psi_2\rangle\right)
 $$
 
@@ -587,10 +587,10 @@ $$
 
 ### 対称ユニタリ行列の実部と虚部を同時対角化する
 
-$M=\mathcal{B}^\dagger U\mathcal{B}$から$N=M^TM$を作る。$T$は共役を取らない転置である。$K_m^T K_m=I$なので、左側の局所演算が消える。
+$M=\mathcal{B}^\dagger U\mathcal{B}$から$N=M^\mathrm{T}M$を作る。$\mathrm{T}$は共役を取らない転置である。$K_m^\mathrm{T} K_m=I$なので、左側の局所演算が消える。
 
 $$
-N={K'_m}^T D^2 K'_m
+N={K'_m}^\mathrm{T} D^2 K'_m
 $$
 
 $N$は対称かつユニタリである。実部と虚部を$N=A+\mathrm{i}B$と書くと、$A$と$B$は実対称であり、
@@ -599,7 +599,7 @@ $$
 N^\dagger N=A^2+B^2+\mathrm{i}[A,B]=I
 $$
 
-の虚部から$[A,B]=0$が分かる。したがって$A$と$B$を同時に対角化する実直交行列$V$が存在する。必要に応じて列を1つ反転すれば$V\in SO(4)$にできる。$V^TNV=D^2$とおけば、右側の局所演算の候補は$K'_m=V^T$である。
+の虚部から$[A,B]=0$が分かる。したがって$A$と$B$を同時に対角化する実直交行列$V$が存在する。必要に応じて列を1つ反転すれば$V\in SO(4)$にできる。$V^\mathrm{T}NV=D^2$とおけば、右側の局所演算の候補は$K'_m=V^\mathrm{T}$である。
 
 ### 固有位相からWeylパラメータを求める
 
@@ -624,10 +624,10 @@ $$
 
 ### 局所演算を復元し、Weyl chamberに移す
 
-$M=K_mDV^T$から、左の局所演算は$K_m=MVD^{-1}$となる。この行列はユニタリで$K_m^TK_m=I$も満たすため、実直交行列である。$\det M=\det V=\det D=1$なので、$K_m\in SO(4)$となる。左右の局所演算を計算基底へ戻す。
+$M=K_mDV^\mathrm{T}$から、左の局所演算は$K_m=MVD^{-1}$となる。この行列はユニタリで$K_m^\mathrm{T}K_m=I$も満たすため、実直交行列である。$\det M=\det V=\det D=1$なので、$K_m\in SO(4)$となる。左右の局所演算を計算基底へ戻す。
 
 $$
-K' = \mathcal{B}\, V^T\, \mathcal{B}^\dagger,\qquad K = \mathcal{B}\, (M V D^{-1})\, \mathcal{B}^\dagger
+K' = \mathcal{B}\, V^\mathrm{T}\, \mathcal{B}^\dagger,\qquad K = \mathcal{B}\, (M V D^{-1})\, \mathcal{B}^\dagger
 $$
 
 $K$と$K'$はそれぞれ$A\otimes C$の形に分解できる。実装例では、4×4行列のうち絶対値が最大の要素を含む2×2ブロックを使って片方の因子を復元し、残りの因子を各ブロックとの比例関係から求める。
@@ -680,7 +680,7 @@ $$
 
 クラスタ単位で扱う理由は摂動の効き方にある。クラスタ$\mathcal{C}$と残りの固有値の分離を$\delta = \min_{\lambda \in \mathcal{C},\, \mu \notin \mathcal{C}}|\lambda - \mu|$とすると、Davis–Kahanの$\sin\Theta$定理により、摂動$E$に対する不変部分空間のずれは$\|\sin\Theta\| \lesssim \|E\|/\delta$で抑えられる。クラスタ内部の個々の固有ベクトルは内部ギャップが0に近づくと定まらないが、クラスタ全体が張る部分空間は外側の分離$\delta$でしか劣化しない。2段目の`eigh`をこの部分空間の内側に閉じ込めるのはそのためである。
 
-$V_\mathrm{tmp}$の列を$H_1$の固有値クラスタに分け、クラスタごとに$V_g^T H_2 V_g$を対角化する。各クラスタの回転$R_g$をブロック対角に並べた行列を$R$とすると、最終的な固有ベクトル行列は
+$V_\mathrm{tmp}$の列を$H_1$の固有値クラスタに分け、クラスタごとに$V_g^\mathrm{T} H_2 V_g$を対角化する。各クラスタの回転$R_g$をブロック対角に並べた行列を$R$とすると、最終的な固有ベクトル行列は
 
 $$
 V = V_\mathrm{tmp} R

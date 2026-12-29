@@ -126,6 +126,18 @@ published: false       # true=公開 / false=下書き
 - ブロック: `$$` で挟む。**`$$` の前後は空行**でないと正しく埋め込まれないことがある。
 - インライン: `$a\ne0$` のように `$` ひとつで挟む。
 
+#### 数式の字体と記法
+
+[IUPAPのRed Book](https://archive2.iupap.org/wp-content/uploads/2014/05/A4.pdf)（1.1.2節と5章）におおむね従う。変数は斜体、意味の決まった記号は立体とする。図の中の数式（Typst・TikZ・matplotlib・html-embed の MathML）にも適用する。
+
+- **Napier数・虚数単位・微分の d は立体**: `\mathrm{e}`・`\mathrm{i}`・`\mathrm{d}`。例: `$\int \mathrm{d}t\,\mathrm{e}^{\mathrm{i}\omega t}$`、`$\frac{\mathrm{d}f}{\mathrm{d}t}$`。微分の d には、全微分 `\mathrm{d}f`、積分の測度 `\mathrm{d}\mu`、外微分 `\mathrm{d}\omega`、写像の微分 `\mathrm{d}\iota` を含む。偏微分は `\partial` のまま。
+- **説明的な添字は立体**: 語の略や人名の頭文字など（`k_\mathrm{B}`、`\|A\|_\mathrm{F}`、`D_\text{MPS}`）。変数や番号を表す添字は斜体（`x_i`、`C_p`）。
+- **名前の決まった函数・演算は立体**: `\sin`・`\det` のように命令があればそれを使い、無ければ `\operatorname{tr}` のように書く。
+- **単位は立体**: `10\,\mathrm{ms}`。
+- **転置は `^\mathrm{T}` か `^\top`、複素共役は `^\ast`、共役転置は `^\dagger`**。
+- **同じ字でも変数なら斜体のままにする**: 添字 `i`、次元 `d`、群の単位元 `e`、誤差ベクトル `|e\rangle` など。文脈で決まるので一括置換しない。
+- **例外**: 原論文の記法を直接使う場合や、分野で定着した記法がある場合（複素幾何の `\bar\partial`・`g_{i\bar j}` など）は、上の規則よりそちらを優先してよい。
+
 ### Zenn独自記法
 
 - **メッセージ**: `:::message` … `:::` / 警告は `:::message alert` … `:::`。本文の前後に空行を入れる（textlint `ja-no-mixed-period` 誤検出回避。詳細は文章品質節）。

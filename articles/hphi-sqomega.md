@@ -17,13 +17,13 @@ G(\bm{q},\omega)&=\lim _{\eta \rightarrow +0}\left\langle\psi_1\left|\hat{S}^z(-
 $$
 
 $$
-S^{z z}(q, \omega)=\frac{1}{N} \sum_{j, j^{\prime}=1}^{N} e^{-i q\left(j-j^{\prime}\right)} \int_{-\infty}^{+\infty} d t e^{i \omega t}\left\langle S_{j}^{z}(t) S_{j^{\prime}}^{z}(0)\right\rangle
+S^{z z}(q, \omega)=\frac{1}{N} \sum_{j, j^{\prime}=1}^{N} \mathrm{e}^{-\mathrm{i} q\left(j-j^{\prime}\right)} \int_{-\infty}^{+\infty} \mathrm{d} t \mathrm{e}^{\mathrm{i} \omega t}\left\langle S_{j}^{z}(t) S_{j^{\prime}}^{z}(0)\right\rangle
 $$
 
 
 $E_1$は基底状態のenergy.
 
-基底状態の固有状態が必要なのでまず通常の基底状態対角化計算を行います.
+基底状態の固有状態が必要なのでまず通常の基底状態の対角化計算をします.
 
 ```:gs.in
 method = "cg"

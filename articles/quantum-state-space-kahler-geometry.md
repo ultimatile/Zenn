@@ -16,7 +16,7 @@ published: false
 特に規格化済みの状態では、全体位相
 
 $$
-|\psi\rangle \sim e^{i\theta}|\psi\rangle
+|\psi\rangle \sim \mathrm{e}^{\mathrm{i}\theta}|\psi\rangle
 $$
 
 を同一視します。
@@ -81,7 +81,7 @@ $$
 閉じているとは
 
 $$
-d\omega=0
+\mathrm{d}\omega=0
 $$
 
 という条件です。
@@ -89,7 +89,7 @@ $$
 
 ### 概複素構造と複素多様体
 
-概複素構造とは、各接空間に「$i$倍」のような作用素$J$を入れたものです。
+概複素構造とは、各接空間に「$\mathrm{i}$倍」のような作用素$J$を入れたものです。
 つまり
 
 $$
@@ -135,7 +135,7 @@ Kähler多様体とは、複素多様体にHermite計量が入り、そのKähle
 つまり
 
 $$
-d\omega=0
+\mathrm{d}\omega=0
 $$
 
 が成り立つHermite多様体です。
@@ -163,11 +163,11 @@ $$
 
 と書けるとき、$K$をKählerポテンシャルと呼びます。
 
-ここで$\partial$と$\bar\partial$は、外微分$d$を複素座標の向きに分けたものです。
+ここで$\partial$と$\bar\partial$は、外微分$\mathrm{d}$を複素座標の向きに分けたものです。
 局所的には
 
 $$
-d=\partial+\bar\partial
+\mathrm{d}=\partial+\bar\partial
 $$
 
 であり、函数$f(z,\bar z)$に対して
@@ -176,12 +176,12 @@ $$
 \partial f
 =
 \sum_i
-\frac{\partial f}{\partial z_i}dz_i,
+\frac{\partial f}{\partial z_i}\mathrm{d}z_i,
 \qquad
 \bar\partial f
 =
 \sum_i
-\frac{\partial f}{\partial \bar z_i}d\bar z_i
+\frac{\partial f}{\partial \bar z_i}\mathrm{d}\bar z_i
 $$
 
 と定義されます。
@@ -192,7 +192,7 @@ $$
 =
 \sum_{i,j}
 \frac{\partial^2 K}{\partial z_i\partial \bar z_j}
-dz_i\wedge d\bar z_j
+\mathrm{d}z_i\wedge \mathrm{d}\bar z_j
 $$
 
 です。
@@ -201,7 +201,7 @@ $$
 $$
 \omega
 =
-i\partial\bar\partial K
+\mathrm{i}\partial\bar\partial K
 $$
 
 と書けます。
@@ -210,9 +210,9 @@ $$
 実際、$\partial^2=\bar\partial^2=0$と$\partial\bar\partial=-\bar\partial\partial$から
 
 $$
-d(i\partial\bar\partial K)
+\mathrm{d}(\mathrm{i}\partial\bar\partial K)
 =
-i(\partial+\bar\partial)\partial\bar\partial K
+\mathrm{i}(\partial+\bar\partial)\partial\bar\partial K
 =0
 $$
 
@@ -273,7 +273,7 @@ $$
 さらに、複素構造$J_{\mathcal{H}}$を
 
 $$
-J_{\mathcal{H}}u = iu
+J_{\mathcal{H}}u = \mathrm{i}u
 $$
 
 で定義します。
@@ -301,16 +301,16 @@ $$
 しかもこれらは互いに両立しています。
 この意味で、$\mathbb{C}^N$は最も基本的なKähler多様体です。
 
-もっと座標で書くと、$z_j=x_j+iy_j$に対して
+もっと座標で書くと、$z_j=x_j+\mathrm{i}y_j$に対して
 
 $$
-ds^2 = \sum_j (dx_j^2+dy_j^2)
+\mathrm{d}s^2 = \sum_j (\mathrm{d}x_j^2+\mathrm{d}y_j^2)
 $$
 
 であり、
 
 $$
-\omega_{\mathcal{H}} = \sum_j dx_j\wedge dy_j
+\omega_{\mathcal{H}} = \sum_j \mathrm{d}x_j\wedge \mathrm{d}y_j
 $$
 
 です。
@@ -352,7 +352,7 @@ $$
 この上でまだ全体位相
 
 $$
-|\psi\rangle \mapsto e^{i\theta}|\psi\rangle
+|\psi\rangle \mapsto \mathrm{e}^{\mathrm{i}\theta}|\psi\rangle
 $$
 
 が残っています。
@@ -382,13 +382,13 @@ $$
 一方で、全体位相の変化
 
 $$
-|\psi\rangle \mapsto e^{i\theta}|\psi\rangle
+|\psi\rangle \mapsto \mathrm{e}^{\mathrm{i}\theta}|\psi\rangle
 $$
 
 の無限小変化は
 
 $$
-|\delta\psi\rangle=i|\psi\rangle
+|\delta\psi\rangle=\mathrm{i}|\psi\rangle
 $$
 
 です。
@@ -414,19 +414,19 @@ $$
 です。
 
 この直交成分が、$\mathbb{C}P^{N-1}$上の実際の変化を表します。
-全体位相方向$i|\psi\rangle$は射影空間では消えます。
+全体位相方向$\mathrm{i}|\psi\rangle$は射影空間では消えます。
 
 ## Fubini-Study計量
 
 Hilbert空間には内積があります。
 しかし、そのままでは物理状態空間の計量にはなりません。
-なぜなら、$|\psi\rangle$と$e^{i\theta}|\psi\rangle$を同一視しなければならないからです。
+なぜなら、$|\psi\rangle$と$\mathrm{e}^{\mathrm{i}\theta}|\psi\rangle$を同一視しなければならないからです。
 
 そこで、変化$|\delta\psi\rangle$のうち、物理的に意味のある直交成分だけを測ります。
 規格化済み状態では
 
 $$
-ds_{\mathrm{FS}}^2
+\mathrm{d}s_{\mathrm{FS}}^2
 = \langle \delta\psi_\perp|\delta\psi_\perp\rangle
 $$
 
@@ -434,7 +434,7 @@ $$
 展開すると
 
 $$
-ds_{\mathrm{FS}}^2
+\mathrm{d}s_{\mathrm{FS}}^2
 = \langle \delta\psi|\delta\psi\rangle
 - |\langle\psi|\delta\psi\rangle|^2
 $$
@@ -642,7 +642,7 @@ $$
 パラメータの微小変化$\delta\theta$は、状態空間上の接ベクトル
 
 $$
-d\iota(\delta\theta)
+\mathrm{d}\iota(\delta\theta)
 \in
 T_{[\psi]}\mathbb{C}P^{N-1}
 $$
@@ -653,7 +653,7 @@ $$
 $$
 G(\delta\theta,\eta)
 =
--dE(d\iota(\eta))
+-\mathrm{d}E(\mathrm{d}\iota(\eta))
 $$
 
 を満たす方向です。
@@ -710,7 +710,7 @@ $$
 $$
 
 が正則である場合は、さらに強いことが言えます。
-微分$d\iota$が各点で単射なら、$\iota$は正則はめ込みです。
+微分$\mathrm{d}\iota$が各点で単射なら、$\iota$は正則はめ込みです。
 さらに$\iota$が像への同相写像になっていれば、正則埋め込みです。
 このとき像$\mathcal{M}_{\mathrm{ans}}$は$\mathbb{C}P^{N-1}$の複素部分多様体になります。
 
@@ -727,20 +727,20 @@ $$
 複素構造$J_\Theta$は
 
 $$
-d\iota\circ J_\Theta
+\mathrm{d}\iota\circ J_\Theta
 =
-J_{\mathrm{FS}}\circ d\iota
+J_{\mathrm{FS}}\circ \mathrm{d}\iota
 $$
 
 を満たすものとして、$\mathbb{C}P^{N-1}$の複素構造と両立します。
 特に
 
 $$
-d\omega_{\Theta}
+\mathrm{d}\omega_{\Theta}
 =
-d\iota^*\omega_{\mathrm{FS}}
+\mathrm{d}\iota^*\omega_{\mathrm{FS}}
 =
-\iota^*d\omega_{\mathrm{FS}}
+\iota^*\mathrm{d}\omega_{\mathrm{FS}}
 =0
 $$
 
@@ -766,7 +766,7 @@ $$
 $$
 \Psi(\theta)
 \quad\text{と}\quad
-e^{i\alpha(\theta)}\Psi(\theta)
+\mathrm{e}^{\mathrm{i}\alpha(\theta)}\Psi(\theta)
 $$
 
 は、同じ射影空間上の写像
@@ -795,7 +795,7 @@ $$
 が起こります。
 このとき、$\Theta$は変分多様体そのものというより、その上の被覆や冗長な座標系になっています。
 
-微分$d\iota$が単射でない点では、引き戻し計量$G=\iota^*g_{\mathrm{FS}}$が退化します。
+微分$\mathrm{d}\iota$が単射でない点では、引き戻し計量$G=\iota^*g_{\mathrm{FS}}$が退化します。
 これは自然勾配法でQGTが特異行列になる状況に対応します。
 物理的には、あるパラメータ方向に動いても状態が一次では変化しないということです。
 
@@ -908,7 +908,7 @@ $$
 つまり、任意の規格化済み状態は、適当なユニタリ変換で基準状態
 
 $$
-|e_0\rangle=(1,0,\ldots,0)^T
+|e_0\rangle=(1,0,\ldots,0)^\mathrm{T}
 $$
 
 へ移せます。
@@ -951,7 +951,7 @@ Berry接続です。
 規格化済み状態に対して
 
 $$
-A = -\mathrm{Im}\langle\psi|d\psi\rangle
+A = -\mathrm{Im}\langle\psi|\mathrm{d}\psi\rangle
 $$
 
 と置きます。
@@ -960,7 +960,7 @@ $$
 その曲率
 
 $$
-F=dA
+F=\mathrm{d}A
 $$
 
 は射影空間上の2-formに降ります。
@@ -978,7 +978,7 @@ $$
 閉じているとは
 
 $$
-d\omega_{\mathrm{FS}}=0
+\mathrm{d}\omega_{\mathrm{FS}}=0
 $$
 
 ということです。
@@ -992,7 +992,7 @@ $$
 
 $$
 \omega_{\mathrm{FS}}
-= i\partial\bar\partial K
+= \mathrm{i}\partial\bar\partial K
 $$
 
 と書けることから従います。
@@ -1004,25 +1004,25 @@ Berry曲率がシンプレクティック形式になっている、と言って
 
 ## 概複素構造と複素構造
 
-Hilbert空間$\mathcal{H}\simeq\mathbb{C}^N$には、$i$倍による複素構造がありました。
+Hilbert空間$\mathcal{H}\simeq\mathbb{C}^N$には、$\mathrm{i}$倍による複素構造がありました。
 
 $$
-J_{\mathcal{H}}u=iu
+J_{\mathcal{H}}u=\mathrm{i}u
 $$
 
 この構造は射影空間にも降ります。
-なぜなら、$|\psi\rangle$に直交する変化$|\delta\psi_\perp\rangle$に$i$を掛けても、やはり$|\psi\rangle$に直交するからです。
+なぜなら、$|\psi\rangle$に直交する変化$|\delta\psi_\perp\rangle$に$\mathrm{i}$を掛けても、やはり$|\psi\rangle$に直交するからです。
 
 $$
 \langle\psi|\delta\psi_\perp\rangle=0
 \quad\Rightarrow\quad
-\langle\psi|i\delta\psi_\perp\rangle=0
+\langle\psi|\mathrm{i}\delta\psi_\perp\rangle=0
 $$
 
 したがって、射影空間の接空間上で
 
 $$
-J_{\mathrm{FS}}[\delta\psi_\perp]=[i\delta\psi_\perp]
+J_{\mathrm{FS}}[\delta\psi_\perp]=[\mathrm{i}\delta\psi_\perp]
 $$
 
 と定義できます。
@@ -1068,7 +1068,7 @@ $$
 さらに
 
 $$
-d\omega_{\mathrm{FS}}=0
+\mathrm{d}\omega_{\mathrm{FS}}=0
 $$
 
 です。
@@ -1176,7 +1176,7 @@ QGTが特異になる場合も、幾何的にはパラメータ表示の冗長�
 
 $$
 \langle\phi|\psi\rangle,\qquad
-|\psi\rangle\sim e^{i\theta}|\psi\rangle,\qquad
+|\psi\rangle\sim \mathrm{e}^{\mathrm{i}\theta}|\psi\rangle,\qquad
 \chi_{\mu\nu},\qquad
 \text{Berry曲率},\qquad
 \text{自然勾配}

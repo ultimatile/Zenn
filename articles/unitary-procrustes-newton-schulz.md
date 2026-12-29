@@ -29,19 +29,19 @@ $$
 
 次節ではNewton-Schulz反復を、ある実数値の目的函数の勾配降下として導く。その準備として、ここでは行列を変数とする実数値函数の勾配を定義し、勾配を行列のまま式変形して求めてよいことを正当化しておく。
 
-実数値函数 $f\colon\mathbb{C}^{m\times n}\to\mathbb{R}$ を考え、$X$ を $X+dX$ と動かしたときの1次の変化 $df$ が
+実数値函数 $f\colon\mathbb{C}^{m\times n}\to\mathbb{R}$ を考え、$X$ を $X+\mathrm{d}X$ と動かしたときの1次の変化 $\mathrm{d}f$ が
 
 $$
-df=\langle\nabla f,dX\rangle_{\mathbb{R}},\qquad
+\mathrm{d}f=\langle\nabla f,\mathrm{d}X\rangle_{\mathbb{R}},\qquad
 \langle A,B\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}\langle A,B\rangle=\operatorname{Re}\operatorname{tr}(A^\dagger B)
 $$
 
-を満たす行列 $\nabla f$ を、$f$ の点 $X$ での勾配と定義する。$\langle\cdot,\cdot\rangle_{\mathbb{R}}$ はFrobenius内積 $\langle A,B\rangle=\operatorname{tr}(A^\dagger B)$ の実部であり、$\mathbb{C}^{m\times n}$ を実 $2mn$ 次元空間とみなしたときのEuclid内積に一致する。$f$ が実数値で $df$ も実数なので、内積も実部を取った実内積を用いる。$\langle\cdot,\cdot\rangle_{\mathbb{R}}$ は非退化なので、この条件を任意の $dX$ について満たす行列は高々一つであり、勾配は一意に定まる。
+を満たす行列 $\nabla f$ を、$f$ の点 $X$ での勾配と定義する。$\langle\cdot,\cdot\rangle_{\mathbb{R}}$ はFrobenius内積 $\langle A,B\rangle=\operatorname{tr}(A^\dagger B)$ の実部であり、$\mathbb{C}^{m\times n}$ を実 $2mn$ 次元空間とみなしたときのEuclid内積に一致する。$f$ が実数値で $\mathrm{d}f$ も実数なので、内積も実部を取った実内積を用いる。$\langle\cdot,\cdot\rangle_{\mathbb{R}}$ は非退化なので、この条件を任意の $\mathrm{d}X$ について満たす行列は高々一つであり、勾配は一意に定まる。
 
 成分で書けば、この勾配はWirtinger微分で表せる。行列 $X$ の各成分を $X_{ij}=a_{ij}+\mathrm{i}b_{ij}$（$a_{ij},b_{ij}\in\mathbb{R}$）と分け、$f$ を $2mn$ 個の実変数の函数とみなして全微分を取ると、[以前の記事](https://zenn.dev/ultimatile/articles/imaginary-time-evolution-and-steepest-descent#%E5%AE%9F%E5%80%A4%E5%87%BD%E6%95%B0%E3%81%AE%E6%9C%80%E6%80%A5%E9%99%8D%E4%B8%8B%E6%96%B9%E5%90%91%E3%81%AF%E3%81%AB%E9%96%A2%E3%81%99%E3%82%8B%E5%8B%BE%E9%85%8D%E3%81%A0%E3%81%91%E3%81%A7%E6%9B%B8%E3%81%91%E3%82%8B)のベクトルの場合と同じ計算により
 
 $$
-df=\sum_{i=1}^{m}\sum_{j=1}^{n}2\operatorname{Re}\left(\frac{\partial f}{\partial X_{ij}}dX_{ij}\right)=\operatorname{Re}\operatorname{tr}\!\left(\left(2\frac{\partial f}{\partial X^*}\right)^{\!\dagger}dX\right)
+\mathrm{d}f=\sum_{i=1}^{m}\sum_{j=1}^{n}2\operatorname{Re}\left(\frac{\partial f}{\partial X_{ij}}\mathrm{d}X_{ij}\right)=\operatorname{Re}\operatorname{tr}\!\left(\left(2\frac{\partial f}{\partial X^*}\right)^{\!\dagger}\mathrm{d}X\right)
 $$
 
 が得られる。ここで $\partial/\partial X_{ij}^*\coloneqq\frac{1}{2}(\partial/\partial a_{ij}+\mathrm{i}\,\partial/\partial b_{ij})$ はWirtinger微分であり、$(\partial f/\partial X^*)_{ij}=\partial f/\partial X_{ij}^*$ である。したがって勾配は
@@ -52,7 +52,7 @@ $$
 
 と具体的に書ける。
 
-この一意性より、成分ごとのWirtinger微分を経由しなくても、$df$ を行列のまま式変形して $\operatorname{Re}\operatorname{tr}(G^\dagger dX)$ の形に整理し $G$ を読み取れば、それが勾配 $\nabla f$ である。次節ではこの方法で勾配を求める。
+この一意性より、成分ごとのWirtinger微分を経由しなくても、$\mathrm{d}f$ を行列のまま式変形して $\operatorname{Re}\operatorname{tr}(G^\dagger \mathrm{d}X)$ の形に整理し $G$ を読み取れば、それが勾配 $\nabla f$ である。次節ではこの方法で勾配を求める。
 
 ## Newton-Schulz法
 
@@ -64,13 +64,13 @@ $$
 
 を最小化する勾配降下から、Newton-Schulz反復が導かれる。
 
-前準備の方法で、この $f$ の勾配を行列のまま式変形して求める。$X^\dagger X - I_n$ はHermiteなので $f(X) = \frac{1}{4}\operatorname{tr}\!\big((X^\dagger X - I_n)^2\big)$ である。$M := X^\dagger X - I_n$ とおくと $dM = (dX)^\dagger X + X^\dagger dX$ なので、
+前準備の方法で、この $f$ の勾配を行列のまま式変形して求める。$X^\dagger X - I_n$ はHermiteなので $f(X) = \frac{1}{4}\operatorname{tr}\!\big((X^\dagger X - I_n)^2\big)$ である。$M := X^\dagger X - I_n$ とおくと $\mathrm{d}M = (\mathrm{d}X)^\dagger X + X^\dagger \mathrm{d}X$ なので、
 
 $$
-df = \frac{1}{2}\operatorname{tr}(M\,dM) = \operatorname{Re}\operatorname{tr}\!\big((XM)^\dagger dX\big)
+\mathrm{d}f = \frac{1}{2}\operatorname{tr}(M\,\mathrm{d}M) = \operatorname{Re}\operatorname{tr}\!\big((XM)^\dagger \mathrm{d}X\big)
 $$
 
-となる。2つ目の等号は、$M$ がHermiteであることから現れる2項が複素共役となり、その和が実部に等しくなるためである。$df = \langle XM, dX\rangle_{\mathbb{R}}$ と読めば、勾配の一意性より $\nabla f = XM = X(X^\dagger X - I_n)$ である。
+となる。2つ目の等号は、$M$ がHermiteであることから現れる2項が複素共役となり、その和が実部に等しくなるためである。$\mathrm{d}f = \langle XM, \mathrm{d}X\rangle_{\mathbb{R}}$ と読めば、勾配の一意性より $\nabla f = XM = X(X^\dagger X - I_n)$ である。
 
 勾配降下のステップは、ステップ幅 $\eta$ を用いて
 

@@ -214,7 +214,7 @@ $$
 数式で言うと、Step 2のSVDは
 
 $$
-\min_{\text{rank} \le D'_\text{MPS}} \| C^{[s]} - \tilde{C}^{[s]} \|_F^2
+\min_{\text{rank} \le D'_\text{MPS}} \| C^{[s]} - \tilde{C}^{[s]} \|_\mathrm{F}^2
 $$
 
 という局所行列ノルムの最小化問題を解いているだけで、目的の全体誤差

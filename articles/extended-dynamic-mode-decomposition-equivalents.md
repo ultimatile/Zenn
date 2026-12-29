@@ -122,7 +122,7 @@ y(n) = \sum_{k=1}^{K} c_k z_k^n
 
 $$
 
-と表せると仮定します。ここで $z_k = e^{\lambda_k \Delta t}$ は離散時間の固有値（極）、$c_k$ は振幅です。
+と表せると仮定します。ここで $z_k = \mathrm{e}^{\lambda_k \Delta t}$ は離散時間の固有値（極）、$c_k$ は振幅です。
 
 線形予測の関係式
 
@@ -308,7 +308,7 @@ $$
 
 $$
 
-\sum_{j=1}^N C_{ij}(t) f_j = e^{-\hat{\lambda} t} \sum_{j=1}^N C_{ij}(0) f_j
+\sum_{j=1}^N C_{ij}(t) f_j = \mathrm{e}^{-\hat{\lambda} t} \sum_{j=1}^N C_{ij}(0) f_j
 
 $$
 
@@ -326,7 +326,7 @@ $$
 
 $$
 
-\sum_{j=1}^N C_{ij}(t_0 + t) f_j = e^{-\hat{\lambda} t} \sum_{j=1}^N C_{ij}(t_0) f_j
+\sum_{j=1}^N C_{ij}(t_0 + t) f_j = \mathrm{e}^{-\hat{\lambda} t} \sum_{j=1}^N C_{ij}(t_0) f_j
 
 $$
 
@@ -341,7 +341,7 @@ EDMDの枠組みと対応づけると:
 | スピン $S_i$ | 辞書函数 $\psi_i$ |
 | スピン相関行列 $C_{ij}(0)$ | 共分散行列 $\bm{G}$ |
 | 時間遅れ相関行列 $C_{ij}(t)$ | 時間遅れ共分散行列 $\bm{A}$ |
-| 緩和因子 $e^{-\hat{\lambda}t}$ | Koopman固有値 $\mu$ |
+| 緩和因子 $\mathrm{e}^{-\hat{\lambda}t}$ | Koopman固有値 $\mu$ |
 | 一般化固有値問題 $C(t)f = \sigma C(0)f$ | $\bm{A}\bm{\xi} = \mu\,\bm{G}\bm{\xi}$ |
 
 スピンを辞書函数とみなせば、Takano-Miyashita法はEDMDそのものです。
@@ -352,7 +352,7 @@ EDMDの枠組みと対応づけると:
 
 - detailed balanceにより $C_{00} = C_{11} = C(0)$、$C_{01} = C(t)$ が対称となる
 - VAMPのSVDはKoopman作用素の固有値分解に帰着する
-- 結果として得られる $C(t)f = \sigma C(0)f$ はTakano-Miyashita法の固有値問題と完全に一致（$\sigma = e^{-\hat{\lambda}t}$）
+- 結果として得られる $C(t)f = \sigma C(0)f$ はTakano-Miyashita法の固有値問題と完全に一致（$\sigma = \mathrm{e}^{-\hat{\lambda}t}$）
 
 つまりTakano-Miyashita法は、**可逆極限でのVAMP/TCCA（= VAC/TICA = EDMD）をスピン基底に適用したもの**と完全に等価です。
 

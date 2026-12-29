@@ -104,7 +104,7 @@ $$
 を計算します。この記事で$S_c(q,\omega)$と呼ぶのは、次のように時間方向に窓$\mathrm{e}^{-\eta t}$を掛け、$t\geq 0$で積分して実部を取った量です。
 
 $$
-S_c(q,\omega) = \frac{1}{\pi}\,\mathrm{Re}\int_0^\infty dt\, \mathrm{e}^{\mathrm{i}\omega t} \mathrm{e}^{-\eta t} \sum_i \mathrm{e}^{-\mathrm{i}q(i-c)}\, C_{i,c}(t)
+S_c(q,\omega) = \frac{1}{\pi}\,\mathrm{Re}\int_0^\infty \mathrm{d}t\, \mathrm{e}^{\mathrm{i}\omega t} \mathrm{e}^{-\eta t} \sum_i \mathrm{e}^{-\mathrm{i}q(i-c)}\, C_{i,c}(t)
 $$
 
 静的な場合と同じく、最後に実部を取れば$q$について偶函数になりそうです。ところが、今度は空間のFourier変換で重みを付ける相手が複素数です。$r=i-c$、$F_r(t)=\mathrm{e}^{\mathrm{i}\omega t}C_{c+r,c}(t)$と置くと、
@@ -152,7 +152,7 @@ $$
 偶数鎖のまま対称な$S(q,\omega)$を得る一番簡単な方法は、平面波$\mathrm{e}^{-\mathrm{i}q(i-c)}$の代わりに$\cos q(i-c)$で重みを付けることです。
 
 $$
-S^{\cos}_c(q,\omega) = \frac{1}{\pi}\,\mathrm{Re}\int_0^\infty dt\, \mathrm{e}^{\mathrm{i}\omega t} \mathrm{e}^{-\eta t} \sum_i \cos q(i-c)\, C_{i,c}(t) = \frac{S_c(q,\omega)+S_c(-q,\omega)}{2}
+S^{\cos}_c(q,\omega) = \frac{1}{\pi}\,\mathrm{Re}\int_0^\infty \mathrm{d}t\, \mathrm{e}^{\mathrm{i}\omega t} \mathrm{e}^{-\eta t} \sum_i \cos q(i-c)\, C_{i,c}(t) = \frac{S_c(q,\omega)+S_c(-q,\omega)}{2}
 $$
 
 右辺だけを見ると$q$について奇の成分を捨てているように見えますが、この量は、参照点を$c$およびその鏡映$c'=N+1-c$の2通りにして平均したものと同じです。鏡映対称性から$C_{i,c'}(t)=C_{N+1-i,c}(t)$なので、$i'=N+1-i$で添字を付け替えれば$i-c'=c-i'$となり、
@@ -172,7 +172,7 @@ $$
 SchollwöckとWhiteのレビュー[^schollwock2006]も中央1サイトを参照点にし、変換を
 
 $$
-G(k,\omega) = 2\int_0^\infty dt\,\cos\omega t\,\sum_x \cos kx\; G(x,t)
+G(k,\omega) = 2\int_0^\infty \mathrm{d}t\,\cos\omega t\,\sum_x \cos kx\; G(x,t)
 $$
 
 と書いています。そこではcosを使う根拠を「$G(x,t)$は$x$について偶函数」としています。偶数サイトのスピン1/2開放端鎖では、上で見たとおりこの前提は$t=0$ですでに破れています。それでもcos変換の結果は鏡映ペアの平均として正しいものです。なお、このレビューの例は$L=200$のスピン1鎖です。ギャップのある系では端の影響は相関長程度の距離で減衰するので、中央から見た環境は左右でほぼ同じになり、この前提はよい近似になります。

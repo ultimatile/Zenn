@@ -20,8 +20,8 @@ register: joutai
 $N$サイトのスピン鎖で、零温度の動的構造因子の$zz$成分を計算する。格子定数と$\hbar$を1とし、Hamiltonian $H$の規格化された基底状態を$|\psi_0\rangle$、基底エネルギーを$E_0$とする。サイト$j$のスピン演算子を$S_j^z$とし、
 
 $$
-S_q^z=\frac{1}{\sqrt N}\sum_{j=1}^N e^{-iqj}S_j^z,\qquad
-S_j^z(t)=e^{iHt}S_j^z e^{-iHt}
+S_q^z=\frac{1}{\sqrt N}\sum_{j=1}^N \mathrm{e}^{-\mathrm{i}qj}S_j^z,\qquad
+S_j^z(t)=\mathrm{e}^{\mathrm{i}Ht}S_j^z \mathrm{e}^{-\mathrm{i}Ht}
 $$
 
 と書く。このとき計算したい量は
@@ -29,10 +29,10 @@ $$
 $$
 \begin{aligned}
 S^{zz}(q,\omega)
-&=\frac{1}{2\pi N}\sum_{j,k}e^{iq(j-k)}
-\int_{-\infty}^{\infty}dt\,e^{i\omega t}
+&=\frac{1}{2\pi N}\sum_{j,k}\mathrm{e}^{\mathrm{i}q(j-k)}
+\int_{-\infty}^{\infty}\mathrm{d}t\,\mathrm{e}^{\mathrm{i}\omega t}
 \langle\psi_0|S_j^z(t)S_k^z|\psi_0\rangle\\
-&=\frac{1}{2\pi}\int_{-\infty}^{\infty}dt\,e^{i\omega t}C_q(t)
+&=\frac{1}{2\pi}\int_{-\infty}^{\infty}\mathrm{d}t\,\mathrm{e}^{\mathrm{i}\omega t}C_q(t)
 \end{aligned}
 $$
 
@@ -41,11 +41,11 @@ $$
 $$
 \begin{aligned}
 C_q(t)&=\langle\psi_0|S_{-q}^z(t)S_q^z|\psi_0\rangle\\
-&=\langle b|e^{-i(H-E_0)t}|b\rangle
+&=\langle b|\mathrm{e}^{-\mathrm{i}(H-E_0)t}|b\rangle
 \end{aligned}
 $$
 
-となる。$E_0$は左側の$\langle\psi_0|$に$e^{iHt}$を作用させた分である。$|b\rangle$のノルムも含めて相関函数なので、$|b\rangle$は規格化しない。
+となる。$E_0$は左側の$\langle\psi_0|$に$\mathrm{e}^{\mathrm{i}Ht}$を作用させた分である。$|b\rangle$のノルムも含めて相関函数なので、$|b\rangle$は規格化しない。
 
 $H$の固有状態$|n\rangle$と固有エネルギー$E_n$を使って書き下すと、
 
@@ -60,15 +60,15 @@ $$
 \delta_\eta(x)=\frac{1}{\pi}\frac{\eta}{x^2+\eta^2}
 $$
 
-で$\delta$函数を置き換えたものを$S^{zz}_\eta(q,\omega)$と書く。時間の方でいうと、$C_q(t)$に$e^{-\eta|t|}$を掛けてからFourier変換することに相当する。
+で$\delta$函数を置き換えたものを$S^{zz}_\eta(q,\omega)$と書く。時間の方でいうと、$C_q(t)$に$\mathrm{e}^{-\eta|t|}$を掛けてからFourier変換することに相当する。
 
 ## TEBDによる実時間発展
 
 [DMRG](https://en.wikipedia.org/wiki/Density_matrix_renormalization_group)で基底状態をMPSとして求めておけば、$S_q^z$を作用させて得た$|b\rangle$を初期状態として時間発展させればよい。各時刻で初期状態との内積を取ると、
 
 $$
-|b(t)\rangle=e^{-iHt}|b\rangle,\qquad
-C_q(t)=e^{iE_0t}\langle b|b(t)\rangle
+|b(t)\rangle=\mathrm{e}^{-\mathrm{i}Ht}|b\rangle,\qquad
+C_q(t)=\mathrm{e}^{\mathrm{i}E_0t}\langle b|b(t)\rangle
 $$
 
 が得られる。$C_q(-t)=C_q(t)^*$なので、正の時刻だけ計算すればよい。
@@ -78,10 +78,10 @@ MPSでは各サイトにテンソルを1つずつ置き、隣り合うテンソ�
 例えば最近接相互作用しかない開放端の鎖なら、[TEBD（time-evolving block decimation）](https://en.wikipedia.org/wiki/Time-evolving_block_decimation)が使える。$H$をボンド$(j,j+1)$の左端$j$が偶数の項と奇数の項に分けて$H=H_\mathrm{e}+H_\mathrm{o}$とする。2次のSuzuki-Trotter分解を使うと、
 
 $$
-e^{-iH\Delta t}
-=e^{-iH_\mathrm{e}\Delta t/2}
- e^{-iH_\mathrm{o}\Delta t}
- e^{-iH_\mathrm{e}\Delta t/2}
+\mathrm{e}^{-\mathrm{i}H\Delta t}
+=\mathrm{e}^{-\mathrm{i}H_\mathrm{e}\Delta t/2}
+ \mathrm{e}^{-\mathrm{i}H_\mathrm{o}\Delta t}
+ \mathrm{e}^{-\mathrm{i}H_\mathrm{e}\Delta t/2}
 +O(\Delta t^3)
 $$
 
@@ -92,12 +92,12 @@ $$
 $$
 S^{zz}_\eta(q,\omega)\simeq
 \frac{1}{\pi}\operatorname{Re}
-\int_0^T dt\,e^{i\omega t-\eta t}C_q(t)
+\int_0^T \mathrm{d}t\,\mathrm{e}^{\mathrm{i}\omega t-\eta t}C_q(t)
 $$
 
 である。$\eta$を半分にしても積分の上端で同じだけ減衰させたければ、$T$を倍にする必要がある。時間発展に伴ってエンタングルメントが増大すると、同じ打ち切り精度を保つのに必要なボンド次元も大きくなる。
 
-動的構造因子の計算では、相関函数の位相のずれも問題になる。例えば、計算した相関函数に余分な位相因子$e^{-i\delta\omega t}$が掛かっていると、絶対値は各時刻で正しくても、Fourier変換後のピークの位置は$\delta\omega$だけずれる。
+動的構造因子の計算では、相関函数の位相のずれも問題になる。例えば、計算した相関函数に余分な位相因子$\mathrm{e}^{-\mathrm{i}\delta\omega t}$が掛かっていると、絶対値は各時刻で正しくても、Fourier変換後のピークの位置は$\delta\omega$だけずれる。
 
 実時間発展には時間依存変分原理（TDVP）も使える。TDVPでは、Schrödinger方程式が与える状態の時間微分を、MPSのテンソルを変化させて表せる範囲で最もよく近似する。先ほどのようにHamiltonianを偶数ボンドと奇数ボンドに分ける必要はない。同じ時間刻みで2次のTEBDよりも相関函数の位相のずれを小さくできた例がある[^paeckel2019]。
 
@@ -108,15 +108,15 @@ $$
 先ほどの積分で$T\to\infty$として、時間積分の方を先に済ませるとどうなるだろうか。$z=E_0+\omega$とおく。ここでは$z$は実数である。
 
 $$
-\int_0^\infty dt\,e^{i\omega t-\eta t}C_q(t)
-=i\langle b|(z-H+i\eta)^{-1}|b\rangle
+\int_0^\infty \mathrm{d}t\,\mathrm{e}^{\mathrm{i}\omega t-\eta t}C_q(t)
+=\mathrm{i}\langle b|(z-H+\mathrm{i}\eta)^{-1}|b\rangle
 $$
 
 なので、
 
 $$
 \begin{aligned}
-(z-H+i\eta)|c\rangle&=|b\rangle,\\
+(z-H+\mathrm{i}\eta)|c\rangle&=|b\rangle,\\
 S^{zz}_\eta(q,\omega)&=-\frac{1}{\pi}\operatorname{Im}\langle b|c\rangle
 \end{aligned}
 $$
@@ -126,7 +126,7 @@ $$
 さらに$K=H-z$とおくと、
 
 $$
-(z-H+i\eta)^{-1}=\frac{-K-i\eta}{K^2+\eta^2}
+(z-H+\mathrm{i}\eta)^{-1}=\frac{-K-\mathrm{i}\eta}{K^2+\eta^2}
 $$
 
 である。そこで
@@ -139,7 +139,7 @@ A|Y\rangle&=-\eta|b\rangle,\\
 \end{aligned}
 $$
 
-とすると、$|c\rangle=|X\rangle+i|Y\rangle$となる。$H$と$|b\rangle$が実なら$|X\rangle$と$|Y\rangle$はそれぞれ修正ベクトルの実部と虚部である。一般の$q$では$S_q^z$に位相因子が付くので、$|b\rangle$も$|X\rangle$も$|Y\rangle$も複素数成分を持ちうる。それでも$K$と$A^{-1}$は可換なHermite演算子なので、$\langle b|X\rangle$と$\langle b|Y\rangle$はともに実数である。従って、
+とすると、$|c\rangle=|X\rangle+\mathrm{i}|Y\rangle$となる。$H$と$|b\rangle$が実なら$|X\rangle$と$|Y\rangle$はそれぞれ修正ベクトルの実部と虚部である。一般の$q$では$S_q^z$に位相因子が付くので、$|b\rangle$も$|X\rangle$も$|Y\rangle$も複素数成分を持ちうる。それでも$K$と$A^{-1}$は可換なHermite演算子なので、$\langle b|X\rangle$と$\langle b|Y\rangle$はともに実数である。従って、
 
 $$
 S^{zz}_\eta(q,\omega)=-\frac{1}{\pi}\langle b|Y\rangle

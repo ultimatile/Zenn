@@ -207,10 +207,10 @@ $$
 着目する変数$x$と，消去したい変数$y$からなる線形の運動方程式
 
 $$
-\frac{d}{dt}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}L_{11}&L_{12}\\L_{21}&L_{22}\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}
+\frac{\mathrm{d}}{\mathrm{d}t}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}L_{11}&L_{12}\\L_{21}&L_{22}\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}
 $$
 
-を考える．[Laplace変換](https://en.wikipedia.org/wiki/Laplace_transform)$\hat x(s)\coloneqq\int_0^\infty\mathrm{e}^{-st}x(t)\,dt$を施すと（$\operatorname{Re}s$は以下の積分がすべて収束するだけ大きく取る），微分が$s$倍になり，初期値を右辺に移した連立一次方程式
+を考える．[Laplace変換](https://en.wikipedia.org/wiki/Laplace_transform)$\hat x(s)\coloneqq\int_0^\infty\mathrm{e}^{-st}x(t)\,\mathrm{d}t$を施すと（$\operatorname{Re}s$は以下の積分がすべて収束するだけ大きく取る），微分が$s$倍になり，初期値を右辺に移した連立一次方程式
 
 $$
 \begin{pmatrix}s-L_{11}&-L_{12}\\-L_{21}&s-L_{22}\end{pmatrix}\begin{pmatrix}\hat x\\\hat y\end{pmatrix}=\begin{pmatrix}x(0)\\y(0)\end{pmatrix}
@@ -225,7 +225,7 @@ $$
 で，左辺の係数はSchur補行列$M/D$であり，Feshbach射影の$zP-H_{\mathrm{eff}}(z)$と同じ形をしている．逆Laplace変換で時間領域に戻すと
 
 $$
-\frac{dx}{dt}=L_{11}x(t)+\int_0^tK(t-\tau)\,x(\tau)\,d\tau+F(t),\qquad K(\tau)=L_{12}\mathrm{e}^{L_{22}\tau}L_{21},\quad F(t)=L_{12}\mathrm{e}^{L_{22}t}y(0)
+\frac{\mathrm{d}x}{\mathrm{d}t}=L_{11}x(t)+\int_0^tK(t-\tau)\,x(\tau)\,\mathrm{d}\tau+F(t),\qquad K(\tau)=L_{12}\mathrm{e}^{L_{22}\tau}L_{21},\quad F(t)=L_{12}\mathrm{e}^{L_{22}t}y(0)
 $$
 
 となる．Laplace変換の側の積$\hat K(s)\hat x(s)$は時間領域では畳み込みになり，$x$の時間変化が現在の値だけでなく過去の履歴$x(\tau)$（$0\le\tau\le t$）にも依存するようになる．この$K$を記憶核と呼ぶ．$F(t)$は消去した変数の初期値だけで決まる項で，$y(0)$が統計的にしか与えられない状況では揺動力として扱われる．
@@ -236,12 +236,12 @@ $$
 
 ### 半無限鎖の記憶核
 
-量子力学の時間発展$\mathrm{i}\,d\psi/dt=H\psi$は$L=-\mathrm{i}H$の線形方程式で，$sI-L=-\mathrm{i}(zI-H)$（ただし$z=\mathrm{i}s$，$\operatorname{Re}s>0$と$\operatorname{Im}z>0$が対応する）となるので，$\hat K(s)=-\mathrm{i}\,\Sigma(\mathrm{i}s)$が成り立つ．Feshbach射影の自己エネルギーと記憶核のLaplace変換は，$z=\mathrm{i}s$という変数の読み替えで結ばれている．
+量子力学の時間発展$\mathrm{i}\,\mathrm{d}\psi/\mathrm{d}t=H\psi$は$L=-\mathrm{i}H$の線形方程式で，$sI-L=-\mathrm{i}(zI-H)$（ただし$z=\mathrm{i}s$，$\operatorname{Re}s>0$と$\operatorname{Im}z>0$が対応する）となるので，$\hat K(s)=-\mathrm{i}\,\Sigma(\mathrm{i}s)$が成り立つ．Feshbach射影の自己エネルギーと記憶核のLaplace変換は，$z=\mathrm{i}s$という変数の読み替えで結ばれている．
 
 半無限鎖で端のサイトから出発した粒子が端のサイトに残る振幅$a(t)\coloneqq\bigl(\mathrm{e}^{-\mathrm{i}Ht}\bigr)_{11}$を考える．$x$を端のサイトの振幅，$y$を残りのサイトの振幅とすると$y(0)=0$なので，揺動力の項はない．記憶核は$K(\tau)=-w^2\bigl(\mathrm{e}^{-\mathrm{i}QHQ\tau}\bigr)_{22}$で，残りの鎖も同じ半無限鎖なので，これは$-w^2a(\tau)$に等しい．運動方程式は
 
 $$
-\frac{da}{dt}=-\mathrm{i}\varepsilon\,a(t)-w^2\int_0^ta(t-\tau)\,a(\tau)\,d\tau
+\frac{\mathrm{d}a}{\mathrm{d}t}=-\mathrm{i}\varepsilon\,a(t)-w^2\int_0^ta(t-\tau)\,a(\tau)\,\mathrm{d}\tau
 $$
 
 という閉じた方程式になる．$a$自身が記憶核として右辺に現れる．解は[Bessel函数](https://en.wikipedia.org/wiki/Bessel_function)$J_1$を使って
@@ -254,20 +254,20 @@ $$
 
 :::details 導出：$a(t)$のBessel函数表示
 
-$H$の固有状態で展開すると$a(t)=\int\rho(\omega)\,\mathrm{e}^{-\mathrm{i}\omega t}\,d\omega$で，$\rho$は連分数の節で求めた端のサイトの局所状態密度である．$\omega-\varepsilon=2wu$と置換すると
+$H$の固有状態で展開すると$a(t)=\int\rho(\omega)\,\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}\omega$で，$\rho$は連分数の節で求めた端のサイトの局所状態密度である．$\omega-\varepsilon=2wu$と置換すると
 
 $$
-a(t)=\mathrm{e}^{-\mathrm{i}\varepsilon t}\,\frac{2}{\pi}\int_{-1}^{1}\sqrt{1-u^2}\,\mathrm{e}^{-2\mathrm{i}wtu}\,du
+a(t)=\mathrm{e}^{-\mathrm{i}\varepsilon t}\,\frac{2}{\pi}\int_{-1}^{1}\sqrt{1-u^2}\,\mathrm{e}^{-2\mathrm{i}wtu}\,\mathrm{d}u
 $$
 
-となる．被積分函数の虚部は$u$について奇函数なので消え，Bessel函数の積分表示$J_1(\xi)=\frac{\xi}{\pi}\int_{-1}^{1}\sqrt{1-u^2}\cos(\xi u)\,du$を$\xi=2wt$で使うと本文の式を得る．
+となる．被積分函数の虚部は$u$について奇函数なので消え，Bessel函数の積分表示$J_1(\xi)=\frac{\xi}{\pi}\int_{-1}^{1}\sqrt{1-u^2}\cos(\xi u)\,\mathrm{d}u$を$\xi=2wt$で使うと本文の式を得る．
 
 :::
 
 記憶核を，過去の履歴を現在の値で置き換えた瞬間的な項にする近似がMarkov近似である．自由な位相回転だけを戻して$x(\tau)\approx\mathrm{e}^{\mathrm{i}\varepsilon(t-\tau)}x(t)$と置き，積分の上限を無限大に延ばすと，記憶項は$\hat K(-\mathrm{i}\varepsilon+0)\,x(t)=-\mathrm{i}\,\Sigma(\varepsilon+\mathrm{i}0)\,x(t)$になる．帯の中心では$\Sigma(\varepsilon+\mathrm{i}0)=-\mathrm{i}w$なので
 
 $$
-\frac{da}{dt}\approx(-\mathrm{i}\varepsilon-w)\,a(t),\qquad a(t)\approx\mathrm{e}^{-\mathrm{i}\varepsilon t-wt}
+\frac{\mathrm{d}a}{\mathrm{d}t}\approx(-\mathrm{i}\varepsilon-w)\,a(t),\qquad a(t)\approx\mathrm{e}^{-\mathrm{i}\varepsilon t-wt}
 $$
 
 の指数減衰になる．Laplace変換の側で見れば，Markov近似は$\Sigma(z)$を定数$\Sigma(\varepsilon+\mathrm{i}0)$で置き換える近似である．この鎖では記憶核の変化と振幅の減衰がどちらも$1/w$程度の時間で起こり，置き換えを正当化する時間尺度の分離がないので，厳密解の$(wt)^{-3/2}$のべき減衰も短時間の$1-(wt)^2/2$も再現されない．

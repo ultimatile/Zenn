@@ -73,7 +73,7 @@ $$
 $n$ で微分して0と置くと、典型的な平方根則が出る。
 
 $$
-\frac{dA}{dn} = \frac{r g}{2} - \frac{r M + 5S}{n^2} = 0
+\frac{\mathrm{d}A}{\mathrm{d}n} = \frac{r g}{2} - \frac{r M + 5S}{n^2} = 0
 \quad\Longrightarrow\quad
 \boxed{\;n^{*} = \sqrt{\dfrac{2(r M + 5S)}{r g}}\;}
 $$

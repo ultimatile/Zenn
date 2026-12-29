@@ -125,7 +125,7 @@ $$
 
 これがもたらす単純化は絶大です。
 一次元 irrep というのは、要するに**スカラー（位相）に作用するだけ**の表現ということ。
-$U(1)$ なら irrep $a = n \in \mathbb{Z}$ に対し $\hat{W}_\varphi^{(n)} = e^{-i n \varphi}$、$\mathbb{Z}_2$ なら irrep $a \in \{0, 1\}$ に対し $\hat{W}^{(a)} = (\pm 1)$。
+$U(1)$ なら irrep $a = n \in \mathbb{Z}$ に対し $\hat{W}_\varphi^{(n)} = \mathrm{e}^{-\mathrm{i} n \varphi}$、$\mathbb{Z}_2$ なら irrep $a \in \{0, 1\}$ に対し $\hat{W}^{(a)} = (\pm 1)$。
 
 irrep が一次元なので、$\dim \mathbb{V}^a = 1$、つまり「irrep の内部の自由度 $m_a$」というインデックスは消滅し、基底ラベルは
 
@@ -273,7 +273,7 @@ $$
 各脚を $\ket{i_\ell} = \ket{n_\ell, \alpha_{n_\ell}}$ と書いて、出射脚の集合を $O$、入射脚の集合を $I$ とすると、不変条件は
 
 $$
-e^{-i \varphi \left( \sum_{\ell \in O} n_\ell - \sum_{\ell \in I} n_\ell \right)}
+\mathrm{e}^{-\mathrm{i} \varphi \left( \sum_{\ell \in O} n_\ell - \sum_{\ell \in I} n_\ell \right)}
 T_{\{i_\ell\}} = T_{\{i_\ell\}}, \quad \forall \varphi \in [0, 2\pi)
 $$
 
@@ -320,7 +320,7 @@ $$
 $$
 
 を要請する条件もよく使います。
-これは $\hat{T}$ が群作用のもとで位相 $e^{-i f \varphi}$ だけ余計に獲得する**共変テンソル** (covariant tensor) で、不変テンソル $f = 0$ の自然な一般化です。
+これは $\hat{T}$ が群作用のもとで位相 $\mathrm{e}^{-\mathrm{i} f \varphi}$ だけ余計に獲得する**共変テンソル** (covariant tensor) で、不変テンソル $f = 0$ の自然な一般化です。
 
 実装上は、$f \neq 0$ の共変テンソルも「flux 引数を持つ block-sparse」として一様に扱うのが普通です。
 たとえば波動函数 $\ket{\Psi_N}$ が粒子数 $N$ の固有状態なら、それを TN の最上位テンソルとして表すときに flux $= N$ を持たせます。

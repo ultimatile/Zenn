@@ -44,10 +44,10 @@ $$
 勾配には，複素数・行列のままで扱える定義を使う．実数値函数$f$の微小変化を実内積で
 
 $$
-df=\langle\nabla f,dz\rangle_{\mathbb{R}},\qquad\langle u,v\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}(\bar uv)
+\mathrm{d}f=\langle\nabla f,\mathrm{d}z\rangle_{\mathbb{R}},\qquad\langle u,v\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}(\bar uv)
 $$
 
-と書いたときの$\nabla f$を勾配と定める．[Newton-Schulz法の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes-newton-schulz)の「行列値函数の勾配」の節と同じ定義で，複素平面$\mathbb{C}$を実平面$\mathbb{R}^2$とみなしたときの通常の勾配に一致する．$f(z)=|z-b|^2$なら$df=\overline{dz}\,(z-b)+\overline{(z-b)}\,dz=2\operatorname{Re}\bigl(\overline{(z-b)}\,dz\bigr)$より
+と書いたときの$\nabla f$を勾配と定める．[Newton-Schulz法の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes-newton-schulz)の「行列値函数の勾配」の節と同じ定義で，複素平面$\mathbb{C}$を実平面$\mathbb{R}^2$とみなしたときの通常の勾配に一致する．$f(z)=|z-b|^2$なら$\mathrm{d}f=\overline{\mathrm{d}z}\,(z-b)+\overline{(z-b)}\,\mathrm{d}z=2\operatorname{Re}\bigl(\overline{(z-b)}\,\mathrm{d}z\bigr)$より
 
 $$
 \nabla f=2(z-b)
@@ -200,13 +200,13 @@ $$
 Euclid勾配は円のときと同様に
 
 $$
-df=\langle\nabla f,dU\rangle_{\mathbb{R}},\qquad\langle A,B\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}\operatorname{tr}(A^\dagger B)
+\mathrm{d}f=\langle\nabla f,\mathrm{d}U\rangle_{\mathbb{R}},\qquad\langle A,B\rangle_{\mathbb{R}}\coloneqq\operatorname{Re}\operatorname{tr}(A^\dagger B)
 $$
 
 で定める（Frobenius内積の実部．詳細は[Newton-Schulz法の記事](https://zenn.dev/ultimatile/articles/unitary-procrustes-newton-schulz)の「行列値函数の勾配」の節を参照）．曲線$U(t)=\mathrm{e}^{t\Omega}U$に沿った$f$の変化率は，トレースの巡回性を使って
 
 $$
-\left.\frac{d}{dt}f(U(t))\right|_{t=0}=\langle\nabla f,\Omega U\rangle_{\mathbb{R}}=\langle\nabla f\,U^\dagger,\Omega\rangle_{\mathbb{R}}
+\left.\frac{\mathrm{d}}{\mathrm{d}t}f(U(t))\right|_{t=0}=\langle\nabla f,\Omega U\rangle_{\mathbb{R}}=\langle\nabla f\,U^\dagger,\Omega\rangle_{\mathbb{R}}
 $$
 
 と書ける．ここで$\nabla f\,U^\dagger$をHermite部分と反Hermite部分に分ける:
@@ -218,7 +218,7 @@ $$
 Hermite行列$H$と反Hermite行列$\Omega$は実内積で直交する（$\operatorname{tr}(H^\dagger\Omega)=\operatorname{tr}(H\Omega)$は純虚数なので実部が消える）から，
 
 $$
-\left.\frac{d}{dt}f\right|_{t=0}=\langle S,\Omega\rangle_{\mathbb{R}}
+\left.\frac{\mathrm{d}}{\mathrm{d}t}f\right|_{t=0}=\langle S,\Omega\rangle_{\mathbb{R}}
 $$
 
 が残る．ノルムを固定した$\Omega\in\mathfrak{u}(n)$のうちこれを最小にするのは，Cauchy-Schwarzの不等式の等号条件から$\Omega\propto-S$である．よって最急降下の更新則は
@@ -230,7 +230,7 @@ $$
 となる．円の式で$\bar z$を$U^\dagger$に読み替えただけである．性質を並べる．
 
 - 制約が厳密に保たれる: $\mathrm{e}^{-\eta S_k}$がユニタリなので$U_{k+1}^\dagger U_{k+1}=U_k^\dagger U_k=I_n$．丸め誤差以外で多様体から離れない．ステップ幅が大きすぎても制約が壊れるのではなく「回りすぎる」だけである．
-- 降下方向である: $\frac{d}{dt}f(\mathrm{e}^{-tS}U)\big|_{t=0}=-\|S\|_\mathrm{F}^2\leq0$で，$S\neq0$なら必ず$f$が下がる向きに出発する．
+- 降下方向である: $\frac{\mathrm{d}}{\mathrm{d}t}f(\mathrm{e}^{-tS}U)\big|_{t=0}=-\|S\|_\mathrm{F}^2\leq0$で，$S\neq0$なら必ず$f$が下がる向きに出発する．
 - 停留条件は$S=0\iff\nabla f\,U^\dagger$がHermite．制約なしの停留条件$\nabla f=0$の役をこのHermite性が引き受ける．
 - Riemann勾配は$\operatorname{grad}f(U)=SU$で，Euclid勾配$\nabla f$の接空間$T_UU(n)$への直交射影に一致する（円の$\operatorname{grad}f=Sz$と同じ形）．更新則は「負のRiemann勾配$-\operatorname{grad}f(U)=-SU$を初速に取った測地線を長さ$\eta\|S\|_\mathrm{F}$だけ進む」Riemann最急降下である[^geodesic]．
 
@@ -308,7 +308,7 @@ $$
 行列側の更新と角度側の勾配法の換算も1行で確かめられる．$Q(\theta+t)=\mathrm{e}^{tJ}Q(\theta)$なので
 
 $$
-f'(\theta)=\left.\frac{d}{dt}f\bigl(\mathrm{e}^{tJ}Q\bigr)\right|_{t=0}=\langle S,J\rangle_{\mathbb{R}}=s\operatorname{tr}(J^\top J)=2s .
+f'(\theta)=\left.\frac{\mathrm{d}}{\mathrm{d}t}f\bigl(\mathrm{e}^{tJ}Q\bigr)\right|_{t=0}=\langle S,J\rangle_{\mathbb{R}}=s\operatorname{tr}(J^\top J)=2s .
 $$
 
 つまり行列側の一歩（角度$-\eta s$の回転）は，角度側では$\theta\leftarrow\theta-\frac{\eta}{2}f'(\theta)$に当たる．$U(1)$では$S=\mathrm{i}f'(\theta)$と係数のずれがなかったが，それは生成子$\mathrm{i}$のノルムが$\langle\mathrm{i},\mathrm{i}\rangle_{\mathbb{R}}=1$だったからで，こちらは$\|J\|_\mathrm{F}^2=2$のぶん換算率が変わる．同じ円周でも，$\mathbb{C}$の中の$U(1)$と$\mathbb{R}^{2\times2}$の中の$SO(2)$では埋め込みの物差しが違うのである．
@@ -345,10 +345,10 @@ $O(2)$は$\det Q=+1$（回転）と$\det Q=-1$（鏡映）の2つの連結成分
 
 :::details 対角化コストの勾配の導出
 
-$M\coloneqq Q^\top HQ$とおく．$f=\frac14\operatorname{tr}(E^\top E)$より$df=\frac12\langle E,dE\rangle$（実行列では$\langle A,B\rangle_{\mathbb{R}}=\operatorname{tr}(A^\top B)$）．$E$の対角は$0$なので対角部分との内積が消え，$\langle E,dE\rangle=\langle E,dM\rangle$．$dM=dQ^\top HQ+Q^\top HdQ$を代入し，$E^\top=E$と$H^\top=H$を使って2項をまとめると
+$M\coloneqq Q^\top HQ$とおく．$f=\frac14\operatorname{tr}(E^\top E)$より$\mathrm{d}f=\frac12\langle E,\mathrm{d}E\rangle$（実行列では$\langle A,B\rangle_{\mathbb{R}}=\operatorname{tr}(A^\top B)$）．$E$の対角は$0$なので対角部分との内積が消え，$\langle E,\mathrm{d}E\rangle=\langle E,\mathrm{d}M\rangle$．$\mathrm{d}M=\mathrm{d}Q^\top HQ+Q^\top H\mathrm{d}Q$を代入し，$E^\top=E$と$H^\top=H$を使って2項をまとめると
 
 $$
-df=\frac12\Bigl(\operatorname{tr}(E\,dQ^\top HQ)+\operatorname{tr}(EQ^\top HdQ)\Bigr)=\operatorname{tr}\bigl((HQE)^\top dQ\bigr)=\langle HQE,dQ\rangle
+\mathrm{d}f=\frac12\Bigl(\operatorname{tr}(E\,\mathrm{d}Q^\top HQ)+\operatorname{tr}(EQ^\top H\mathrm{d}Q)\Bigr)=\operatorname{tr}\bigl((HQE)^\top \mathrm{d}Q\bigr)=\langle HQE,\mathrm{d}Q\rangle
 $$
 
 となり，$\nabla f=HQE$を得る．
@@ -412,10 +412,10 @@ print(np.linalg.norm(U.conj().T @ U - np.eye(2)))  # 1.4e-14
 
 :::details Procrustesコストの勾配の導出
 
-$R\coloneqq UA-B$とおくと$f=\operatorname{tr}(R^\dagger R)$，$dR=dU\,A$．よって
+$R\coloneqq UA-B$とおくと$f=\operatorname{tr}(R^\dagger R)$，$\mathrm{d}R=\mathrm{d}U\,A$．よって
 
 $$
-df=\operatorname{tr}(dR^\dagger R)+\operatorname{tr}(R^\dagger dR)=2\operatorname{Re}\operatorname{tr}(R^\dagger dU\,A)=2\operatorname{Re}\operatorname{tr}\bigl((RA^\dagger)^\dagger dU\bigr)=\langle2RA^\dagger,dU\rangle_{\mathbb{R}}
+\mathrm{d}f=\operatorname{tr}(\mathrm{d}R^\dagger R)+\operatorname{tr}(R^\dagger \mathrm{d}R)=2\operatorname{Re}\operatorname{tr}(R^\dagger \mathrm{d}U\,A)=2\operatorname{Re}\operatorname{tr}\bigl((RA^\dagger)^\dagger \mathrm{d}U\bigr)=\langle2RA^\dagger,\mathrm{d}U\rangle_{\mathbb{R}}
 $$
 
 となり（3つ目の等号はトレースの巡回性），$\nabla f=2RA^\dagger=2(UA-B)A^\dagger$を得る．
@@ -493,7 +493,7 @@ $$
 
 [^sato2024]: 佐藤寛之[『多様体上の最適化理論』](https://www.ohmsha.co.jp/book/9784274231186/)（オーム社，2024）．
 
-[^retraction]: 正確には，レトラクションは「接ベクトルから多様体上の点への滑らかな写像$R_U(\xi)$で，$R_U(0)=U$かつ$\frac{d}{dt}R_U(t\xi)\big|_{t=0}=\xi$を満たすもの」（指数写像の1次近似の族）として定義され，Riemann最適化の標準的な一歩は接ベクトルに適用する$R_z(-\eta\operatorname{grad}f)$である（円では$R_z(\xi)=(z+\xi)/|z+\xi|$がその一例）．一方，本文の$w/|w|$は周囲空間の勾配で動いた点$w=z-\eta\nabla f$を円へ射影するもので，これは射影付き勾配法に当たる．両者は$\eta$の1次では一致するが，有限のステップ幅では一般に別の点を与える．Absilらの教科書の4章[^absil2008]を参照．
+[^retraction]: 正確には，レトラクションは「接ベクトルから多様体上の点への滑らかな写像$R_U(\xi)$で，$R_U(0)=U$かつ$\frac{\mathrm{d}}{\mathrm{d}t}R_U(t\xi)\big|_{t=0}=\xi$を満たすもの」（指数写像の1次近似の族）として定義され，Riemann最適化の標準的な一歩は接ベクトルに適用する$R_z(-\eta\operatorname{grad}f)$である（円では$R_z(\xi)=(z+\xi)/|z+\xi|$がその一例）．一方，本文の$w/|w|$は周囲空間の勾配で動いた点$w=z-\eta\nabla f$を円へ射影するもので，これは射影付き勾配法に当たる．両者は$\eta$の1次では一致するが，有限のステップ幅では一般に別の点を与える．Absilらの教科書の4章[^absil2008]を参照．
 
 [^bracket]: Lie代数という名前は，交換子$[\Omega_1,\Omega_2]\coloneqq\Omega_1\Omega_2-\Omega_2\Omega_1$（反Hermite行列同士の交換子はまた反Hermite）という積の構造まで込めた呼び名である．本記事ではこの積は使わず，「単位元での接空間」としてだけ扱う．
 
