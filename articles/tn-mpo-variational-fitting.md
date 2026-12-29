@@ -64,7 +64,7 @@ $$
 変分フィッティング法が解く問題はこうです。
 
 $$
-\ket{\tilde{\varphi}}^\star = \operatorname*{arg\,min}_{\ket{\tilde{\varphi}}\,:\,\text{bond} \le D'_\text{MPS}} \| \ket{\tilde{\varphi}} - \hat{W}\ket{\psi} \|^2
+\ket{\tilde{\varphi}}_\mathrm{opt} = \operatorname*{arg\,min}_{\ket{\tilde{\varphi}}\,:\,\text{bond} \le D'_\text{MPS}} \| \ket{\tilde{\varphi}} - \hat{W}\ket{\psi} \|^2
 $$
 
 距離を展開すると

@@ -191,7 +191,7 @@ def fig2_s1_descent():
     fs = np.abs(zs - B_TARGET) ** 2
     ax.scatter(ths, fs, c=colors, s=26, zorder=5)
     ax.axvline(np.angle(B_TARGET), color=GRID, lw=1.0)
-    ax.annotate("$\\theta^*=\\arg b$", (np.angle(B_TARGET), np.max(f) * 0.96), color=MUT, fontsize=10, ha="center")
+    ax.annotate("$\\theta_\\mathrm{opt}=\\arg b$", (np.angle(B_TARGET), np.max(f) * 0.96), color=MUT, fontsize=10, ha="center")
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(True, axis="y")
     ax.set_xlabel("$\\theta$")
@@ -251,8 +251,8 @@ def fig3_o2_diagonalize():
     ax.scatter(ths, fqs, c=BLUES(0.1 + 0.9 * ks / ks[-1]), s=24, zorder=5)
     for a in (th_star, th_star - np.pi / 2):
         ax.axvline(a, color=GRID, lw=1.0)
-    ax.annotate("$\\theta^*$", (th_star, np.max(fs) * 0.96), color=MUT, fontsize=10, ha="center")
-    ax.annotate("$\\theta^*-\\pi/2$", (th_star - np.pi / 2, np.max(fs) * 0.96), color=MUT, fontsize=10, ha="center")
+    ax.annotate("$\\theta_\\mathrm{opt}$", (th_star, np.max(fs) * 0.96), color=MUT, fontsize=10, ha="center")
+    ax.annotate("$\\theta_\\mathrm{opt}-\\pi/2$", (th_star - np.pi / 2, np.max(fs) * 0.96), color=MUT, fontsize=10, ha="center")
     ax.set_xlim(-np.pi / 2, np.pi / 2)
     ax.spines[["top", "right"]].set_visible(False)
     ax.grid(True, axis="y")

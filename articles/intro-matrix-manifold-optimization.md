@@ -291,10 +291,10 @@ $$
 m_{12}(\theta)=b\cos2\theta-\frac{a-c}{2}\sin2\theta
 $$
 
-となる（確かめてほしい）．$2\theta$しか現れないので$m_{12}(\theta+\pi/2)=-m_{12}(\theta)$であり，コスト$f=\frac12m_{12}^2$の谷が$\pi/2$おきに並ぶことがこの時点でわかる（図3(b)．固有ベクトルの組が列の入れ替え・符号反転の分だけ等価に存在することの現れである）．$m_{12}(\theta^*)=0$を解けば
+となる（確かめてほしい）．$2\theta$しか現れないので$m_{12}(\theta+\pi/2)=-m_{12}(\theta)$であり，コスト$f=\frac12m_{12}^2$の谷が$\pi/2$おきに並ぶことがこの時点でわかる（図3(b)．固有ベクトルの組が列の入れ替え・符号反転の分だけ等価に存在することの現れである）．$m_{12}(\theta_\mathrm{opt})=0$を解けば
 
 $$
-\tan2\theta^*=\frac{2b}{a-c}
+\tan2\theta_\mathrm{opt}=\frac{2b}{a-c}
 $$
 
 で，これは[Jacobi法](https://en.wikipedia.org/wiki/Jacobi_eigenvalue_algorithm)の回転角の公式そのものである．対角成分にも同じ整理を当てれば固有値
@@ -330,12 +330,12 @@ print(np.round(Q.T @ H @ Q, 8))   # -> diag(2.44339811, 0.55660189)
 print(np.linalg.eigvalsh(H))      # -> [0.55660189 2.44339811]
 ```
 
-$Q^\top HQ$が対角化され，対角成分は`eigvalsh`の固有値と（並び順を除いて）一致した．手計算の公式とも突き合わせておく．$H=\begin{pmatrix}2&0.8\\0.8&1\end{pmatrix}$では$\tan2\theta^*=1.6$より$\theta^*\approx29.0^\circ$，$\lambda_\pm=1.5\pm\sqrt{0.89}\approx2.4434,\ 0.5566$で，どちらも出力と一致する．図3(a)は2次形式の等高線$x^\top Hx=1$（楕円）とフレームの動きで，列ベクトル対が楕円の主軸へ向きを合わせていく．図3(b)は回転角$\theta$を横軸に取ったコストの風景で，反復は最寄りの谷$\theta^*$に落ちる．
+$Q^\top HQ$が対角化され，対角成分は`eigvalsh`の固有値と（並び順を除いて）一致した．手計算の公式とも突き合わせておく．$H=\begin{pmatrix}2&0.8\\0.8&1\end{pmatrix}$では$\tan2\theta_\mathrm{opt}=1.6$より$\theta_\mathrm{opt}\approx29.0^\circ$，$\lambda_\pm=1.5\pm\sqrt{0.89}\approx2.4434,\ 0.5566$で，どちらも出力と一致する．図3(a)は2次形式の等高線$x^\top Hx=1$（楕円）とフレームの動きで，列ベクトル対が楕円の主軸へ向きを合わせていく．図3(b)は回転角$\theta$を横軸に取ったコストの風景で，反復は最寄りの谷$\theta_\mathrm{opt}$に落ちる．
 
 ![O(2) frame aligning with the principal axes of the quadratic form](/images/intro-matrix-manifold-optimization/o2-diagonalize.png)
 *図3: $O(2)$上の勾配降下による$2\times2$対称行列の対角化（$\eta=0.4$）．(a) フレーム$Q=(q_1\ q_2)$が等高線$x^\top Hx=1$の主軸に向きを合わせていく．矢印は$q_1$（青系）と$q_2$（緑系）を表し，色は反復が進むほど濃い．破線は$H$の固有ベクトルの張る軸．(b) 回転角$\theta$で見たコストと反復列．*
 
-なお，$\tan2\theta^*$の角をそのまま使って非対角成分を1回で消し，これを$n\times n$の$2\times2$部分問題に繰り返し当てるのが固有値算法としてのJacobi法である．いまの勾配法は，同じ角へ勾配を頼りに少しずつ近づいていく方法だと言える．
+なお，$\tan2\theta_\mathrm{opt}$の角をそのまま使って非対角成分を1回で消し，これを$n\times n$の$2\times2$部分問題に繰り返し当てるのが固有値算法としてのJacobi法である．いまの勾配法は，同じ角へ勾配を頼りに少しずつ近づいていく方法だと言える．
 
 :::message
 
@@ -363,7 +363,7 @@ $$
 \min_{U\in U(2)}f(U),\qquad f(U)=\|UA-B\|_\mathrm{F}^2
 $$
 
-の解は，$BA^\dagger$の特異値分解$BA^\dagger=W\Sigma V^\dagger$を用いて$U^*=WV^\dagger$，すなわち$BA^\dagger$の極分解のユニタリ因子である[^procrustes]．Euclid勾配は
+の解は，$BA^\dagger$の特異値分解$BA^\dagger=W\Sigma V^\dagger$を用いて$U_\mathrm{opt}=WV^\dagger$，すなわち$BA^\dagger$の極分解のユニタリ因子である[^procrustes]．Euclid勾配は
 
 $$
 \nabla f=2(UA-B)A^\dagger
@@ -377,7 +377,7 @@ $$
 B=\begin{pmatrix}0&2\\-1&0\end{pmatrix}
 $$
 
-とすると$B^\top B=\operatorname{diag}(1,4)$なので，極分解$B=U^*P$の因子は$P=\operatorname{diag}(1,2)$，$U^*=BP^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\mathrm{e}^{-\frac{\pi}{2}J}$と手で求まる（特異値分解を経由せずに済むのは，$B^\top B$が対角になるようにインスタンスを仕込んだからである）．勾配法を$U_0=I_2$から始めると，$\operatorname{skew}(I_2)=0$より
+とすると$B^\top B=\operatorname{diag}(1,4)$なので，極分解$B=U_\mathrm{opt}P$の因子は$P=\operatorname{diag}(1,2)$，$U_\mathrm{opt}=BP^{-1}=\begin{pmatrix}0&1\\-1&0\end{pmatrix}=\mathrm{e}^{-\frac{\pi}{2}J}$と手で求まる（特異値分解を経由せずに済むのは，$B^\top B$が対角になるようにインスタンスを仕込んだからである）．勾配法を$U_0=I_2$から始めると，$\operatorname{skew}(I_2)=0$より
 
 $$
 S_0=\operatorname{skew}\bigl(2(U_0-B)U_0^\dagger\bigr)=-2\operatorname{skew}(B)=3J,\qquad U_1=\mathrm{e}^{-3\eta J}
