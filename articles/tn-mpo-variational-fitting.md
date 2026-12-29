@@ -23,11 +23,11 @@ DMRGと同じく「1サイトずつ局所最適化して左右に掃引する」
 
 本記事は標準的なレビュー[^schollwock2011]、tensornetwork.orgの解説[^tnorg]、および各種手法を比較したレビュー[^paeckel2019]を念頭に置いています。
 
-[^schollwock2011]: U. Schollwöck, *The density-matrix renormalization group in the age of matrix product states*, *Ann. Phys.* **326**, 96 (2011), [arXiv:1008.3477](https://arxiv.org/abs/1008.3477). MPSの圧縮（variational compression）は第4.5節に詳しい解説があります。
+[^schollwock2011]: U. Schollwöck, "The density-matrix renormalization group in the age of matrix product states", [Ann. Phys. **326**, 96 (2011)](https://doi.org/10.1016/j.aop.2010.09.012), [arXiv:1008.3477](https://arxiv.org/abs/1008.3477). MPSの圧縮（variational compression）は第4.5節に詳しい解説があります。
 
 [^tnorg]: <https://tensornetwork.org/mps/algorithms/denmpo/>。密度行列法と並べて変分フィッティング法の位置づけが整理されています。
 
-[^paeckel2019]: S. Paeckel, T. Köhler, A. Swoboda, S. R. Manmana, U. Schollwöck, C. Hubig, *Time-evolution methods for matrix-product states*, *Ann. Phys.* **411**, 167998 (2019), [arXiv:1901.05824](https://arxiv.org/abs/1901.05824). 変分フィッティング法・ジップアップ法・密度行列法の精度と計算量の比較があります。
+[^paeckel2019]: S. Paeckel et al., "Time-evolution methods for matrix-product states", [Ann. Phys. **411**, 167998 (2019)](https://doi.org/10.1016/j.aop.2019.167998), [arXiv:1901.05824](https://arxiv.org/abs/1901.05824). 変分フィッティング法・ジップアップ法・密度行列法の精度と計算量の比較があります。
 
 ## 準備：変数と混合標準形
 

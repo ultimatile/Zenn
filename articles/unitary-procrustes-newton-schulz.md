@@ -84,7 +84,7 @@ $$
 X_{k+1} = \frac{1}{2}X_k\left(3 I_n - X_k^\dagger X_k\right), \qquad X_0 = \frac{B}{\alpha}
 $$
 
-が得られる。これがNewton-Schulz反復である。$\alpha$ は後述の収束条件を満たすように選ぶスケーリング定数で、$X_0$ を $B$ に比例させて初期値の特異ベクトルを $B$ と揃える。この反復は逆行列も特異値分解も含まず、行列積のみで計算できる[^higham]。$\eta = \frac{1}{2}$ という値は単なる一例でなく、収束性の節で見るように2次収束を与える特別な選択である。
+が得られる。これがNewton-Schulz反復である。$\alpha$ は後述の収束条件を満たすように選ぶスケーリング定数で、$X_0$ を $B$ に比例させて初期値の特異ベクトルを $B$ と揃える。この反復は逆行列も特異値分解も含まず、行列積のみで計算できる[^higham2008]。$\eta = \frac{1}{2}$ という値は単なる一例でなく、収束性の節で見るように2次収束を与える特別な選択である。
 
 なお目的函数を $\|XX^\dagger - I_n\|_\mathrm{F}^2$ の側にとると左乗法形 $\frac{1}{2}(3 I_n - X_kX_k^\dagger)X_k$ が出るが、$X(3 I_n - X^\dagger X) = (3 I_n - XX^\dagger)X$ なので正方行列では一致する。
 
@@ -152,7 +152,7 @@ $$
 
 正確な解が必要なら、素のNewton-Schulzより、極分解を頑健に計算する反復を使うほうがよい。NVIDIAの [cuSOLVER](https://docs.nvidia.com/cuda/cusolver/) には極分解を経由するSVDルーチン `cusolverDnXgesvdp` があり、極分解 $B = QH$ を求めてから $H$ をHermite固有値分解してSVDを組み立てる。ドキュメントによれば、QR分解ベースの `gesvd` より大幅に速いとされる。
 
-ここで使われる反復は本記事の素のNewton-Schulzではなく、QDWH（QRベースの動的重み付きHalley反復）である[^qdwh]。QDWHは3次収束で高々約6反復、悪条件やランク落ちにも頑健で、$\sigma \approx 0$ 付近でも摂動を入れて対処する。素のNewton-Schulzは $\sigma \approx 0$ で収束が鈍く、スケーリングを誤ると発散する（収束域 $(0, \sqrt{3})$）ため、正確なSVD計算にはこうした頑健な反復が用いられる。
+ここで使われる反復は本記事の素のNewton-Schulzではなく、QDWH（QRベースの動的重み付きHalley反復）である[^nakatsukasa2010][^nakatsukasa2013]。QDWHは3次収束で高々約6反復、悪条件やランク落ちにも頑健で、$\sigma \approx 0$ 付近でも摂動を入れて対処する。素のNewton-Schulzは $\sigma \approx 0$ で収束が鈍く、スケーリングを誤ると発散する（収束域 $(0, \sqrt{3})$）ため、正確なSVD計算にはこうした頑健な反復が用いられる。
 
 ## Muonにおける近似直交化
 
@@ -185,7 +185,7 @@ $$
 
 ## 余談: 直交化の精度と学習
 
-最後に与太話を一つ。X上で、Muonの直交化をNewton-SchulzよりさらにSVDに近い精度で行うと、かえって検証損失が悪化したという観察が報告されている。直交化に乗るノイズがむしろ学習に効いているのではないか、という見立てである。なお高精度な直交化反復を提案する [Polar Express](https://arxiv.org/abs/2505.16932) の論文自体は、Muonへの適用で検証損失が改善したと報告しており、この観察は個別のX投稿での報告であって同論文の主張とは別のものである。
+最後に与太話を一つ。X上で、Muonの直交化をNewton-SchulzよりさらにSVDに近い精度で行うと、かえって検証損失が悪化したという観察が報告されている。直交化に乗るノイズがむしろ学習に効いているのではないか、という見立てである。なお高精度な直交化反復を提案する Polar Expressの論文[^amsel2025]自体は、Muonへの適用で検証損失が改善したと報告しており、この観察は個別のX投稿での報告であって同論文の主張とは別のものである。
 
 個人の観察で裏付けのある結果ではない。ただ、$\varepsilon \approx 0.3$ までの不正確さは損失を悪化させないというJordanのブログの観察とは整合的で、それを「不正確さは無害」から「不正確さはむしろ有益」へ一歩進めた格好になっている。なぜ荒い直交化で足りるどころか有利になりうるのか、と考えると興味深い。
 
@@ -193,8 +193,12 @@ $$
 
 [^standard]: 本来のユニタリProcrustes問題は、与えられた $B, C$ に対して $\|AB - C\|_\mathrm{F}$ をユニタリ行列 $A$ の範囲で最小化する標準形として述べられる。この標準形も解き方は同じである。$\|AB - C\|_\mathrm{F}^2$ のうち $A$ に依存するのは $-2\operatorname{Re}\operatorname{tr}(C^\dagger AB)$ の項だけなので、$CB^\dagger$ の特異値分解 $CB^\dagger = W\Sigma Z^\dagger$ を用いて $A_\mathrm{opt} = WZ^\dagger$、すなわち $CB^\dagger$ のユニタリ極因子が解となる。本記事が扱うのは $B$ を $I_n$、$C$ を本文の $B$ と読み替えた特殊形で、このとき $CB^\dagger$ は本文の $B$ そのものになる。
 
-[^qdwh]: QDWHとそれによるSVD・固有値分解の構成は Y. Nakatsukasa, Z. Bai, F. Gygi, "Optimizing Halley's Iteration for Computing the Matrix Polar Decomposition," SIAM J. Matrix Anal. Appl. 31(5):2700–2720 (2010) および Y. Nakatsukasa and N. J. Higham, "Stable and Efficient Spectral Divide and Conquer Algorithms for the Symmetric Eigenvalue Decomposition and the SVD," SIAM J. Sci. Comput. 35(3):A1325–A1349 (2013) を参照。
+[^nakatsukasa2010]: Y. Nakatsukasa, Z. Bai and F. Gygi, "Optimizing Halley's Iteration for Computing the Matrix Polar Decomposition", [SIAM J. Matrix Anal. Appl. **31**, 2700 (2010)](https://doi.org/10.1137/090774999). QDWHの構成。
+
+[^nakatsukasa2013]: Y. Nakatsukasa and N. J. Higham, "Stable and Efficient Spectral Divide and Conquer Algorithms for the Symmetric Eigenvalue Decomposition and the SVD", [SIAM J. Sci. Comput. **35**, A1325 (2013)](https://doi.org/10.1137/120876605). QDWHによるSVD・固有値分解の構成。
 
 [^muon]: 係数と「$1$ へ厳密に収束させず帯に収める」設計の根拠は [Keller Jordan のブログ記事](https://kellerjordan.github.io/posts/muon/)を参照。
 
-[^higham]: ユニタリ極因子を反復で求める手法とその収束性については N. J. Higham, _Functions of Matrices: Theory and Computation_, SIAM (2008) の8章を参照。
+[^higham2008]: N. J. Higham, [_Functions of Matrices: Theory and Computation_](https://doi.org/10.1137/1.9780898717778) (SIAM, 2008). ユニタリ極因子を反復で求める手法とその収束性については8章を参照。
+
+[^amsel2025]: N. Amsel et al., "The Polar Express: Optimal Matrix Sign Methods and Their Application to the Muon Algorithm", [arXiv:2505.16932](https://arxiv.org/abs/2505.16932) (2025).

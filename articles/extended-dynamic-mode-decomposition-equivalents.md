@@ -10,7 +10,7 @@ published: false
 
 拡張動的モード分解(Extended Dynamic Mode Decomposition; EDMD)はデータ駆動非線形時系列解析の手法として人気がある方法です。
 
-原論文は Williams, Kevrekidis, Rowley (2015)[^edmd]で、流体力学の文脈で提案されました。
+原論文は Williams, Kevrekidis, Rowley (2015)[^williams2015]で、流体力学の文脈で提案されました。
 
 しかし2015年は遅すぎます。
 EDMDと**数学的に等価な手法**は、信号処理、分子動力学、統計物理など様々な分野ではるか以前から使われており、EDMDは再発見に過ぎません。
@@ -24,7 +24,7 @@ EDMD論文の意義は、これら異分野で独立に使われてきたKoopman
 
 離散時間の自律的力学系 $(\mathcal{M}, n, \bm{F})$ を考えます。ここで $\mathcal{M} \subseteq \mathbb{R}^N$ は状態空間、$\bm{F}: \mathcal{M} \to \mathcal{M}$ は時間発展演算子です。
 
-Koopman作用素 $\mathcal{K}$ は、状態空間上の**関数（オブザーバブル）** $\phi: \mathcal{M} \to \mathbb{C}$ に作用する線形作用素で、
+Koopman作用素 $\mathcal{K}$ は、状態空間上の**函数（オブザーバブル）** $\phi: \mathcal{M} \to \mathbb{C}$ に作用する線形作用素で、
 
 $$
 
@@ -39,9 +39,9 @@ $$
 EDMDは以下の2つを入力とします。
 
 1. **スナップショット対のデータ**: $\{(\bm{x}_m, \bm{y}_m)\}_{m=1}^M$ ただし $\bm{y}_m = \bm{F}(\bm{x}_m)$
-2. **辞書（基底関数の集合）**: $\mathcal{D} = \{\psi_1, \psi_2, \ldots, \psi_K\}$
+2. **辞書（基底函数の集合）**: $\mathcal{D} = \{\psi_1, \psi_2, \ldots, \psi_K\}$
 
-辞書関数をまとめてベクトル値関数として
+辞書函数をまとめてベクトル値函数として
 
 $$
 
@@ -78,9 +78,9 @@ $$
 
 です。
 
-$\bm{G}$ が正則なら $\bm{K} = \bm{G}^{-1}\bm{A}$ と書けます。$\bm{G}$ と $\bm{A}$ はそれぞれ辞書関数の**共分散行列**と**時間遅れ共分散行列**のサンプル推定量にほかなりません。
+$\bm{G}$ が正則なら $\bm{K} = \bm{G}^{-1}\bm{A}$ と書けます。$\bm{G}$ と $\bm{A}$ はそれぞれ辞書函数の**共分散行列**と**時間遅れ共分散行列**のサンプル推定量にほかなりません。
 
-$\bm{K}$ の固有値 $\mu_j$ と固有ベクトル $\bm{\xi}_j$ から、Koopman固有関数の近似が
+$\bm{K}$ の固有値 $\mu_j$ と固有ベクトル $\bm{\xi}_j$ から、Koopman固有函数の近似が
 
 $$
 
@@ -112,7 +112,7 @@ $$
 
 ## Prony法
 
-**Prony法**（1795年）[^prony]は、信号処理における最古の手法のひとつで、信号を複素指数関数の和としてフィッティングするものです。
+**Prony法**（1795年）[^prony1795]は、信号処理における最古の手法のひとつで、信号を複素指数函数の和としてフィッティングするものです。
 
 スカラー時系列 $y(0), y(1), \ldots$ が
 
@@ -150,7 +150,7 @@ Prony法は本質的に**DMD（Dynamic Mode Decomposition）の1次元版**で�
 
 ## 行列束法
 
-**行列束法**（Matrix Pencil Method; MPM）[^mpm]は、Prony法を一般化し数値的に安定化した手法です。
+**行列束法**（Matrix Pencil Method; MPM）[^hua1990]は、Prony法を一般化し数値的に安定化した手法です。
 
 行列の対 $(Y_1, Y_0)$ から構成される1パラメータ族 $Y_1 - z Y_0$ を行列束（matrix pencil）と呼びます。手法名は操作ではなくこの数学的対象の名前をそのまま冠したもので、何をする手法なのかは名前からは分かりません。
 
@@ -192,24 +192,24 @@ $$
 
 ### EDMDとの関係
 
-行列束法は、**遅延座標を辞書関数としたEDMD**と同じ構造をもちます。
+行列束法は、**遅延座標を辞書函数としたEDMD**と同じ構造をもちます。
 
 遅延座標 $\bm{\Psi}(\bm{x}_n) = (y(n), y(n+1), \ldots, y(n+L-1))$ を辞書として使えば、EDMDの行列 $\bm{G}$ と $\bm{A}$ はそれぞれ $Y_0^\top Y_0$ と $Y_0^\top Y_1$ に比例し、$\bm{K} = (Y_0^\top Y_0)^{-1}Y_0^\top Y_1$ は行列束法の解と一致します。
 
-Prony法が特性多項式の求根問題を経由するのに対し、行列束法は一般化固有値問題を直接解くため、ノイズに対してはるかにロバストです。EDMDはこの行列束法の構造を、辞書関数を任意に選べる形に一般化したものと見ることができます。
+Prony法が特性多項式の求根問題を経由するのに対し、行列束法は一般化固有値問題を直接解くため、ノイズに対してはるかにロバストです。EDMDはこの行列束法の構造を、辞書函数を任意に選べる形に一般化したものと見ることができます。
 
 ## ESPRIT
 
-**ESPRIT**（Estimation of Signal Parameters via Rotational Invariance Techniques）[^esprit]は、信号部分空間の**回転不変性（shift-invariance）** を利用してスペクトルパラメータを推定する手法です。
+**ESPRIT**（Estimation of Signal Parameters via Rotational Invariance Techniques）[^roy1989]は、信号部分空間の**回転不変性（shift-invariance）** を利用してスペクトルパラメータを推定する手法です。
 
 ### Hankel DMDとの形式的等価性
 
-ESPRITとHankel DMDはどちらも同じHankel行列から出発します。ノイズがない場合、両者は**全く同じ固有値（指数関数の極）を復元する**ことが証明されています[^esprit_dmd]。
+ESPRITとHankel DMDはどちらも同じHankel行列から出発します。ノイズがない場合、両者は**全く同じ固有値（指数函数の極）を復元する**ことが証明されています[^erpenbeck2026]。
 
 - **Hankel DMD**: Hankel行列の時間シフト対 $(H_0, H_1)$ に対し、最小二乗的にKoopman作用素の有限次元近似を構成する
 - **ESPRIT**: 信号部分空間 $U_r$ の時間シフトに対する回転不変性 $U_1 = U_0 \Phi$ を利用し、回転行列 $\Phi$ の固有値として極を求める
 
-ノイズなしの極限では両者は等価ですが、アルゴリズムの構造が異なるためノイズに対するロバスト性が違います。ESPRITは回転不変性を陽に課すことで、Hankel DMDよりノイズに強く、少ない指数関数の数でより安定した推定が得られることが報告されています[^esprit_dmd]。
+ノイズなしの極限では両者は等価ですが、アルゴリズムの構造が異なるためノイズに対するロバスト性が違います。ESPRITは回転不変性を陽に課すことで、Hankel DMDよりノイズに強く、少ない指数函数の数でより安定した推定が得られることが報告されています[^erpenbeck2026]。
 
 ### EDMDとの関係
 
@@ -219,9 +219,9 @@ ESPRITはスカラー時系列を遅延埋め込みしたHankel行列を入力�
 
 ### VAC（Variational Approach for Conformation Dynamics）
 
-**VAC**（変分アプローチ）は、分子動力学シミュレーションの解析のために Noé & Nüske (2013)[^vac_original] が提案した手法です。Wu & Noé (2017)[^vac]ではVACとEDMDの関係が明示的に示されました。
+**VAC**（変分アプローチ）は、分子動力学シミュレーションの解析のために Noé & Nüske (2013)[^noe2013] が提案した手法です。Wu et al. (2017)[^wu2017]ではVACとEDMDの関係が明示的に示されました。
 
-VACは以下の**変分原理**に基づきます: 基底関数 $\boldsymbol{\chi} = (\chi_1, \ldots, \chi_m)$ の線形結合
+VACは以下の**変分原理**に基づきます: 基底函数 $\boldsymbol{\chi} = (\chi_1, \ldots, \chi_m)$ の線形結合
 
 $$
 
@@ -229,7 +229,7 @@ f_i(\bm{x}) = \bm{b}_i^\top \boldsymbol{\chi}(\bm{x})
 
 $$
 
-によって固有関数を近似するとき、Rayleighトレース
+によって固有函数を近似するとき、Rayleighトレース
 
 $$
 
@@ -256,21 +256,21 @@ $$
 
 は平衡分布のもとでの共分散行列・時間遅れ共分散行列です。
 
-これは $\bm{K} = \bm{C}(0)^{-1}\bm{C}(\tau)$ の固有値問題と等価であり、**EDMDの Koopman行列と完全に同一**です[^vac]。実際、Wu & Noé (2017) は次のように明記しています:
+これは $\bm{K} = \bm{C}(0)^{-1}\bm{C}(\tau)$ の固有値問題と等価であり、**EDMDの Koopman行列と完全に同一**です[^wu2017]。実際、Wu et al. (2017) は次のように明記しています:
 
 > The algorithm of the linear VA is identical to more recently proposed extended dynamic mode decomposition (EDMD).
 
-基底関数の選び方によって既知の手法が得られます:
+基底函数の選び方によって既知の手法が得られます:
 - $\boldsymbol{\chi}(\bm{x}) = \bm{x} - \boldsymbol{\mu}$（平均を引いた座標）→ **TICA**（Time-lagged Independent Component Analysis）
-- $\chi_i(\bm{x}) = \mathbb{1}_{A_i}(\bm{x})$（集合の指示関数）→ **マルコフ状態モデル（MSM）**
+- $\chi_i(\bm{x}) = \mathbb{1}_{A_i}(\bm{x})$（集合の指示函数）→ **マルコフ状態モデル（MSM）**
 
 ### VAMP（Variational Approach for Markov Processes）
 
-**VAMP**はWu & Noé (2020)[^vamp]が提案した、VACの**非可逆過程への一般化**です。
+**VAMP**はWu & Noé (2020)[^wu2020]が提案した、VACの**非可逆過程への一般化**です。
 
 VACは可逆（detailed balance を満たす）過程でのKoopman作用素の**固有値分解**に基づきますが、VAMPはKoopman作用素の**特異値分解（SVD）** に基づきます。
 
-Koopman作用素 $\mathcal{K}_\tau$ の特異値分解において、左右の特徴関数 $\bm{f}$, $\bm{g}$ の線形結合で特異関数を近似すると、**VAMP-$r$ スコア**
+Koopman作用素 $\mathcal{K}_\tau$ の特異値分解において、左右の特徴函数 $\bm{f}$, $\bm{g}$ の線形結合で特異函数を近似すると、**VAMP-$r$ スコア**
 
 $$
 
@@ -284,11 +284,11 @@ $$
 
 ## Takano-Miyashita法
 
-**Takano-Miyashita法**は、高野宏と宮下精二が1995年にランダムスピン系の緩和モード解析のために提案した手法です[^tm]。EDMDに**20年先行**しています。
+**Takano-Miyashita法**は、高野宏と宮下精二が1995年にランダムスピン系の緩和モード解析のために提案した手法です[^takano1995]。EDMDに**20年先行**しています。
 
 ### 定式化
 
-$N$ 個のIsingスピンの系において、緩和モードを**スピンの線形結合**で近似する試行関数
+$N$ 個のIsingスピンの系において、緩和モードを**スピンの線形結合**で近似する試行函数
 
 $$
 
@@ -314,7 +314,7 @@ $$
 
 が得られます。ここで $C_{ij}(t) = \langle S_i(t) S_j(0) \rangle$ はスピン相関行列です。
 
-さらに、速い緩和モードの寄与を抑制する改良法として、試行関数を
+さらに、速い緩和モードの寄与を抑制する改良法として、試行函数を
 
 $$
 
@@ -338,13 +338,13 @@ EDMDの枠組みと対応づけると:
 
 | Takano-Miyashita法 | EDMD |
 |---|---|
-| スピン $S_i$ | 辞書関数 $\psi_i$ |
+| スピン $S_i$ | 辞書函数 $\psi_i$ |
 | スピン相関行列 $C_{ij}(0)$ | 共分散行列 $\bm{G}$ |
 | 時間遅れ相関行列 $C_{ij}(t)$ | 時間遅れ共分散行列 $\bm{A}$ |
 | 緩和因子 $e^{-\hat{\lambda}t}$ | Koopman固有値 $\mu$ |
 | 一般化固有値問題 $C(t)f = \sigma C(0)f$ | $\bm{A}\bm{\xi} = \mu\,\bm{G}\bm{\xi}$ |
 
-スピンを辞書関数とみなせば、Takano-Miyashita法はEDMDそのものです。
+スピンを辞書函数とみなせば、Takano-Miyashita法はEDMDそのものです。
 
 ### VAMPとの等価性
 
@@ -358,7 +358,7 @@ EDMDの枠組みと対応づけると:
 
 ## まとめ
 
-EDMDの核心は、辞書関数の共分散行列と時間遅れ共分散行列を用いた一般化固有値問題
+EDMDの核心は、辞書函数の共分散行列と時間遅れ共分散行列を用いた一般化固有値問題
 
 $$
 
@@ -375,18 +375,18 @@ $$
 | 行列束法 | 電気工学 | 1990頃 | 遅延座標 |
 | Takano-Miyashita法 | 統計物理 | 1995 | スピン変数 |
 | VAC/TICA | 分子動力学 | 2013 | 分子座標・特徴量 |
-| EDMD | 流体力学 | 2015 | 任意の辞書関数 |
+| EDMD | 流体力学 | 2015 | 任意の辞書函数 |
 | VAMP | 分子動力学 | 2017 | 任意（非可逆への一般化） |
 
-EDMDは新しい数学を生み出したわけではありません。しかし「Koopman作用素の有限次元近似」という統一的な解釈を与え、辞書関数の選択という設計自由度を明示したことで、異分野の手法を横断的に理解する枠組みを提供しました。
+EDMDは新しい数学を生み出したわけではありません。しかし「Koopman作用素の有限次元近似」という統一的な解釈を与え、辞書函数の選択という設計自由度を明示したことで、異分野の手法を横断的に理解する枠組みを提供しました。
 
-[^edmd]: M.O. Williams, I.G. Kevrekidis, C.W. Rowley, "A Data-Driven Approximation of the Koopman Operator: Extending Dynamic Mode Decomposition," J. Nonlinear Sci. 25, 1307-1346 (2015). [arXiv:1408.4408](https://arxiv.org/abs/1408.4408)
-[^prony]: G.R. de Prony, "Essai expérimental et analytique," J. de l'École Polytechnique 1, 24-76 (1795).
-[^esprit]: R. Roy and T. Kailath, "ESPRIT — Estimation of Signal Parameters via Rotational Invariance Techniques," IEEE Trans. Acoust. Speech Signal Process. 37, 984-995 (1989).
-[^esprit_dmd]: J. Huber et al., "Compact representation and long-time extrapolation of real-time data for quantum systems using the ESPRIT algorithm," (2025). [arXiv:2506.13760](https://arxiv.org/abs/2506.13760)
-[^mpm]: Y. Hua and T.K. Sarkar, "Matrix Pencil Method for Estimating Parameters of Exponentially Damped/Undamped Sinusoids in Noise," IEEE Trans. Acoust. Speech Signal Process. 38, 814-824 (1990).
-[^vac_original]: F. Noé and F. Nüske, "A variational approach to modeling slow processes in stochastic dynamical systems," Multiscale Model. Simul. 11, 635-655 (2013).
-[^vac]: H. Wu and F. Noé, "Variational Koopman models: slow collective variables and molecular kinetics from short off-equilibrium simulations," J. Chem. Phys. 146, 154104 (2017). [arXiv:1610.06773](https://arxiv.org/abs/1610.06773)
-[^vamp]: H. Wu and F. Noé, "Variational approach for learning Markov processes from time series data," J. Nonlinear Sci. 30, 23-66 (2020). [arXiv:1707.04659](https://arxiv.org/abs/1707.04659)
-[^tm]: H. Takano and S. Miyashita, "Relaxation Modes in Random Spin Systems," J. Phys. Soc. Jpn. 64, 3688-3698 (1995).
+[^williams2015]: M. O. Williams, I. G. Kevrekidis and C. W. Rowley, "A Data-Driven Approximation of the Koopman Operator: Extending Dynamic Mode Decomposition", [J. Nonlinear Sci. **25**, 1307 (2015)](https://doi.org/10.1007/s00332-015-9258-5), [arXiv:1408.4408](https://arxiv.org/abs/1408.4408).
+[^prony1795]: G. R. de Prony, "Essai expérimental et analytique", J. de l'École Polytechnique **1**, 24 (1795).
+[^roy1989]: R. Roy and T. Kailath, "ESPRIT—estimation of signal parameters via rotational invariance techniques", [IEEE Trans. Acoust. Speech Signal Process. **37**, 984 (1989)](https://doi.org/10.1109/29.32276).
+[^erpenbeck2026]: A. Erpenbeck et al., "Compact representation and long-time extrapolation of real-time data for quantum systems using the ESPRIT algorithm", [Phys. Rev. B **113**, 115129 (2026)](https://doi.org/10.1103/8vzv-y74m), [arXiv:2506.13760](https://arxiv.org/abs/2506.13760).
+[^hua1990]: Y. Hua and T. K. Sarkar, "Matrix pencil method for estimating parameters of exponentially damped/undamped sinusoids in noise", [IEEE Trans. Acoust. Speech Signal Process. **38**, 814 (1990)](https://doi.org/10.1109/29.56027).
+[^noe2013]: F. Noé and F. Nüske, "A Variational Approach to Modeling Slow Processes in Stochastic Dynamical Systems", [Multiscale Model. Simul. **11**, 635 (2013)](https://doi.org/10.1137/110858616), [arXiv:1211.7103](https://arxiv.org/abs/1211.7103).
+[^wu2017]: H. Wu et al., "Variational Koopman models: Slow collective variables and molecular kinetics from short off-equilibrium simulations", [J. Chem. Phys. **146**, 154104 (2017)](https://doi.org/10.1063/1.4979344), [arXiv:1610.06773](https://arxiv.org/abs/1610.06773).
+[^wu2020]: H. Wu and F. Noé, "Variational Approach for Learning Markov Processes from Time Series Data", [J. Nonlinear Sci. **30**, 23 (2020)](https://doi.org/10.1007/s00332-019-09567-y), [arXiv:1707.04659](https://arxiv.org/abs/1707.04659).
+[^takano1995]: H. Takano and S. Miyashita, "Relaxation Modes in Random Spin Systems", [J. Phys. Soc. Jpn. **64**, 3688 (1995)](https://doi.org/10.1143/JPSJ.64.3688).
 [^equiv]: 等価性の詳細な導出はこの記事のスコープ外ですが、可逆・定常ダイナミクスでの線形特徴量に制限した場合の Takano-Miyashita法とVAMPの数学的等価性を確認しています。

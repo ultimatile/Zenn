@@ -111,7 +111,7 @@ $$
 
 **ジップアップ法**: 左から一回だけ掃引し、局所テンソルをSVDで切り捨てる。各カットは右側を直交とみなす局所近似で、環境を厳密には見ない。3手法で最も**安く**、最も**粗い**[^stoudenmire2010]。
 
-**密度行列法**: ターゲット$\ket{\varphi}=\hat{W}\ket{\psi}$の簡約密度行列を各カットで厳密に組んで対角化し、支配的固有ベクトルを残す。WhiteのDMRGの密度行列切り捨て[^white]を$\hat{W}\ket{\psi}$に当てたもので、専用論文を持たない（実務リファレンスはITensorとtensornetwork.org[^tnorg]）。一掃引で**準最適**だが、$\hat{W}$がbra・ket両方に出るため**MPOボンドが2乗で効き**、メモリ・計算が重い。
+**密度行列法**: ターゲット$\ket{\varphi}=\hat{W}\ket{\psi}$の簡約密度行列を各カットで厳密に組んで対角化し、支配的固有ベクトルを残す。WhiteのDMRGの密度行列切り捨て[^white1992][^white1993]を$\hat{W}\ket{\psi}$に当てたもので、専用論文を持たない（実務リファレンスはITensorとtensornetwork.org[^tnorg]）。一掃引で**準最適**だが、$\hat{W}$がbra・ket両方に出るため**MPOボンドが2乗で効き**、メモリ・計算が重い。
 
 **変分フィッティング法**: 距離$\| \ket{\tilde{\varphi}} - \hat{W}\ket{\psi} \|^2$を反復掃引で最小化する[^verstraete2004]。最終圧縮状態の環境に自己無撞着まで反復するので、収束すれば**（局所）変分最適**。初期値（ジップアップ法や密度行列法の出力）と反復回数が要る。
 
@@ -163,12 +163,14 @@ $$
 - [密度行列法](https://zenn.dev/ultimatile/articles/tn-mpo-density-matrix)
 - [変分フィッティング法](https://zenn.dev/ultimatile/articles/tn-mpo-variational-fitting)
 
-[^schollwock2011]: U. Schollwöck, *The density-matrix renormalization group in the age of matrix product states*, *Ann. Phys.* **326**, 96 (2011), [arXiv:1008.3477](https://arxiv.org/abs/1008.3477). 圧縮（SVD圧縮と変分圧縮）と簡約密度行列の扱いは第4節。
+[^schollwock2011]: U. Schollwöck, "The density-matrix renormalization group in the age of matrix product states", [Ann. Phys. **326**, 96 (2011)](https://doi.org/10.1016/j.aop.2010.09.012), [arXiv:1008.3477](https://arxiv.org/abs/1008.3477). 圧縮（SVD圧縮と変分圧縮）と簡約密度行列の扱いは第4節。
 
-[^stoudenmire2010]: E. M. Stoudenmire and S. R. White, *Minimally Entangled Typical Thermal State Algorithms*, *New J. Phys.* **12**, 055026 (2010), [arXiv:1002.1305](https://arxiv.org/abs/1002.1305). ジップアップ法の原典。変分フィッティング法（Verstraete–Cirac由来）との対比も論じられています。
+[^stoudenmire2010]: E. M. Stoudenmire and S. R. White, "Minimally entangled typical thermal state algorithms", [New J. Phys. **12**, 055026 (2010)](https://doi.org/10.1088/1367-2630/12/5/055026), [arXiv:1002.1305](https://arxiv.org/abs/1002.1305). ジップアップ法の原典。変分フィッティング法（Verstraete–Cirac由来）との対比も論じられています。
 
-[^white]: S. R. White, *Phys. Rev. Lett.* **69**, 2863 (1992); *Phys. Rev. B* **48**, 10345 (1993). 簡約密度行列の支配的固有ベクトルを残すDMRGの切り捨ての原典。
+[^white1992]: S. R. White, "Density matrix formulation for quantum renormalization groups", [Phys. Rev. Lett. **69**, 2863 (1992)](https://doi.org/10.1103/PhysRevLett.69.2863). 簡約密度行列の支配的固有ベクトルを残すDMRGの切り捨ての原典。
+
+[^white1993]: S. R. White, "Density-matrix algorithms for quantum renormalization groups", [Phys. Rev. B **48**, 10345 (1993)](https://doi.org/10.1103/PhysRevB.48.10345). White (1992) と並ぶ原典。
 
 [^tnorg]: <https://tensornetwork.org/mps/algorithms/denmat_mpo_mps/>。密度行列法の事実上の一次資料。
 
-[^verstraete2004]: 変分フィッティング法（$\ket{\tilde\varphi}$を$\hat W\ket{\psi}$にフィットする手法）は、Stoudenmire–White [^stoudenmire2010] がF. Verstraete・J. I. Ciracらの2004年の仕事に帰しています。
+[^verstraete2004]: 変分フィッティング法（$\ket{\tilde\varphi}$を$\hat W\ket{\psi}$にフィットする手法）は、Stoudenmire–White[^stoudenmire2010]がF. Verstraete・J. I. Ciracらの2004年の仕事に帰しています。

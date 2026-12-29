@@ -26,7 +26,7 @@ published: false
 非アーベル群（$SU(2)$ など）の場合に出てくる Clebsch–Gordan 係数や F-move といった話題には深入りせず、その入り口だけ最後に触れる程度に留めます。
 読者は MPS や PEPS、テンソル縮約は知っているが、群表現論はあまり馴染みがない、という想定です。
 
-参考文献としては、Singh, Pfeifer, Vidal による [arXiv:0907.2994](https://arxiv.org/abs/0907.2994) と [arXiv:1008.4774](https://arxiv.org/abs/1008.4774) を念頭に置いています。
+参考文献としては、Singh, Pfeifer, Vidalによる2本の論文[^singh2010][^singh2011]を念頭に置いています。
 前者がアーベル/非アーベル統一的な短い解説、後者が $U(1)$ に絞った詳細解説で、本記事のアーベルパートは後者の構成と整合する書き方をしています。
 
 ## モチベーション：対称性とブロック対角
@@ -57,7 +57,7 @@ $\dim \mathbb{V} = 2^L$ の行列が、$L+1$ 個の小さな行列に分かれ�
 基底状態の $S_z$ セクターが事前に分かっていれば、その小さなブロックだけ対角化すれば済みます。
 
 テンソルネットワーク状態（MPS、PEPS、MERA など）でも同じ恩恵を狙うのが、対称テンソルの考え方です。
-ただし TN では「全体の波動関数 $\ket{\Psi}$ がチャージ固有状態」という条件を、TN を構成する**個々のテンソル**に対する局所条件に翻訳する必要があります。
+ただし TN では「全体の波動函数 $\ket{\Psi}$ がチャージ固有状態」という条件を、TN を構成する**個々のテンソル**に対する局所条件に翻訳する必要があります。
 それが「対称テンソル」を定義する動機です。
 
 ## 表現論の最低限の復習
@@ -323,7 +323,7 @@ $$
 これは $\hat{T}$ が群作用のもとで位相 $e^{-i f \varphi}$ だけ余計に獲得する**共変テンソル** (covariant tensor) で、不変テンソル $f = 0$ の自然な一般化です。
 
 実装上は、$f \neq 0$ の共変テンソルも「flux 引数を持つ block-sparse」として一様に扱うのが普通です。
-たとえば波動関数 $\ket{\Psi_N}$ が粒子数 $N$ の固有状態なら、それを TN の最上位テンソルとして表すときに flux $= N$ を持たせます。
+たとえば波動函数 $\ket{\Psi_N}$ が粒子数 $N$ の固有状態なら、それを TN の最上位テンソルとして表すときに flux $= N$ を持たせます。
 
 以後、「対称テンソル」というときは flux $f$ を持つ共変テンソル全般を指すことにします（不変は $f = 0$ のケース）。
 
@@ -503,7 +503,7 @@ TN がループを持つので、bond の量子数空間の整合性を保つの
 - 逆元（双対化） `dual(a) -> a^{-1}`
 
 たったこれだけで、$U(1)$、$\mathbb{Z}_n$、それらの直積（タプル）まで一様に扱えます。
-直積対称性 $G_1 \times G_2$ は要素ごとに上記操作を実行する型としてジェネリックに与えれば済みます。
+直積対称性 $G_1 \times G_2$ は各成分に上記の操作を施す型としてジェネリックに与えれば済みます。
 
 ### QN 付きインデックス
 
@@ -554,7 +554,6 @@ fuse の段階で、異なる元ブロック座標が同じ fused セクター�
 
 実装の参考としては、本記事中でも触れた ITensors.jl の NDTensors、QSpace、Cytnx あたりを読み比べると、設計上の判断ポイントの違いが見えて勉強になります。
 
-参考文献：
+[^singh2010]: S. Singh, R. N. C. Pfeifer and G. Vidal, "Tensor network decompositions in the presence of a global symmetry", [Phys. Rev. A **82**, 050301 (2010)](https://doi.org/10.1103/PhysRevA.82.050301), [arXiv:0907.2994](https://arxiv.org/abs/0907.2994).
 
-- Singh, Pfeifer, Vidal, *Tensor network decompositions in the presence of a global symmetry*, [arXiv:0907.2994](https://arxiv.org/abs/0907.2994).
-- Singh, Pfeifer, Vidal, *Tensor network states and algorithms in the presence of a global U(1) symmetry*, [arXiv:1008.4774](https://arxiv.org/abs/1008.4774).
+[^singh2011]: S. Singh, R. N. C. Pfeifer and G. Vidal, "Tensor network states and algorithms in the presence of a global U(1) symmetry", [Phys. Rev. B **83**, 115125 (2011)](https://doi.org/10.1103/PhysRevB.83.115125), [arXiv:1008.4774](https://arxiv.org/abs/1008.4774).

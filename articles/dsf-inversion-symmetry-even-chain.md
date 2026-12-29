@@ -169,7 +169,7 @@ $$
 
 が成り立ちます。$c=N/2+1$なら$c'=N/2=c-1$で、鏡映ペアは中央で隣り合う2サイトです。開放端では、中央2サイトの平均と全サイトの平均は一般に異なります。導出には鏡映対称性しか使っていないので、$C_{i,c}$が$i-c$について偶函数であることは要りません。
 
-SchollwöckとWhiteのレビュー[^schollwoeck-white]も中央1サイトを参照点にし、変換を
+SchollwöckとWhiteのレビュー[^schollwock2006]も中央1サイトを参照点にし、変換を
 
 $$
 G(k,\omega) = 2\int_0^\infty dt\,\cos\omega t\,\sum_x \cos kx\; G(x,t)
@@ -177,15 +177,15 @@ $$
 
 と書いています。そこではcosを使う根拠を「$G(x,t)$は$x$について偶函数」としています。偶数サイトのスピン1/2開放端鎖では、上で見たとおりこの前提は$t=0$ですでに破れています。それでもcos変換の結果は鏡映ペアの平均として正しいものです。なお、このレビューの例は$L=200$のスピン1鎖です。ギャップのある系では端の影響は相関長程度の距離で減衰するので、中央から見た環境は左右でほぼ同じになり、この前提はよい近似になります。
 
-[^schollwoeck-white]: U. Schollwöck, S. R. White, "Methods for Time Dependence in DMRG", [arXiv:cond-mat/0606018](https://arxiv.org/abs/cond-mat/0606018)。
+[^schollwock2006]: U. Schollwöck and S. R. White, "Methods for Time Dependence in DMRG", [AIP Conf. Proc. **816**, 155 (2006)](https://doi.org/10.1063/1.2178041), [arXiv:cond-mat/0606018](https://arxiv.org/abs/cond-mat/0606018).
 
 ## ほかの方法
 
 - 全サイトを参照点にする: $S^z$基底で$H$が実行列なら、基底状態を含む固有ベクトルを実に取れる。このときLehmann表示から$C_{i,j}(t)=\sum_m \mathrm{e}^{-\mathrm{i}\omega_m t}s_i^{(m)}s_j^{(m)}=C_{j,i}(t)$が成り立つ。静的構造因子と同じく$(i,j)$と$(j,i)$を組にすれば、鎖に鏡映対称性がなくても$\frac{1}{N}\sum_{i,j}\mathrm{e}^{-\mathrm{i}q(i-j)}C_{i,j}(t)$は$q\to-q$で不変になる。今回の偶数鎖では、鏡映対称性を使っても$N/2$回の時間発展が要る。
-- 開放端の固有モードで展開する: $S_k=\sqrt{2/(N+1)}\sum_{i=1}^{N}\sin(ki)\,S^z_i$、$k=l\pi/(N+1)$を使う方法がLanczos法の文脈で使われている[^dargel]。$\pm q$の区別そのものがなく、$\langle\psi_0|S_k^\dagger\,\delta(\omega-H+E_0)\,S_k|\psi_0\rangle$は実数で非負。全サイト対の相関が要る点は1つ前と同じ。
+- 開放端の固有モードで展開する: $S_k=\sqrt{2/(N+1)}\sum_{i=1}^{N}\sin(ki)\,S^z_i$、$k=l\pi/(N+1)$を使う方法がLanczos法の文脈で使われている[^dargel2012]。$\pm q$の区別そのものがなく、$\langle\psi_0|S_k^\dagger\,\delta(\omega-H+E_0)\,S_k|\psi_0\rangle$は実数で非負。全サイト対の相関が要る点は1つ前と同じ。
 - 奇数サイトにする: 中央サイトが鏡映中心になるので、平面波のままで非対称は消える。ただし基底状態は全スピン1/2の二重項になる。
 
-[^dargel]: P. E. Dargel, A. Wöllert, A. Honecker, I. P. McCulloch, U. Schollwöck, T. Pruschke, "Lanczos algorithm with Matrix Product States for dynamical correlation functions", Phys. Rev. B **85**, 205119 (2012), [arXiv:1203.2523](https://arxiv.org/abs/1203.2523)。
+[^dargel2012]: P. E. Dargel et al., "Lanczos algorithm with matrix product states for dynamical correlation functions", [Phys. Rev. B **85**, 205119 (2012)](https://doi.org/10.1103/PhysRevB.85.205119), [arXiv:1203.2523](https://arxiv.org/abs/1203.2523).
 
 ## まとめ
 

@@ -14,11 +14,11 @@ published: false
 名前の通り「ジッパーを左から右に閉じていく」ように、サイトごとに縮約とSVD切り捨てを交互に進めることで、中間段階でも $D_\text{MPS} D_\text{MPO}$ という大きなボンドを丸ごと持たずに済む、というのが要点です。
 図解は tensornetwork.org の解説ページ[^tnorg]が丁寧です。
 
-[^stoudenmire2010]: E. M. Stoudenmire and S. R. White, *Minimally Entangled Typical Thermal State Algorithms*, *New J. Phys.* **12**, 055026 (2010), [arXiv:1002.1305](https://arxiv.org/abs/1002.1305). ジップアップ法は第3節で導入されています。
+[^stoudenmire2010]: E. M. Stoudenmire and S. R. White, "Minimally entangled typical thermal state algorithms", [New J. Phys. **12**, 055026 (2010)](https://doi.org/10.1088/1367-2630/12/5/055026), [arXiv:1002.1305](https://arxiv.org/abs/1002.1305). ジップアップ法は第3節で導入されています。
 
 [^tnorg]: <https://tensornetwork.org/mps/algorithms/zip_up_mpo/>。図解が丁寧で実装の手がかりになります。
 
-[^paeckel2019]: S. Paeckel, T. Köhler, A. Swoboda, S. R. Manmana, U. Schollwöck, C. Hubig, *Time-evolution methods for matrix-product states*, *Ann. Phys.* **411**, 167998 (2019), [arXiv:1901.05824](https://arxiv.org/abs/1901.05824). ジップアップ法を含む複数手法の精度と計算量の比較があります。
+[^paeckel2019]: S. Paeckel et al., "Time-evolution methods for matrix-product states", [Ann. Phys. **411**, 167998 (2019)](https://doi.org/10.1016/j.aop.2019.167998), [arXiv:1901.05824](https://arxiv.org/abs/1901.05824). ジップアップ法を含む複数手法の精度と計算量の比較があります。
 
 ## 準備：右標準形（ジップアップ法の前提）
 

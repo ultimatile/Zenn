@@ -17,24 +17,26 @@ published: false
 ### この手法のリファレンスについて
 
 最初に断っておくと、**密度行列法には専用の原論文がありません**。
-ジップアップ法はStoudenmire–White [^stoudenmire2010]、変分フィッティング法はVerstraete–Cirac [^verstraete2004] という出典がありますが、密度行列法はそうした「名前のついた論文」を持ちません。
-実体は、**WhiteのDMRGにおける密度行列切り捨て** [^white] を、ターゲット状態$\hat{W}\ket{\psi}$に対して適用しただけのものです。
-実務上のリファレンスは、ITensorの実装と、tensornetwork.orgの解説ページ [^tnorg] になります（後者は「Glen Evenbly・Steven R. White・Ian McCullochとの議論から生まれた」と謝辞に記すのみで、論文citationはありません）。
+ジップアップ法はStoudenmire–White[^stoudenmire2010]、変分フィッティング法はVerstraete–Cirac[^verstraete2004]という出典がありますが、密度行列法はそうした「名前のついた論文」を持ちません。
+実体は、**WhiteのDMRGにおける密度行列切り捨て**[^white1992][^white1993] を、ターゲット状態$\hat{W}\ket{\psi}$に対して適用しただけのものです。
+実務上のリファレンスは、ITensorの実装と、tensornetwork.orgの解説ページ[^tnorg]になります（後者は「Glen Evenbly・Steven R. White・Ian McCullochとの議論から生まれた」と謝辞に記すのみで、論文citationはありません）。
 
 レビュー類での扱いも示唆的です。
-Schollwöckのレビュー [^schollwock2011] は「密度行列の対角化とSVD切り捨ては同じ最適基底を与える（act identically）」と整理しており、Paeckelらのレビュー [^paeckel2019] のMPO適用節は **direct / variational / zip-up** の3つだけを挙げ、密度行列法を独立の手法としては立てていません（SVD切り捨てに吸収して扱っている、という整理です）。
+Schollwöckのレビュー[^schollwock2011]は「密度行列の対角化とSVD切り捨ては同じ最適基底を与える（act identically）」と整理しており、Paeckelらのレビュー[^paeckel2019]のMPO適用節は **direct / variational / zip-up** の3つだけを挙げ、密度行列法を独立の手法としては立てていません（SVD切り捨てに吸収して扱っている、という整理です）。
 
-[^white]: S. R. White, *Phys. Rev. Lett.* **69**, 2863 (1992); S. R. White, *Phys. Rev. B* **48**, 10345 (1993). 簡約密度行列の支配的固有ベクトルを残す、というDMRGの切り捨ての原典です。
+[^white1992]: S. R. White, "Density matrix formulation for quantum renormalization groups", [Phys. Rev. Lett. **69**, 2863 (1992)](https://doi.org/10.1103/PhysRevLett.69.2863). 簡約密度行列の支配的固有ベクトルを残す、というDMRGの切り捨ての原典です。
+
+[^white1993]: S. R. White, "Density-matrix algorithms for quantum renormalization groups", [Phys. Rev. B **48**, 10345 (1993)](https://doi.org/10.1103/PhysRevB.48.10345). White (1992) と並ぶ原典です。
 
 [^tnorg]: <https://tensornetwork.org/mps/algorithms/denmat_mpo_mps/>。本手法の事実上の一次資料。MPO-MPS積とその共役の partial trace として密度行列を組む構成が図解されています。
 
-[^schollwock2011]: U. Schollwöck, *The density-matrix renormalization group in the age of matrix product states*, *Ann. Phys.* **326**, 96 (2011), [arXiv:1008.3477](https://arxiv.org/abs/1008.3477). 「SVDと密度行列対角化の等価性」と圧縮の誤差評価（第4節）。
+[^schollwock2011]: U. Schollwöck, "The density-matrix renormalization group in the age of matrix product states", [Ann. Phys. **326**, 96 (2011)](https://doi.org/10.1016/j.aop.2010.09.012), [arXiv:1008.3477](https://arxiv.org/abs/1008.3477). 「SVDと密度行列対角化の等価性」と圧縮の誤差評価（第4節）。
 
-[^stoudenmire2010]: E. M. Stoudenmire and S. R. White, *Minimally Entangled Typical Thermal State Algorithms*, *New J. Phys.* **12**, 055026 (2010), [arXiv:1002.1305](https://arxiv.org/abs/1002.1305). ジップアップ法の原典。MPO-MPS積の手法として変分フィッティング法（Verstraete–Cirac由来）とジップアップ法を論じています。
+[^stoudenmire2010]: E. M. Stoudenmire and S. R. White, "Minimally entangled typical thermal state algorithms", [New J. Phys. **12**, 055026 (2010)](https://doi.org/10.1088/1367-2630/12/5/055026), [arXiv:1002.1305](https://arxiv.org/abs/1002.1305). ジップアップ法の原典。MPO-MPS積の手法として変分フィッティング法（Verstraete–Cirac由来）とジップアップ法を論じています。
 
-[^verstraete2004]: 変分フィッティング法（$\ket{\varphi}$を$\hat W\ket{\psi}$にフィットして$\| \ket{\varphi} - \hat W\ket{\psi}\|^2$を最小化する手法）は、Stoudenmire–White [^stoudenmire2010] が F. Verstraete・J. I. Cirac らの2004年の仕事（単一サイト版）に帰しています。正確な書誌は同論文の該当引用を参照してください。
+[^verstraete2004]: 変分フィッティング法（$\ket{\varphi}$を$\hat W\ket{\psi}$にフィットして$\| \ket{\varphi} - \hat W\ket{\psi}\|^2$を最小化する手法）は、Stoudenmire–White[^stoudenmire2010]が F. Verstraete・J. I. Cirac らの2004年の仕事（単一サイト版）に帰しています。正確な書誌は同論文の該当引用を参照してください。
 
-[^paeckel2019]: S. Paeckel, T. Köhler, A. Swoboda, S. R. Manmana, U. Schollwöck, C. Hubig, *Time-evolution methods for matrix-product states*, *Ann. Phys.* **411**, 167998 (2019), [arXiv:1901.05824](https://arxiv.org/abs/1901.05824). MPO適用節はdirect/variational/zip-upの3手法を比較しています。
+[^paeckel2019]: S. Paeckel et al., "Time-evolution methods for matrix-product states", [Ann. Phys. **411**, 167998 (2019)](https://doi.org/10.1016/j.aop.2019.167998), [arXiv:1901.05824](https://arxiv.org/abs/1901.05824). MPO適用節はdirect/variational/zip-upの3手法を比較しています。
 
 ## 準備：記号と最適切り捨て
 
@@ -152,7 +154,7 @@ $$
 です。
 つまり**$\rho_A$の固有ベクトルは$\Psi$の左特異ベクトル$U$、固有値は特異値の二乗$s_a^2$**。
 $\Psi$をSVDすると、その左特異ベクトル$U$が$\rho_A = \Psi\Psi^\dagger$を対角化している（同時に右特異ベクトル$V$が$\rho_B = \Psi^\dagger\Psi$を対角化する）、という関係です。
-だから「上位$D'_\text{MPS}$個の特異値を残す」と「$\rho$の上位$D'_\text{MPS}$個の固有値を残す」は、**同じ最適基底・同じ切り捨て**を与えます（Schollwöckのレビューが "act identically" と述べるのはこの意味です [^schollwock2011]）。
+だから「上位$D'_\text{MPS}$個の特異値を残す」と「$\rho$の上位$D'_\text{MPS}$個の固有値を残す」は、**同じ最適基底・同じ切り捨て**を与えます（Schollwöckのレビューが "act identically" と述べるのはこの意味です[^schollwock2011]）。
 
 ただし両者は「同じもの」ではなく、**同じ切り捨てを与える別々の2操作**です。違いは次の通り。
 
@@ -178,7 +180,7 @@ $\Psi$をSVDすると、その左特異ベクトル$U$が$\rho_A = \Psi\Psi^\dag
 $G^{[s]}$は$(r, b', \tilde{r}, \tilde{b}')$の4脚で、サイズ$D_\text{MPS}^2 D_\text{MPO}^2$。
 これを右端から漸化式で更新するコストが、各サイトで支配的になります。
 $\hat{W}$がbra・ket双方に乗るので**$D_\text{MPO}^2$が立つ**。これは本質的な特徴で、ジップアップ法（$D_\text{MPO}$が主、$D_\text{MPO}^2$は副次項）や変分フィッティング法に対する明確な弱点です。
-最適な縮約順序は$D_\text{MPS}$と$D_\text{MPO}$の大小に依存します [^tnorg]。
+最適な縮約順序は$D_\text{MPS}$と$D_\text{MPO}$の大小に依存します[^tnorg]。
 
 なお、tensornetwork.orgや上記レビューは密度行列法の閉じたコスト式を与えていないため、ここで$O(\cdots)$の確定値は主張しません。
 定性的に確実なのは「右環境とその更新に$D_\text{MPS}^2 D_\text{MPO}^2$規模のテンソルが現れ、メモリ・計算量ともにMPOボンドが2乗で効く」という点で、これが「速さで選ぶ手法ではない」理由です。

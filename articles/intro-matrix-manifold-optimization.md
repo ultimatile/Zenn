@@ -17,7 +17,7 @@ $$
 
 の形をしている．制約$U^\dagger U=I_n$は非線形な連立等式なので，勾配降下で素朴に$U\leftarrow U-\eta\nabla f$と動かすと1歩目から制約が壊れる．
 
-この制約を満たす行列の集合は，行列の空間$\mathbb{C}^{n\times n}$の中の滑らかな曲面（[多様体](https://ja.wikipedia.org/wiki/%E5%A4%9A%E6%A7%98%E4%BD%93)）になっており，こうした集合は行列多様体と呼ばれる．行列多様体の上で勾配法やNewton法を回す理論はRiemann最適化として整備されていて，定番の教科書もある[^books]．ただし標準的な教科書は，正規直交な$p$本のベクトル組の全体であるStiefel多様体$\mathrm{St}(n,p)$を軸に接空間・レトラクション・ベクトル輸送といった一般論を展開することが多く，一般の$\mathrm{St}(n,p)$は絵に描けないため，初学では記号操作が先行しがちである．
+この制約を満たす行列の集合は，行列の空間$\mathbb{C}^{n\times n}$の中の滑らかな曲面（[多様体](https://ja.wikipedia.org/wiki/%E5%A4%9A%E6%A7%98%E4%BD%93)）になっており，こうした集合は行列多様体と呼ばれる．行列多様体の上で勾配法やNewton法を回す理論はRiemann最適化として整備されていて，定番の教科書もある[^absil2008][^boumal2023][^sato2024]．ただし標準的な教科書は，正規直交な$p$本のベクトル組の全体であるStiefel多様体$\mathrm{St}(n,p)$を軸に接空間・レトラクション・ベクトル輸送といった一般論を展開することが多く，一般の$\mathrm{St}(n,p)$は絵に描けないため，初学では記号操作が先行しがちである．
 
 本記事は逆側の入口を取る．舞台を最小の行列多様体，すなわち円周$S^1$（$1\times1$のユニタリ行列全体$U(1)$）と$2\times2$の直交群$O(2)$・ユニタリ群$U(2)$に限定する．この舞台を選んだのは図が描けるからだけではない．接空間・勾配・指数写像といった登場物の計算がすべて極座標（角度）の微分と$2\times2$の行列演算に落ちるので，本文の導出を紙と鉛筆で最後まで追える．タイトルの「手を動かして」はこの意味であり，ところどころに置いた確かめの計算を自分の手でやりながら読んでほしい．道具の中心にはStiefel多様体の一般論ではなくLie代数（反Hermite行列）による乗法的更新$U\leftarrow\mathrm{e}^{-\eta S}U$を据え，Stiefel多様体との関係は最後に整理する．
 
@@ -443,7 +443,7 @@ $$
 T_X\mathrm{St}(n,p)=\{\Delta\in\mathbb{K}^{n\times p}\mid X^\dagger\Delta+\Delta^\dagger X=0\}
 $$
 
-と書け，その標準形は$\Delta=X\Omega+X_\perp K$である（$\Omega\in\mathfrak{u}(p)$，$K$は任意の$(n-p)\times p$行列，$X_\perp$は$X$の直交補空間の正規直交基底．[Boumal](https://www.nicolasboumal.net/book/)の7.3節を参照）．
+と書け，その標準形は$\Delta=X\Omega+X_\perp K$である（$\Omega\in\mathfrak{u}(p)$，$K$は任意の$(n-p)\times p$行列，$X_\perp$は$X$の直交補空間の正規直交基底．Boumalの教科書の7.3節[^boumal2023]を参照）．
 
 ただし，群でないからといって乗法的更新が書けなくなるわけではない．任意の接ベクトル$\Delta=X\Omega+X_\perp K$に対して
 
@@ -462,7 +462,7 @@ $$
 - 極分解レトラクション: $X+\Delta$に最も近い（半）ユニタリ行列，すなわち極因子を取る．円の$w/|w|$の一般化で，計算には特異値分解または[Newton-Schulz反復](https://zenn.dev/ultimatile/articles/unitary-procrustes-newton-schulz)が使える．
 - Cayley変換: 上の$\widehat\Omega$を使い$X\mapsto\bigl(I-\frac{t}{2}\widehat\Omega\bigr)^{-1}\bigl(I+\frac{t}{2}\widehat\Omega\bigr)X$と更新する．指数写像$\mathrm{e}^{t\widehat\Omega}X$を有理式で近似したもので，これも制約を厳密に保つ．
 
-あるいは$\mathrm{St}(n,p)=U(n)/U(n-p)$（実なら$O(n)/O(n-p)$）という商（[等質空間](https://en.wikipedia.org/wiki/Homogeneous_space)）の見方を使えば，$U(n)$の測地線から$\mathrm{St}(n,p)$の厳密な測地線も導ける[^eas]．ここで計量にひとつ注意がある．商構造から自然に定まる計量（canonical metric）は，本記事でずっと使ってきた「埋め込み空間のFrobenius内積を接空間に制限した計量」とは一般に別物で，$p=1$と$p=n$では両者が一致するが，$1<p<n$では測地線もRiemann勾配も異なる[^eas]．どの道具を選んでも，「接空間で方向を決め，多様体の上へ戻る」という骨格は図1と変わらない．
+あるいは$\mathrm{St}(n,p)=U(n)/U(n-p)$（実なら$O(n)/O(n-p)$）という商（[等質空間](https://en.wikipedia.org/wiki/Homogeneous_space)）の見方を使えば，$U(n)$の測地線から$\mathrm{St}(n,p)$の厳密な測地線も導ける[^edelman1998]．ここで計量にひとつ注意がある．商構造から自然に定まる計量（canonical metric）は，本記事でずっと使ってきた「埋め込み空間のFrobenius内積を接空間に制限した計量」とは一般に別物で，$p=1$と$p=n$では両者が一致するが，$1<p<n$では測地線もRiemann勾配も異なる[^edelman1998]．どの道具を選んでも，「接空間で方向を決め，多様体の上へ戻る」という骨格は図1と変わらない．
 
 | | $U(n)$・$O(n)$（$p=n$） | $\mathrm{St}(n,p)$（$p<n$） |
 | ---- | ---- | ---- |
@@ -481,15 +481,19 @@ $$
 
 ## 文献案内
 
-- [P.-A. Absil, R. Mahony, R. Sepulchre, _Optimization Algorithms on Matrix Manifolds_ (Princeton University Press, 2008)](https://sites.uclouvain.be/absil/amsbook/): 行列多様体上の最適化の定番教科書．公式ページで全文が公開されている．
-- [N. Boumal, _An Introduction to Optimization on Smooth Manifolds_ (Cambridge University Press, 2023)](https://www.nicolasboumal.net/book/): より新しい教科書．著者ページでPDFが公開されている．
-- [佐藤寛之『多様体上の最適化理論』（オーム社，2024）](https://www.ohmsha.co.jp/book/9784274231186/): 日本語の体系的な教科書．
-- [A. Edelman, T. A. Arias, S. T. Smith, "The Geometry of Algorithms with Orthogonality Constraints" (1998)](https://arxiv.org/abs/physics/9806030): Stiefel・Grassmann多様体上のアルゴリズムの幾何を確立した古典論文．
+- P.-A. Absil, R. Mahony and R. Sepulchre, [_Optimization Algorithms on Matrix Manifolds_](https://sites.uclouvain.be/absil/amsbook/) (Princeton University Press, 2008). 行列多様体上の最適化の定番教科書．公式ページで全文が公開されている．
+- N. Boumal, [_An Introduction to Optimization on Smooth Manifolds_](https://www.nicolasboumal.net/book/) (Cambridge University Press, 2023). より新しい教科書．著者ページでPDFが公開されている．
+- 佐藤寛之[『多様体上の最適化理論』](https://www.ohmsha.co.jp/book/9784274231186/)（オーム社，2024）．日本語の体系的な教科書．
+- A. Edelman, T. A. Arias and S. T. Smith, "The Geometry of Algorithms with Orthogonality Constraints", [SIAM J. Matrix Anal. Appl. **20**, 303 (1998)](https://doi.org/10.1137/S0895479895290954), [arXiv:physics/9806030](https://arxiv.org/abs/physics/9806030). Stiefel・Grassmann多様体上のアルゴリズムの幾何を確立した古典論文．
 - ライブラリ: [Manopt](https://www.manopt.org)（MATLAB）・[pymanopt](https://pymanopt.org)（Python）・[geoopt](https://github.com/geoopt/geoopt)（PyTorch）．多様体と目的函数を与えると各種のRiemann最適化を実行してくれる．
 
-[^books]: 定番は[Absil, Mahony, Sepulchre](https://sites.uclouvain.be/absil/amsbook/)と[Boumal](https://www.nicolasboumal.net/book/)で，どちらも無料で全文が読める．日本語では[佐藤寛之『多様体上の最適化理論』](https://www.ohmsha.co.jp/book/9784274231186/)がある．文献案内の節も参照．
+[^absil2008]: P.-A. Absil, R. Mahony and R. Sepulchre, [_Optimization Algorithms on Matrix Manifolds_](https://sites.uclouvain.be/absil/amsbook/) (Princeton University Press, 2008).
 
-[^retraction]: 正確には，レトラクションは「接ベクトルから多様体上の点への滑らかな写像$R_U(\xi)$で，$R_U(0)=U$かつ$\frac{d}{dt}R_U(t\xi)\big|_{t=0}=\xi$を満たすもの」（指数写像の1次近似の族）として定義され，Riemann最適化の標準的な一歩は接ベクトルに適用する$R_z(-\eta\operatorname{grad}f)$である（円では$R_z(\xi)=(z+\xi)/|z+\xi|$がその一例）．一方，本文の$w/|w|$は周囲空間の勾配で動いた点$w=z-\eta\nabla f$を円へ射影するもので，これは射影付き勾配法に当たる．両者は$\eta$の1次では一致するが，有限のステップ幅では一般に別の点を与える．Absil et al. の4章を参照．
+[^boumal2023]: N. Boumal, [_An Introduction to Optimization on Smooth Manifolds_](https://www.nicolasboumal.net/book/) (Cambridge University Press, 2023).
+
+[^sato2024]: 佐藤寛之[『多様体上の最適化理論』](https://www.ohmsha.co.jp/book/9784274231186/)（オーム社，2024）．
+
+[^retraction]: 正確には，レトラクションは「接ベクトルから多様体上の点への滑らかな写像$R_U(\xi)$で，$R_U(0)=U$かつ$\frac{d}{dt}R_U(t\xi)\big|_{t=0}=\xi$を満たすもの」（指数写像の1次近似の族）として定義され，Riemann最適化の標準的な一歩は接ベクトルに適用する$R_z(-\eta\operatorname{grad}f)$である（円では$R_z(\xi)=(z+\xi)/|z+\xi|$がその一例）．一方，本文の$w/|w|$は周囲空間の勾配で動いた点$w=z-\eta\nabla f$を円へ射影するもので，これは射影付き勾配法に当たる．両者は$\eta$の1次では一致するが，有限のステップ幅では一般に別の点を与える．Absilらの教科書の4章[^absil2008]を参照．
 
 [^bracket]: Lie代数という名前は，交換子$[\Omega_1,\Omega_2]\coloneqq\Omega_1\Omega_2-\Omega_2\Omega_1$（反Hermite行列同士の交換子はまた反Hermite）という積の構造まで込めた呼び名である．本記事ではこの積は使わず，「単位元での接空間」としてだけ扱う．
 
@@ -501,4 +505,4 @@ $$
 
 [^sphere-group]: 単位球面$S^{d}$が群の構造（正確にはLie群の構造）を持てるのは$S^0$（実数の単位元集合）・$S^1$（複素数）・$S^3$（四元数）に限られることが知られている．円で群の道具がそのまま使えるのはこの例外に当たっている．
 
-[^eas]: [Edelman, Arias, Smith (1998)](https://arxiv.org/abs/physics/9806030)．Stiefel多様体を商$U(n)/U(n-p)$とみなした測地線や，Grassmann多様体上のNewton法・共役勾配法の公式がまとまっている．埋め込み由来のFrobenius計量と商由来のcanonical metricが一般には異なることも，この論文が明示的に論じている．
+[^edelman1998]: A. Edelman, T. A. Arias and S. T. Smith, "The Geometry of Algorithms with Orthogonality Constraints", [SIAM J. Matrix Anal. Appl. **20**, 303 (1998)](https://doi.org/10.1137/S0895479895290954), [arXiv:physics/9806030](https://arxiv.org/abs/physics/9806030). Stiefel多様体を商$U(n)/U(n-p)$とみなした測地線や，Grassmann多様体上のNewton法・共役勾配法の公式がまとまっている．埋め込み由来のFrobenius計量と商由来のcanonical metricが一般には異なることも，この論文が明示的に論じている．

@@ -50,6 +50,48 @@ published: false       # true=公開 / false=下書き
 - **`:::` ブロックは内側に空行を入れる**: `:::message`（や `alert` / `:::details`）の本文を空行なしで囲むと、Zennのパーサが「開始行〜本文〜閉じ `:::`」を1段落とみなし、閉じ `:::` が `。`止めでない行として `ja-no-mixed-period` に誤検出される。**`:::xxx` の直後と閉じ `:::` の直前に空行**を入れると、本文が独立段落として `。` で閉じ、`:::` 単独行は文として扱われず誤検出が消える（実レンダラ/textlintで確認済み）。
 - **pre-commit フック**（husky + lint-staged）が、コミット時にステージ済み `articles/**/*.md` を `textlint --fix` で自動修正・再ステージする（**autofix-only**。`textlint --fix` は常に exit 0 なので構造エラーでは止めない。doubled-joshi 等の構造面は skill 監査レーン／手動 `lint:text` でケア）。止めたくない・スキップしたいときは lazygit の `w` キー、またはメッセージ頭に `WIP`（lazygit の `skipHookPrefix` が `--no-verify` に翻訳）、または `git commit --no-verify`。生の `git commit -m "WIP..."` は lazygit 経由でないとスキップされない点に注意。
 
+## 論文・書籍の引用
+
+**置き場所**
+
+- 主張の根拠にする論文・書籍は**脚注**で引く。Zennが番号と「脚注」一覧を自動で作るので、同じ内容の「参考文献」節は置かない。
+- 末尾に文献の節を置くのは、読者に次に読むものを薦める場合だけ。節名は「文献案内」とし、各項目は下の書誌に続けて一言説明を付ける。
+- 公式ドキュメント・ツール・ブログは脚注の書誌にせず、本文中のリンクで示す。
+
+**書誌の書式**
+
+```markdown
+[^sjostrand2007]: J. Sjöstrand and M. Zworski, "Elementary linear algebra for advanced spectral problems", [Ann. Inst. Fourier **57**, 2095 (2007)](https://doi.org/10.5802/aif.2328), [arXiv:math/0312166](https://arxiv.org/abs/math/0312166).
+
+[^lattner2020]: C. Lattner et al., "MLIR: A Compiler Infrastructure for the End of Moore's Law", [arXiv:2002.11054](https://arxiv.org/abs/2002.11054) (2020).
+
+[^liew2019]: D. Liew et al., "Just fuzz it: solving floating-point constraints using coverage-guided fuzzing", [ESEC/FSE 2019, 521](https://doi.org/10.1145/3338906.3338921).
+
+[^zhang2005]: F. Zhang (ed.), [_The Schur Complement and Its Applications_](https://doi.org/10.1007/b105056) (Springer, 2005).
+
+[^sato2024]: 佐藤寛之[『多様体上の最適化理論』](https://www.ohmsha.co.jp/book/9784274231186/)（オーム社、2024）。
+```
+
+- **リンクは、その文献を特定する文字列に付ける。** 論文は「誌名 巻, ページ (年)」をDOIに、`arXiv:番号` をarXivにリンクし、タイトルには付けない。書籍は出版社と年では本が決まらないので、タイトルをDOIか公式ページにリンクする。例に無い種類の文献もこの基準で決める。
+- arXiv版があれば出版版と併記する。出版版が無ければ `arXiv:番号` の後に年を書く。
+- タイトルは省略しない。論文は引用符（和文は「」）、洋書は `_斜体_`、和書は『』。
+- 著者は3名まで全員（`A and B` / `A, B and C`）、4名以上は筆頭著者と `et al.`。名はイニシャル。
+- 誌名は略記の通常体、巻は太字、ページは先頭のみ。
+- 欧文の書誌の句読点は半角とし、`.` で終える。和文の書誌と、書誌に続ける補足は記事の文体・句読点に従う。
+
+**本文側**
+
+- 脚注キーは `筆頭著者の姓＋出版年4桁`（ASCII小文字。ö→o のように記号を落とす）。重複したら `a`・`b` を付ける。
+- 脚注記号は句点の直前に空白なしで置く（`示されている[^vatan2004]。`）。
+- 1脚注1文献。複数なら `[^a][^b]` と並べる。
+- 同じ文献の別の箇所を引くときは、脚注を増やさず本文に節番号を書く（`4.5節[^schollwock2011]`）。
+
+**正確さ**
+
+- 著者・タイトル・巻・ページ・年は、記憶で書かずDOIかarXivの登録情報で確認する。
+- 原典を確認できないときは、どの文献経由で知ったかを書く。
+- 和書・和文論文のタイトルに「関数」があれば、脚注本文を `<!-- textlint-disable prh -->` … `<!-- textlint-enable prh -->` で囲む。囲まないとpre-commitの自動修正で「函数」になり、書名が誤りになる。
+
 ## Zenn Markdown記法
 
 出典: <https://zenn.dev/zenn/articles/markdown-guide> をトレース（全機能）。

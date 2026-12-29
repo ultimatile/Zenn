@@ -18,15 +18,15 @@ register: joutai
 
 ## はじめに
 
-任意の$n$量子ビットユニタリゲートは、1量子ビットゲートとCNOTの組み合わせで表せる[^barenco95]が、表現に必要なCNOT数については一般には知られていない。2量子ビットゲートでは、必要なCNOT数は3以下であることが示されている[^vw04]。
+任意の$n$量子ビットユニタリゲートは、1量子ビットゲートとCNOTの組み合わせで表せる[^barenco1995]が、表現に必要なCNOT数については一般には知られていない。2量子ビットゲートでは、必要なCNOT数は3以下であることが示されている[^vatan2004]。
 
 **KAK（Weyl）分解**は、2量子ビットゲートから局所演算を切り出し、残る非局所部分を3つのパラメータで表す。KAK分解を用いると2量子ビットゲートを同値類に分割でき、対応する同値類から必要なCNOT数がわかる。
 
 本記事ではKAK分解を解説し、CNOT最適性について述べた後、KAK分解のアルゴリズムと実装方法について解説する。
 
-[^barenco95]: A. Barenco et al., ["Elementary gates for quantum computation"](https://arxiv.org/abs/quant-ph/9503016), Phys. Rev. A **52**, 3457 (1995).
+[^barenco1995]: A. Barenco et al., "Elementary gates for quantum computation", [Phys. Rev. A **52**, 3457 (1995)](https://doi.org/10.1103/PhysRevA.52.3457), [arXiv:quant-ph/9503016](https://arxiv.org/abs/quant-ph/9503016).
 
-[^vw04]: F. Vatan and C. Williams, ["Optimal quantum circuits for general two-qubit gates"](https://doi.org/10.1103/PhysRevA.69.032315), Phys. Rev. A **69**, 032315 (2004).
+[^vatan2004]: F. Vatan and C. Williams, "Optimal quantum circuits for general two-qubit gates", [Phys. Rev. A **69**, 032315 (2004)](https://doi.org/10.1103/PhysRevA.69.032315), [arXiv:quant-ph/0308006](https://arxiv.org/abs/quant-ph/0308006).
 
 ## KAK（Weyl）分解
 
@@ -83,9 +83,9 @@ $$
 U = (R_1 \otimes R_2)\, V\, (S_1 \otimes S_2)
 $$
 
-と書けることである。この関係で互いに同値なゲートの集合を**局所同値類**（local equivalence class）と呼ぶ[^zhang03]。各同値類を特徴づける正準パラメータ$(c_x, c_y, c_z)$を**クラスベクトル**と呼ぶ。
+と書けることである。この関係で互いに同値なゲートの集合を**局所同値類**（local equivalence class）と呼ぶ[^zhang2003]。各同値類を特徴づける正準パラメータ$(c_x, c_y, c_z)$を**クラスベクトル**と呼ぶ。
 
-[^zhang03]: J. Zhang et al., ["Geometric theory of nonlocal two-qubit operations"](https://arxiv.org/abs/quant-ph/0209120), Phys. Rev. A **67**, 042313 (2003), Sec. III A.
+[^zhang2003]: J. Zhang et al., "Geometric theory of nonlocal two-qubit operations", [Phys. Rev. A **67**, 042313 (2003)](https://doi.org/10.1103/PhysRevA.67.042313), [arXiv:quant-ph/0209120](https://arxiv.org/abs/quant-ph/0209120). III A節。
 
 正準パラメータには冗長性があり、3種類の**クラス保存変換**が存在する:
 
@@ -276,7 +276,7 @@ CNOTの指数表示で角度を半分に取ると、$\sqrt{\mathrm{CNOT}} \sim \
 
 ## 局所同値類と最小CNOT数
 
-局所演算で同値なゲートは、同じ最小CNOT数を持つ。片方の回路の前後に1量子ビットゲートを足せば、CNOTを増やさずにもう片方の回路を作れるためである。上の正準領域では、非局所部分のパラメータから次のように判定できる[^sbm04]。
+局所演算で同値なゲートは、同じ最小CNOT数を持つ。片方の回路の前後に1量子ビットゲートを足せば、CNOTを増やさずにもう片方の回路を作れるためである。上の正準領域では、非局所部分のパラメータから次のように判定できる[^shende2004]。
 
 | 正準パラメータ                  | 代表例                        | 最小CNOT数 |
 | ------------------------------- | ----------------------------- | ---------- |
@@ -285,7 +285,7 @@ CNOTの指数表示で角度を半分に取ると、$\sqrt{\mathrm{CNOT}} \sim \
 | $c_z = 0$（上の2点を除く）      | $\sqrt{\mathrm{CNOT}}$、iSWAP | 2          |
 | $c_z \ne 0$                     | SWAP                          | 3          |
 
-[^sbm04]: V. V. Shende, S. S. Bullock and I. L. Markov, ["Recognizing small-circuit structure in two-qubit operators"](https://arxiv.org/abs/quant-ph/0308045), Phys. Rev. A **70**, 012310 (2004).
+[^shende2004]: V. V. Shende, S. S. Bullock and I. L. Markov, "Recognizing small-circuit structure in two-qubit operators", [Phys. Rev. A **70**, 012310 (2004)](https://doi.org/10.1103/PhysRevA.70.012310), [arXiv:quant-ph/0308045](https://arxiv.org/abs/quant-ph/0308045).
 
 ### CNOTが2個以下で足りる条件
 
@@ -314,7 +314,7 @@ U_d(c_x,c_y,c_z)
 + c_y\sigma_{1y}\sigma_{2y}+c_z\sigma_{1z}\sigma_{2z})\right)
 $$
 
-を3 CNOTで構成できれば、任意の2量子ビットゲートにも3 CNOTで十分である。以下では、その具体的な回路を与え、行列として$U_d$に一致することを確認する[^vw04]。
+を3 CNOTで構成できれば、任意の2量子ビットゲートにも3 CNOTで十分である。以下では、その具体的な回路を与え、行列として$U_d$に一致することを確認する[^vatan2004]。
 
 回転ゲート$R_{j\alpha}(\theta)$の下付き添字$j$は量子ビット、$\alpha$は回転軸を表す。1量子ビット上の行列表現は
 
@@ -711,11 +711,10 @@ KAK分解は2量子ビットゲートを「3パラメータの非局所部分」
 
 行列から回路を作るには、magic基底で得た正準パラメータから必要なCNOT数を判定し、そのクラスに対応する回路の前後に復元した局所演算を加える。
 
-## 参考文献
+## 文献案内
 
-- F. Vatan and C. Williams, "Optimal quantum circuits for general two-qubit gates", Phys. Rev. A **69**, 032315 (2004).
-- S.S. Bullock, I.L. Markov, "An arbitrary two-qubit computation in 23 elementary gates or less", Phys. Rev. A **68**, 012318 (2003). arXiv: [quant-ph/0211002](https://arxiv.org/abs/quant-ph/0211002).
-- R.R. Tucci, "An Introduction to Cartan's KAK Decomposition for QC Programmers", arXiv: [quant-ph/0507171](https://arxiv.org/abs/quant-ph/0507171).
-- N. Khaneja, R. Brockett, S.J. Glaser, Phys. Rev. A **63**, 032308 (2001).
+- S. S. Bullock and I. L. Markov, "Arbitrary two-qubit computation in 23 elementary gates", [Phys. Rev. A **68**, 012318 (2003)](https://doi.org/10.1103/PhysRevA.68.012318), [arXiv:quant-ph/0211002](https://arxiv.org/abs/quant-ph/0211002). 任意の2量子ビット演算を高々23個の基本ゲート（うちCNOTは高々4個）で構成できることを、KAK分解を用いて示した論文。
+- R. R. Tucci, "An Introduction to Cartan's KAK Decomposition for QC Programmers", [arXiv:quant-ph/0507171](https://arxiv.org/abs/quant-ph/0507171) (2005). 2量子ビット演算のKAK分解を、線形代数だけを使って構成的に証明する解説。
+- N. Khaneja, R. Brockett and S. J. Glaser, "Time optimal control in spin systems", [Phys. Rev. A **63**, 032308 (2001)](https://doi.org/10.1103/PhysRevA.63.032308), [arXiv:quant-ph/0006114](https://arxiv.org/abs/quant-ph/0006114). NMR分光のパルス系列設計を、ユニタリ演算子の時間最適制御として扱った論文。
 - Qiskit [`TwoQubitWeylDecomposition`](https://quantum.cloud.ibm.com/docs/en/api/qiskit/qiskit.synthesis.TwoQubitWeylDecomposition).
 - Cirq `kak_canonicalize_vector`実装. `cirq-core/cirq/linalg/decompositions.py`, [Cirq](https://github.com/quantumlib/Cirq) (Apache-2.0).

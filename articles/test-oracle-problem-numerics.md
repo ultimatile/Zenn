@@ -15,15 +15,17 @@ published: false
 | オラクル未知 | 判定手続き $D$ の構成法がわからない（正解 $G$ は存在する） |
 | オラクル不在 | 正解 $G$ 自体が存在しない（未解決の科学の問題） |
 
-Barr et al. (2015) のサーベイによれば、テストオラクル問題とは「テストオラクル（正しいか否かを判定する手続き $D$）の**自動構成**が困難」という問題であり、正解（ground truth $G$）の**存在**は前提されています。「テストオラクル問題」という名前は仰々しすぎます。実態は「テストオラクル自動構成問題」であり、論文自身も "test oracle automation" という表現を多用しています。
+Barr et al. (2015) のサーベイ[^barr2015]によれば、テストオラクル問題とは「テストオラクル（正しいか否かを判定する手続き $D$）の**自動構成**が困難」という問題であり、正解（ground truth $G$）の**存在**は前提されています。「テストオラクル問題」という名前は仰々しすぎます。実態は「テストオラクル自動構成問題」であり、論文自身も "test oracle automation" という表現を多用しています。
+
+[^barr2015]: E. T. Barr et al., "The Oracle Problem in Software Testing: A Survey", [IEEE Trans. Softw. Eng. **41**, 507 (2015)](https://doi.org/10.1109/TSE.2014.2372785).
 
 しかしこの整理でもまだ不十分です。「オラクル未知」とされるものの多くは、実は**テストの枠組みで扱うべき問題ではありません**。
 
 ### テストオラクルのsoundnessとcompleteness
 
-Barr et al.はテストオラクル $D$ を $T_A \to \text{Bool}$ の**部分関数**[^partial]として定義し、ground truth $G$（常に正解を返す全関数）に対するsoundness/completenessを定義しています。
+Barr et al.はテストオラクル $D$ を $T_A \to \text{Bool}$ の**部分函数**[^partial]として定義し、ground truth $G$（常に正解を返す全函数）に対するsoundness/completenessを定義しています。
 
-[^partial]: 部分関数とは、定義域のすべての要素に対して値が定まるとは限らない関数のことです。テストオラクル $D$ が部分関数であるとは、あるテスト入力に対して $D$ が判定を返さない（pass/failのどちらとも言えない）場合がありうることを意味します。全入力に対して正しく判定を返す全関数のオラクルは $G$ そのものと等価であり、構成不可能です。
+[^partial]: 部分函数とは、定義域のすべての要素に対して値が定まるとは限らない函数のことです。テストオラクル $D$ が部分函数であるとは、あるテスト入力に対して $D$ が判定を返さない（pass/failのどちらとも言えない）場合がありうることを意味します。全入力に対して正しく判定を返す全函数のオラクルは $G$ そのものと等価であり、構成不可能です。
 
 - **Sound**: $D(a) \Rightarrow G(a)$（$D$ が受理したものは本当に正しい）
 - **Complete**: $G(a) \Rightarrow D(a)$（正しいものは全て $D$ が受理する）
@@ -33,7 +35,7 @@ Barr et al.はテストオラクル $D$ を $T_A \to \text{Bool}$ の**部分関
 - soundness違反 = **偽陰性**（テストが通るが実際はバグ——バグの見逃し）
 - completeness違反 = **偽陽性**（テストが落ちるが実際は正しい——誤検出）
 
-$D$ が部分関数なのは形式的な都合ではなく、原理的にそうならざるを得ません。Riceの定理により、プログラムの非自明な意味論的性質は全て決定不能であり、soundかつcompleteな全関数 $D$ は $G$ 自体と等価で構成不可能です。Dijkstraの「テストはバグの存在を示せるが、不在を証明できない」も同じことを言っています。
+$D$ が部分函数なのは形式的な都合ではなく、原理的にそうならざるを得ません。Riceの定理により、プログラムの非自明な意味論的性質は全て決定不能であり、soundかつcompleteな全函数 $D$ は $G$ 自体と等価で構成不可能です。Dijkstraの「テストはバグの存在を示せるが、不在を証明できない」も同じことを言っています。
 
 ## テストと実験の区別
 
@@ -203,35 +205,35 @@ LAPACKはill-conditioningの扱いで2段階の設計を持っています:
 
 現実的に機能するのは**事後的なアプローチ**です。バグが出たとき（あるいはレビューで指摘されたとき）、その修正で終わらせず「このバグはどの暗黙仕様の違反か」と問い、その仕様を一般的な契約テストに昇格させる。1つのfixは1つのバグを防ぎますが、1つの契約テストはそのクラス全体を防ぎます。地味ですが、テストカバレッジは結局この積み重ねでしか育ちません。
 
-## 参考リンク集
+## 文献案内
 
 ### テストオラクル問題 一般
 
-- [The Oracle Problem in Software Testing: A Survey - IEEE TSE 2015](https://ieeexplore.ieee.org/document/6963470/) ([PDF](https://eecs481.org/readings/testoracles.pdf))
-  - Barr, Harman, McMinn, Shahbaz, Yoo. テストオラクル問題の包括的サーベイ（694論文を分析）。テストオラクルを4分類: Specified（317）、Derived（245）、Implicit（76）、No oracle（56）。オラクルを $D: T_A \to \text{Bool}$ の部分関数として形式化し、soundness/completenessを定義
+- E. T. Barr et al., "The Oracle Problem in Software Testing: A Survey", [IEEE Trans. Softw. Eng. **41**, 507 (2015)](https://doi.org/10.1109/TSE.2014.2372785). [PDF](https://eecs481.org/readings/testoracles.pdf)
+  - テストオラクル問題の包括的サーベイ（694論文を分析）。テストオラクルを4分類: Specified（317）、Derived（245）、Implicit（76）、No oracle（56）。オラクルを $D: T_A \to \text{Bool}$ の部分函数として形式化し、soundness/completenessを定義
 - [「正解が分からない」アルゴリズムをどうテストするか - Zenn](https://zenn.dev/hacobell_dev/articles/48672302988d40)
 - [テストオラクルとは何か - kzsuzuki](https://www.kzsuzuki.com/entry/2021/04/12/083000)
 - [テストオラクルとは？ - Apidog](https://apidog.com/jp/blog/test-oracle-jp/)
 
 ### メタモルフィックテスト
 
-- [Metamorphic Testing: A Review of Challenges and Opportunities - ACM Computing Surveys](https://dl.acm.org/doi/10.1145/3143561)
-- [Discovering Metamorphic Relations for Scientific Software - PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8129917/)
-- [Hierarchical Metamorphic Relations for Testing Scientific Software (PDF)](https://homepages.uc.edu/~niunn/papers/SE4Science18.pdf)
+- T. Y. Chen et al., "Metamorphic Testing: A Review of Challenges and Opportunities", [ACM Comput. Surv. **51**, 1 (2018)](https://doi.org/10.1145/3143561).
+- X. Lin et al., "Discovering Metamorphic Relations for Scientific Software From User Forums", [Comput. Sci. Eng. **23**, 65 (2021)](https://doi.org/10.1109/MCSE.2020.3046973). [PMC](https://pmc.ncbi.nlm.nih.gov/articles/PMC8129917/)
+- X. Lin, M. Simon and N. Niu, "Hierarchical metamorphic relations for testing scientific software", [SE4Science 2018, 1](https://doi.org/10.1145/3194747.3194750). [PDF](https://homepages.uc.edu/~niunn/papers/SE4Science18.pdf)
 - [Metamorphic Testing - Wikipedia](https://en.wikipedia.org/wiki/Metamorphic_testing)
 - [機械学習システムのためのメタモルフィックテスティング入門 - Qiita](https://qiita.com/tokumoto/items/cd3d17cae3b099badaf6)
 - [メタモルフィックテスティングとは何か - kzsuzuki](https://www.kzsuzuki.com/entry/MetamorphicTesting)
-- [メタモルフィックテスティングの2次元物理エンジンへの適用 (PDF)](https://www.ieice.org/publications/conference-FIT-DVDs/FIT2021/data/pdf/C-013.pdf)
+- 武村賢弥「メタモルフィックテスティングの2次元物理エンジンへの適用」（[FIT2021, C-013](https://www.ieice.org/publications/conference-FIT-DVDs/FIT2021/data/pdf/C-013.pdf)）
 - [日立 メタモルフィックテスティング資料 (PDF)](https://www.jasst.jp/symposium/jasst19hokkaido/pdf/S3-1-2.pdf)
 
 ### 数値計算のサンプリング・ファジング
 
-- [Efficient Generation of Error-Inducing Floating-Point Inputs (ICSE 2020, PDF)](https://web.cs.ucdavis.edu/~rubio/includes/icse20.pdf)
-- [Detecting Floating-Point Errors via Atomic Conditions (POPL 2020, PDF)](https://people.inf.ethz.ch/suz/publications/popl20.pdf)
-- [NUMFUZZ: Floating-Point Format Aware Fuzzer (PDF)](https://lqchen.github.io/files/APSEC22_NFuzz.pdf)
+- H. Guo and C. Rubio-González, "Efficient generation of error-inducing floating-point inputs via symbolic execution", [ICSE 2020, 1261](https://doi.org/10.1145/3377811.3380359). [PDF](https://web.cs.ucdavis.edu/~rubio/includes/icse20.pdf)
+- D. Zou et al., "Detecting floating-point errors via atomic conditions", [Proc. ACM Program. Lang. **4** (POPL), 1 (2020)](https://doi.org/10.1145/3371128). [PDF](https://people.inf.ethz.ch/suz/publications/popl20.pdf)
+- C. Ma et al., "NuMFUZZ: A Floating-Point Format Aware Fuzzer for Numerical Programs", [APSEC 2022, 338](https://doi.org/10.1109/APSEC57359.2022.00046). [PDF](https://lqchen.github.io/files/APSEC22_NFuzz.pdf)
 - [Fuzzing Floating Point Code - Erik Rigtorp](https://rigtorp.se/fuzzing-floating-point-code/)
-- [Just fuzz it: coverage-guided fuzzing for FP constraints (ESEC/FSE 2019)](https://dl.acm.org/doi/10.1145/3338906.3338921)
-- [Herbie: Automatically Improving Accuracy for FP Expressions (PLDI 2015, PDF)](https://herbie.uwplse.org/pldi15-paper.pdf)
+- D. Liew et al., "Just fuzz it: solving floating-point constraints using coverage-guided fuzzing", [ESEC/FSE 2019, 521](https://doi.org/10.1145/3338906.3338921).
+- P. Panchekha et al., "Automatically improving accuracy for floating point expressions", [PLDI 2015, 1](https://doi.org/10.1145/2737924.2737959). [PDF](https://herbie.uwplse.org/pldi15-paper.pdf)
 
 ### 数値計算のテスト一般
 

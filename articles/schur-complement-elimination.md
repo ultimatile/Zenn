@@ -106,7 +106,7 @@ $$
 
 量子力学で使うのは$M=zI-H$の場合である．$H$がHermite行列（Hamiltonian）で$z$が実軸から外れた複素数のとき，$G(z)\coloneqq(zI-H)^{-1}$をGreen函数と呼ぶ．$H$が三重対角なら$G_{11}(z)$は上の連分数で書け，$a_k=z-H_{kk}$，$b_kc_k=|H_{k,k+1}|^2$となる．
 
-三重対角でない一般のHermite行列でも，[Lanczos法](https://en.wikipedia.org/wiki/Lanczos_algorithm)で着目するベクトルから始まる基底に移せば三重対角になる．そのベクトルについてのGreen函数の対角成分は同じ連分数で表せ，これを局所状態密度の計算に使うのが再帰法と呼ばれる手法である[^haydock]．
+三重対角でない一般のHermite行列でも，[Lanczos法](https://en.wikipedia.org/wiki/Lanczos_algorithm)で着目するベクトルから始まる基底に移せば三重対角になる．そのベクトルについてのGreen函数の対角成分は同じ連分数で表せ，これを局所状態密度の計算に使うのが再帰法と呼ばれる手法である[^haydock1972]．
 
 ### 半無限鎖
 
@@ -172,7 +172,7 @@ $$
 PG(z)P=\bigl(zP-H_{\mathrm{eff}}(z)\bigr)^{-1},\qquad H_{\mathrm{eff}}(z)\coloneqq PHP+PHQ\,(zQ-QHQ)^{-1}\,QHP
 $$
 
-を得る（逆行列はそれぞれ$P$と$Q$の部分空間の中で取る）．これが[Feshbach射影](https://en.wikipedia.org/wiki/Feshbach%E2%80%93Fano_partitioning)の有効Hamiltonianで，第2項$\Sigma(z)\coloneqq PHQ\,(zQ-QHQ)^{-1}QHP$を自己エネルギーと呼ぶ．Feshbachはこれを原子核反応の理論で導入した[^feshbach]．同じ導出は，TCIの論文でもSchur補行列の性質の1つとして紹介されている[^tci]．
+を得る（逆行列はそれぞれ$P$と$Q$の部分空間の中で取る）．これが[Feshbach射影](https://en.wikipedia.org/wiki/Feshbach%E2%80%93Fano_partitioning)の有効Hamiltonianで，第2項$\Sigma(z)\coloneqq PHQ\,(zQ-QHQ)^{-1}QHP$を自己エネルギーと呼ぶ．Feshbachはこれを原子核反応の理論で導入した[^feshbach1958]．同じ導出は，TCIの論文でもSchur補行列の性質の1つとして紹介されている[^nunezfernandez2025]．
 
 $H_{\mathrm{eff}}(z)$はエネルギー$z$に依存し，消去した$Q$側の自由度の情報はこの依存性の中に残っている．実際，状態空間が有限次元なら，行列式の恒等式$\det M=\det D\,\det(M/D)$を$z=E$で使うと，$E$が$QHQ$の（$Q$空間での）固有値でない限り
 
@@ -230,9 +230,9 @@ $$
 
 となる．Laplace変換の側の積$\hat K(s)\hat x(s)$は時間領域では畳み込みになり，$x$の時間変化が現在の値だけでなく過去の履歴$x(\tau)$（$0\le\tau\le t$）にも依存するようになる．この$K$を記憶核と呼ぶ．$F(t)$は消去した変数の初期値だけで決まる項で，$y(0)$が統計的にしか与えられない状況では揺動力として扱われる．
 
-力学そのものが非線形でも，物理量の時間発展はLiouville演算子による線形の方程式に従う．そこで着目する物理量への射影演算子とその補を物理量の空間で定義すると，同じ消去が演算子のレベルで実行でき，瞬間的な項・記憶項・揺動力の項からなる方程式が厳密に導かれる．これがZwanzigとMoriによる射影演算子法，Mori-Zwanzig形式である[^mz]．上の線形の例は，その消去がSchur補行列として直接見える場合にあたる．
+力学そのものが非線形でも，物理量の時間発展はLiouville演算子による線形の方程式に従う．そこで着目する物理量への射影演算子とその補を物理量の空間で定義すると，同じ消去が演算子のレベルで実行でき，瞬間的な項・記憶項・揺動力の項からなる方程式が厳密に導かれる．これがZwanzigとMoriによる射影演算子法，Mori-Zwanzig形式である[^zwanzig1961][^mori1965a]．上の線形の例は，その消去がSchur補行列として直接見える場合にあたる．
 
-射影の対象を物理量ではなく状態（密度演算子）に取ったものがNakajima-Zwanzig方程式で[^nz]，開放量子系で着目系の縮約密度行列の運動方程式を導くのに使われる．次の半無限鎖の例は状態ベクトルの成分を射影しているので，構造としてはこちらにあたる．
+射影の対象を物理量ではなく状態（密度演算子）に取ったものがNakajima-Zwanzig方程式で[^nakajima1958][^zwanzig1960]，開放量子系で着目系の縮約密度行列の運動方程式を導くのに使われる．次の半無限鎖の例は状態ベクトルの成分を射影しているので，構造としてはこちらにあたる．
 
 ### 半無限鎖の記憶核
 
@@ -274,7 +274,7 @@ $$
 
 ### 記憶核の階層とMoriの連分数
 
-記憶核$K(\tau)=-w^2a(\tau)$の中身は，2番目のサイトから始まる鎖で2番目のサイトに残る振幅である．これにも同じ消去を当てると，3番目以降のサイトによる記憶核が現れる．この階層をLaplace変換の側で並べると，連分数の節の$g(z)=1/\bigl(z-\varepsilon-w^2/(z-\varepsilon-\cdots)\bigr)$に戻る．一般の系でも，記憶核に射影演算子法を繰り返し当てることで，時間相関函数のLaplace変換が連分数で表せることをMoriが示している[^mori-cf]．
+記憶核$K(\tau)=-w^2a(\tau)$の中身は，2番目のサイトから始まる鎖で2番目のサイトに残る振幅である．これにも同じ消去を当てると，3番目以降のサイトによる記憶核が現れる．この階層をLaplace変換の側で並べると，連分数の節の$g(z)=1/\bigl(z-\varepsilon-w^2/(z-\varepsilon-\cdots)\bigr)$に戻る．一般の系でも，記憶核に射影演算子法を繰り返し当てることで，時間相関函数のLaplace変換が連分数で表せることをMoriが示している[^mori1965b]．
 
 ## 低ランク近似：cross interpolationとprrLU分解
 
@@ -286,7 +286,7 @@ $$
 M\approx\widetilde M\coloneqq M_{:,J}\,(M_{I,J})^{-1}M_{I,:}
 $$
 
-という階数$r$の近似である．行列全体ではなく$r$本の行と列だけから作れるので，成分を1つ求めるのに手間がかかる行列や，全成分を保持できない巨大な行列に向く．多変数函数を表すテンソルに対してこれを繰り返すのがtensor cross interpolation（TCI）である[^tci]．
+という階数$r$の近似である．行列全体ではなく$r$本の行と列だけから作れるので，成分を1つ求めるのに手間がかかる行列や，全成分を保持できない巨大な行列に向く．多変数函数を表すテンソルに対してこれを繰り返すのがtensor cross interpolation（TCI）である[^nunezfernandez2025]．
 
 選んだ行と列を並べ替えで左上へ集めると$M_{I,J}=A$で，
 
@@ -312,7 +312,7 @@ $$
 
 ### ピボットの選び方とprrLU分解
 
-階数が$r$より大きい行列では，誤差$M/A$の大きさはピボットの選び方で変わる．$M/A$は$A^{-1}$を通じてピボット行列に依存するので，$|\det A|$が最大になるようにピボットを選ぶ指針が知られており，最大体積原理と呼ばれる[^tci]．ただし最大体積のピボットを厳密に探すには，一般に指数的な手間がかかる．
+階数が$r$より大きい行列では，誤差$M/A$の大きさはピボットの選び方で変わる．$M/A$は$A^{-1}$を通じてピボット行列に依存するので，$|\det A|$が最大になるようにピボットを選ぶ指針が知られており，最大体積原理と呼ばれる[^nunezfernandez2025]．ただし最大体積のピボットを厳密に探すには，一般に指数的な手間がかかる．
 
 ピボットを1組ずつ貪欲に増やす場合には，Schur補行列が直接の指標になる．上の分解の左右の因子の行列式は1なので，この向きでも$\det M=\det A\,\det(M/A)$が成り立つ．これをいまのピボット行列$A$に行$i$と列$j$を1本ずつ加えた$(r+1)\times(r+1)$行列に当てはめると，その$1\times1$のSchur補行列は$D_{ij}-C_{i,:}A^{-1}B_{:,j}=(M/A)_{ij}$なので
 
@@ -334,7 +334,7 @@ $$
 M/A=(M/E)/(A/E)
 $$
 
-が成り立つ[^quotient]．ピボット側の変数をまとめて消去しても，一部を先に消去してから残りを消去しても，同じSchur補行列が残るということである．
+が成り立つ[^crabtree1969]．ピボット側の変数をまとめて消去しても，一部を先に消去してから残りを消去しても，同じSchur補行列が残るということである．
 
 :::details 導出：商の公式
 
@@ -344,7 +344,7 @@ $$
 
 :::
 
-消去を$r$段で止めた分解は，残ったSchur補行列を含めれば厳密である．そこから残ったSchur補行列を0として再構成した階数$r$の近似が，同じピボットのCIに等しい．prrLU分解は，ピボット行列を作って逆行列を取る形でCIを評価するより数値的に安定である[^tci]．
+消去を$r$段で止めた分解は，残ったSchur補行列を含めれば厳密である．そこから残ったSchur補行列を0として再構成した階数$r$の近似が，同じピボットのCIに等しい．prrLU分解は，ピボット行列を作って逆行列を取る形でCIを評価するより数値的に安定である[^nunezfernandez2025]．
 
 残ったSchur補行列の最大成分が許容誤差を下回った時点で止めれば，そこまでの段数が，成分ごとの誤差を基準にした数値的な階数の見積もりになる．厳密な算術なら，Schur補行列は$\operatorname{rank}M$段でちょうど0になる．なお，消去で得られる対角成分（ピボット）は一般には特異値と一致しない．
 
@@ -385,20 +385,24 @@ $$
 
 ## 文献案内
 
-- [Y. Núñez Fernández et al., "Learning tensor networks with tensor cross interpolation: New algorithms and libraries", SciPost Phys. 18, 104 (2025)](https://doi.org/10.21468/SciPostPhys.18.3.104)（[arXiv:2407.02454](https://arxiv.org/abs/2407.02454)）: 3節でSchur補行列の性質（商の公式，CIとの関係，自己エネルギーとの関係）とprrLU分解をまとめている．
-- [F. Zhang (ed.), _The Schur Complement and Its Applications_ (Springer, 2005)](https://doi.org/10.1007/b105056): Schur補行列とその応用を扱った本．
-- [J. Sjöstrand, M. Zworski, "Elementary linear algebra for advanced spectral problems", Ann. Inst. Fourier 57, 2095 (2007)](https://doi.org/10.5802/aif.2328)（[arXiv:math/0312166](https://arxiv.org/abs/math/0312166)）: Grushin問題の方法を軸に，Schur補行列やFeshbach射影を数理物理の無限次元のスペクトル問題に使う解説．
+- Y. Núñez Fernández et al., "Learning tensor networks with tensor cross interpolation: New algorithms and libraries", [SciPost Phys. **18**, 104 (2025)](https://doi.org/10.21468/SciPostPhys.18.3.104), [arXiv:2407.02454](https://arxiv.org/abs/2407.02454). 3節でSchur補行列の性質（商の公式，CIとの関係，自己エネルギーとの関係）とprrLU分解をまとめている．
+- F. Zhang (ed.), [_The Schur Complement and Its Applications_](https://doi.org/10.1007/b105056) (Springer, 2005). Schur補行列とその応用を扱った本．
+- J. Sjöstrand and M. Zworski, "Elementary linear algebra for advanced spectral problems", [Ann. Inst. Fourier **57**, 2095 (2007)](https://doi.org/10.5802/aif.2328), [arXiv:math/0312166](https://arxiv.org/abs/math/0312166). Grushin問題の方法を軸に，Schur補行列やFeshbach射影を数理物理の無限次元のスペクトル問題に使う解説．
 
-[^quotient]: [D. E. Crabtree, E. V. Haynsworth, "An identity for the Schur complement of a matrix", Proc. Amer. Math. Soc. 22, 364 (1969)](https://doi.org/10.1090/S0002-9939-1969-0255573-1)．
+[^crabtree1969]: D. E. Crabtree and E. V. Haynsworth, "An identity for the Schur complement of a matrix", [Proc. Amer. Math. Soc. **22**, 364 (1969)](https://doi.org/10.1090/S0002-9939-1969-0255573-1).
 
-[^haydock]: [R. Haydock, V. Heine, M. J. Kelly, "Electronic structure based on the local atomic environment for tight-binding bands", J. Phys. C 5, 2845 (1972)](https://doi.org/10.1088/0022-3719/5/20/004)．
+[^haydock1972]: R. Haydock, V. Heine and M. J. Kelly, "Electronic structure based on the local atomic environment for tight-binding bands", [J. Phys. C **5**, 2845 (1972)](https://doi.org/10.1088/0022-3719/5/20/004).
 
-[^tci]: [Núñez Fernández et al. (2025)](https://doi.org/10.21468/SciPostPhys.18.3.104)の3節．文献案内も参照．
+[^nunezfernandez2025]: Y. Núñez Fernández et al., "Learning tensor networks with tensor cross interpolation: New algorithms and libraries", [SciPost Phys. **18**, 104 (2025)](https://doi.org/10.21468/SciPostPhys.18.3.104), [arXiv:2407.02454](https://arxiv.org/abs/2407.02454). 3節を参照．
 
-[^feshbach]: [H. Feshbach, "Unified theory of nuclear reactions", Ann. Phys. 5, 357 (1958)](https://doi.org/10.1016/0003-4916(58)90007-1)．
+[^feshbach1958]: H. Feshbach, "Unified theory of nuclear reactions", [Ann. Phys. **5**, 357 (1958)](https://doi.org/10.1016/0003-4916(58)90007-1).
 
-[^mz]: [R. Zwanzig, "Memory effects in irreversible thermodynamics", Phys. Rev. 124, 983 (1961)](https://doi.org/10.1103/PhysRev.124.983)；[H. Mori, "Transport, collective motion, and Brownian motion", Prog. Theor. Phys. 33, 423 (1965)](https://doi.org/10.1143/PTP.33.423)．
+[^zwanzig1961]: R. Zwanzig, "Memory effects in irreversible thermodynamics", [Phys. Rev. **124**, 983 (1961)](https://doi.org/10.1103/PhysRev.124.983).
 
-[^nz]: [S. Nakajima, "On quantum theory of transport phenomena", Prog. Theor. Phys. 20, 948 (1958)](https://doi.org/10.1143/PTP.20.948)；[R. Zwanzig, "Ensemble method in the theory of irreversibility", J. Chem. Phys. 33, 1338 (1960)](https://doi.org/10.1063/1.1731409)．
+[^mori1965a]: H. Mori, "Transport, collective motion, and Brownian motion", [Prog. Theor. Phys. **33**, 423 (1965)](https://doi.org/10.1143/PTP.33.423).
 
-[^mori-cf]: [H. Mori, "A continued-fraction representation of the time-correlation functions", Prog. Theor. Phys. 34, 399 (1965)](https://doi.org/10.1143/PTP.34.399)．
+[^nakajima1958]: S. Nakajima, "On quantum theory of transport phenomena: Steady diffusion", [Prog. Theor. Phys. **20**, 948 (1958)](https://doi.org/10.1143/PTP.20.948).
+
+[^zwanzig1960]: R. Zwanzig, "Ensemble method in the theory of irreversibility", [J. Chem. Phys. **33**, 1338 (1960)](https://doi.org/10.1063/1.1731409).
+
+[^mori1965b]: H. Mori, "A continued-fraction representation of the time-correlation functions", [Prog. Theor. Phys. **34**, 399 (1965)](https://doi.org/10.1143/PTP.34.399).
