@@ -1,0 +1,176 @@
+<div class="sn">
+<input class="sr" type="radio" name="sn" id="auto" aria-label="自動再生" checked><input class="sr" type="radio" name="sn" id="p0" aria-label="手順 0 / 14"><input class="sr" type="radio" name="sn" id="p1" aria-label="手順 1 / 14"><input class="sr" type="radio" name="sn" id="p2" aria-label="手順 2 / 14"><input class="sr" type="radio" name="sn" id="p3" aria-label="手順 3 / 14"><input class="sr" type="radio" name="sn" id="p4" aria-label="手順 4 / 14"><input class="sr" type="radio" name="sn" id="p5" aria-label="手順 5 / 14"><input class="sr" type="radio" name="sn" id="p6" aria-label="手順 6 / 14"><input class="sr" type="radio" name="sn" id="p7" aria-label="手順 7 / 14"><input class="sr" type="radio" name="sn" id="p8" aria-label="手順 8 / 14"><input class="sr" type="radio" name="sn" id="p9" aria-label="手順 9 / 14"><input class="sr" type="radio" name="sn" id="p10" aria-label="手順 10 / 14"><input class="sr" type="radio" name="sn" id="p11" aria-label="手順 11 / 14"><input class="sr" type="radio" name="sn" id="p12" aria-label="手順 12 / 14"><input class="sr" type="radio" name="sn" id="p13" aria-label="手順 13 / 14"><input class="sr" type="radio" name="sn" id="p14" aria-label="手順 14 / 14">
+<div class="st">
+<div class="tabs"><div>行き（近似なし）→<span aria-hidden="true" style="--a:1;--b:7">行き（近似なし）→</span></div><div>←帰り（切り捨て）<span aria-hidden="true" style="--a:8;--b:13">←帰り（切り捨て）</span></div></div>
+<div class="net" role="img" aria-label="4サイトのテンソルネットワーク図。行きは左から右へ、WとAを縮約しQR分解して太いボンドで繋がったQを残す。帰りは右から左へ、SVDで切り捨てて細いボンドで繋がったMにする。">
+<svg viewBox="0 0 400 184" preserveAspectRatio="none" aria-hidden="true">
+<path d="M32 4L32 138" style="--a:0;--b:0"/>
+<path d="M32 4L32 98" style="--a:1;--b:14"/>
+<path d="M32 58L144 58" style="--a:0;--b:0"/>
+<path d="M32 138L144 138" style="--a:0;--b:0"/>
+<path d="M32 98L144 58" style="--a:1;--b:1"/>
+<path d="M32 98L144 138" style="--a:1;--b:1"/>
+<path class="fat" d="M32 98L88 98" style="--a:2;--b:12"/>
+<path d="M88 98L144 58" style="--a:2;--b:2"/>
+<path d="M88 98L144 138" style="--a:2;--b:2"/>
+<path class="fat" d="M88 98L144 98" style="--a:3;--b:11"/>
+<path d="M88 98L144 98" style="--a:12;--b:14"/>
+<path d="M32 98L88 98" style="--a:13;--b:14"/>
+<path d="M144 4L144 138" style="--a:0;--b:2"/>
+<path d="M144 4L144 98" style="--a:3;--b:14"/>
+<path d="M144 58L256 58" style="--a:0;--b:2"/>
+<path d="M144 138L256 138" style="--a:0;--b:2"/>
+<path d="M144 98L256 58" style="--a:3;--b:3"/>
+<path d="M144 98L256 138" style="--a:3;--b:3"/>
+<path class="fat" d="M144 98L200 98" style="--a:4;--b:10"/>
+<path d="M200 98L256 58" style="--a:4;--b:4"/>
+<path d="M200 98L256 138" style="--a:4;--b:4"/>
+<path class="fat" d="M200 98L256 98" style="--a:5;--b:9"/>
+<path d="M200 98L256 98" style="--a:10;--b:14"/>
+<path d="M144 98L200 98" style="--a:11;--b:14"/>
+<path d="M256 4L256 138" style="--a:0;--b:4"/>
+<path d="M256 4L256 98" style="--a:5;--b:14"/>
+<path d="M256 58L368 58" style="--a:0;--b:4"/>
+<path d="M256 138L368 138" style="--a:0;--b:4"/>
+<path d="M256 98L368 58" style="--a:5;--b:5"/>
+<path d="M256 98L368 138" style="--a:5;--b:5"/>
+<path class="fat" d="M256 98L312 98" style="--a:6;--b:8"/>
+<path d="M312 98L368 58" style="--a:6;--b:6"/>
+<path d="M312 98L368 138" style="--a:6;--b:6"/>
+<path class="fat" d="M312 98L368 98" style="--a:7;--b:7"/>
+<path d="M312 98L368 98" style="--a:8;--b:14"/>
+<path d="M256 98L312 98" style="--a:9;--b:14"/>
+<path d="M368 4L368 138" style="--a:0;--b:6"/>
+<path d="M368 4L368 98" style="--a:7;--b:14"/>
+</svg>
+<div class="b " style="left:8%;top:58px;--a:0;--b:0"><math><msup><mi>W</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:8%;top:138px;--a:0;--b:0"><math><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c" style="left:8%;top:98px;--a:1;--b:1"><math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:8%;top:98px;--a:2;--b:12"><math><msup><mi>Q</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c n" style="left:22%;top:98px;--a:2;--b:2"><math><msub><mi>R</mi><mn>1</mn></msub></math></div>
+<div class="b c n" style="left:22%;top:98px;--a:12;--b:12"><math><mrow><mi>U</mi><mi>S</mi></mrow></math></div>
+<div class="b d" style="left:8%;top:98px;--a:13;--b:14"><math><msup><mi>M</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:36%;top:58px;--a:0;--b:2"><math><msup><mi>W</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:36%;top:138px;--a:0;--b:2"><math><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c" style="left:36%;top:98px;--a:3;--b:3"><math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:36%;top:98px;--a:4;--b:10"><math><msup><mi>Q</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c n" style="left:50%;top:98px;--a:4;--b:4"><math><msub><mi>R</mi><mn>2</mn></msub></math></div>
+<div class="b c n" style="left:50%;top:98px;--a:10;--b:10"><math><mrow><mi>U</mi><mi>S</mi></mrow></math></div>
+<div class="b c" style="left:36%;top:98px;--a:11;--b:11"><math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b d" style="left:36%;top:98px;--a:12;--b:14"><math><msup><mi>M</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:64%;top:58px;--a:0;--b:4"><math><msup><mi>W</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:64%;top:138px;--a:0;--b:4"><math><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c" style="left:64%;top:98px;--a:5;--b:5"><math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:64%;top:98px;--a:6;--b:8"><math><msup><mi>Q</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c n" style="left:78%;top:98px;--a:6;--b:6"><math><msub><mi>R</mi><mn>3</mn></msub></math></div>
+<div class="b c n" style="left:78%;top:98px;--a:8;--b:8"><math><mrow><mi>U</mi><mi>S</mi></mrow></math></div>
+<div class="b c" style="left:64%;top:98px;--a:9;--b:9"><math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b d" style="left:64%;top:98px;--a:10;--b:14"><math><msup><mi>M</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:92%;top:58px;--a:0;--b:6"><math><msup><mi>W</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b " style="left:92%;top:138px;--a:0;--b:6"><math><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b c" style="left:92%;top:98px;--a:7;--b:7"><math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="b d" style="left:92%;top:98px;--a:8;--b:14"><math><msup><mi>M</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math></div>
+<div class="f" style="left:calc(8% - 25px);right:calc(92% - 25px);--a:1;--b:1"><b>縮約</b></div>
+<div class="f" style="left:calc(8% - 25px);right:calc(78% - 18px);--a:2;--b:2"><b>QR</b></div>
+<div class="f" style="left:calc(22% - 18px);right:calc(64% - 25px);--a:12;--b:12"><b>SVD</b></div>
+<div class="f" style="left:calc(8% - 25px);right:calc(78% - 18px);--a:13;--b:13"><b>縮約</b></div>
+<div class="f" style="left:calc(22% - 18px);right:calc(64% - 25px);--a:3;--b:3"><b>縮約</b></div>
+<div class="f" style="left:calc(36% - 25px);right:calc(50% - 18px);--a:4;--b:4"><b>QR</b></div>
+<div class="f" style="left:calc(50% - 18px);right:calc(36% - 25px);--a:10;--b:10"><b>SVD</b></div>
+<div class="f" style="left:calc(36% - 25px);right:calc(50% - 18px);--a:11;--b:11"><b>縮約</b></div>
+<div class="f" style="left:calc(50% - 18px);right:calc(36% - 25px);--a:5;--b:5"><b>縮約</b></div>
+<div class="f" style="left:calc(64% - 25px);right:calc(22% - 18px);--a:6;--b:6"><b>QR</b></div>
+<div class="f" style="left:calc(78% - 18px);right:calc(8% - 25px);--a:8;--b:8"><b>SVD</b></div>
+<div class="f" style="left:calc(64% - 25px);right:calc(22% - 18px);--a:9;--b:9"><b>縮約</b></div>
+<div class="f" style="left:calc(78% - 18px);right:calc(8% - 25px);--a:7;--b:7"><b>縮約</b></div>
+</div>
+<div class="cap">
+<p style="--a:0;--b:0"><b>はじめの状態</b>MPOとMPSがあるだけで、積はまだ作っていない</p>
+<p style="--a:1;--b:1"><b>サイト1の積を作る</b><math><msup><mi>W</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> と <math><msup><mi>A</mi><mrow class="tml-lrg-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> を縮約して <math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> にする</p>
+<p style="--a:2;--b:2"><b>サイト1をQR分解する</b><math><msup><mi>Q</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> を残し、<math><msub><mi>R</mi><mn>1</mn></msub></math> を右へ持ち越す</p>
+<p style="--a:3;--b:3"><b>サイト2の積を作る</b>持ち越した <math><msub><mi>R</mi><mn>1</mn></msub></math> も縮約して <math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> にする</p>
+<p style="--a:4;--b:4"><b>サイト2をQR分解する</b><math><msup><mi>Q</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> を残し、<math><msub><mi>R</mi><mn>2</mn></msub></math> を右へ持ち越す</p>
+<p style="--a:5;--b:5"><b>サイト3の積を作る</b>持ち越した <math><msub><mi>R</mi><mn>2</mn></msub></math> も縮約して <math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> にする</p>
+<p style="--a:6;--b:6"><b>サイト3をQR分解する</b><math><msup><mi>Q</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>3</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> を残し、<math><msub><mi>R</mi><mn>3</mn></msub></math> を右へ持ち越す</p>
+<p style="--a:7;--b:7"><b>サイト4の積を作る</b>持ち越した <math><msub><mi>R</mi><mn>3</mn></msub></math> も縮約して <math><msup><mi>C</mi><mrow class="tml-med-pad"><mo fence="true" form="prefix" stretchy="false">[</mo><mn>4</mn><mo fence="true" form="postfix" stretchy="false">]</mo></mrow></msup></math> にする</p>
+<p style="--a:8;--b:8"><b>サイト4をSVDで切り捨てる</b>特異値を <math><msubsup><mi>D</mi><mtext>MPS</mtext><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup></math> 個まで残し、<math><mrow><mi>U</mi><mi>S</mi></mrow></math> を左へ渡す</p>
+<p style="--a:9;--b:9"><b>サイト3に <math><mrow><mi>U</mi><mi>S</mi></mrow></math> を掛ける</b>直交中心がサイト3に移る</p>
+<p style="--a:10;--b:10"><b>サイト3をSVDで切り捨てる</b>特異値を <math><msubsup><mi>D</mi><mtext>MPS</mtext><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup></math> 個まで残し、<math><mrow><mi>U</mi><mi>S</mi></mrow></math> を左へ渡す</p>
+<p style="--a:11;--b:11"><b>サイト2に <math><mrow><mi>U</mi><mi>S</mi></mrow></math> を掛ける</b>直交中心がサイト2に移る</p>
+<p style="--a:12;--b:12"><b>サイト2をSVDで切り捨てる</b>特異値を <math><msubsup><mi>D</mi><mtext>MPS</mtext><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup></math> 個まで残し、<math><mrow><mi>U</mi><mi>S</mi></mrow></math> を左へ渡す</p>
+<p style="--a:13;--b:13"><b>サイト1に <math><mrow><mi>U</mi><mi>S</mi></mrow></math> を掛ける</b>直交中心が左端に着く</p>
+<p style="--a:14;--b:14"><b>完成</b>すべてのボンドが <math><msubsup><mi>D</mi><mtext>MPS</mtext><mo lspace="0em" rspace="0em" class="tml-prime tml-sml-pad">′</mo></msubsup></math> 以下になった</p>
+</div>
+<div class="nav"><span>◀ 前へ</span><span><i class="on">停止</i><i class="off">▶ 自動再生</i></span><span>次へ ▶</span>
+<div class="h" style="--i:0"><label for="p0"></label><label class="pause" for="p0"></label><label for="p1"></label></div>
+<div class="h" style="--i:1"><label for="p0"></label><label class="pause" for="p1"></label><label for="p2"></label></div>
+<div class="h" style="--i:2"><label for="p1"></label><label class="pause" for="p2"></label><label for="p3"></label></div>
+<div class="h" style="--i:3"><label for="p2"></label><label class="pause" for="p3"></label><label for="p4"></label></div>
+<div class="h" style="--i:4"><label for="p3"></label><label class="pause" for="p4"></label><label for="p5"></label></div>
+<div class="h" style="--i:5"><label for="p4"></label><label class="pause" for="p5"></label><label for="p6"></label></div>
+<div class="h" style="--i:6"><label for="p5"></label><label class="pause" for="p6"></label><label for="p7"></label></div>
+<div class="h" style="--i:7"><label for="p6"></label><label class="pause" for="p7"></label><label for="p8"></label></div>
+<div class="h" style="--i:8"><label for="p7"></label><label class="pause" for="p8"></label><label for="p9"></label></div>
+<div class="h" style="--i:9"><label for="p8"></label><label class="pause" for="p9"></label><label for="p10"></label></div>
+<div class="h" style="--i:10"><label for="p9"></label><label class="pause" for="p10"></label><label for="p11"></label></div>
+<div class="h" style="--i:11"><label for="p10"></label><label class="pause" for="p11"></label><label for="p12"></label></div>
+<div class="h" style="--i:12"><label for="p11"></label><label class="pause" for="p12"></label><label for="p13"></label></div>
+<div class="h" style="--i:13"><label for="p12"></label><label class="pause" for="p13"></label><label for="p14"></label></div>
+<div class="h" style="--i:14"><label for="p13"></label><label class="pause" for="p14"></label><label for="p14"></label></div>
+<label class="play" for="auto"></label></div>
+<div class="leg"><span><u class="fat"></u>最大 <math><mrow><msub><mi>D</mi><mtext>MPS</mtext></msub><msub><mi>D</mi><mtext>MPO</mtext></msub></mrow></math> のボンド</span><span><u></u>元の <math><mrow><mi>W</mi><mo separator="true">,</mo><mi>A</mi></mrow></math> のボンド、または切り捨て後のボンド</span></div>
+</div>
+</div>
+<style>
+@property --t{syntax:"<number>";inherits:true;initial-value:0}
+@property --k{syntax:"<number>";inherits:true;initial-value:0}
+:root{--fg:#1f2328;--bg:#fff;--c:#d5f0ef;--d:#ffe3cc;--sub:#59636e;--hi:#0969da;--on:#fff}
+[data-theme="dark"]{--fg:#e6edf3;--bg:#0d1117;--c:#124a4b;--d:#6b3a12;--sub:#9198a1;--hi:#58a6ff;--on:#0d1117}
+.sn{position:relative;background:var(--bg);color:var(--fg);font:14px/1.6 sans-serif;padding:10px 8px;overflow:hidden}
+.sr{position:absolute;opacity:0;pointer-events:none}
+.st{--t:0;--k:0;max-width:600px;margin:auto;transition:--k .25s linear,--t .6s linear .7s}
+#auto:checked~.st{animation:snk 48.800000000000004s linear infinite,snt 48.800000000000004s linear infinite}
+#p0:checked~.st{--t:0;--k:0}#p1:checked~.st{--t:1;--k:1}#p2:checked~.st{--t:2;--k:2}#p3:checked~.st{--t:3;--k:3}#p4:checked~.st{--t:4;--k:4}#p5:checked~.st{--t:5;--k:5}#p6:checked~.st{--t:6;--k:6}#p7:checked~.st{--t:7;--k:7}#p8:checked~.st{--t:8;--k:8}#p9:checked~.st{--t:9;--k:9}#p10:checked~.st{--t:10;--k:10}#p11:checked~.st{--t:11;--k:11}#p12:checked~.st{--t:12;--k:12}#p13:checked~.st{--t:13;--k:13}#p14:checked~.st{--t:14;--k:14}
+@keyframes snk{0%{--k:0}4.1%{--k:0}4.61%{--k:1}10.66%{--k:1}11.17%{--k:2}17.21%{--k:2}17.73%{--k:3}23.77%{--k:3}24.28%{--k:4}30.33%{--k:4}30.84%{--k:5}36.89%{--k:5}37.4%{--k:6}43.44%{--k:6}43.95%{--k:7}50%{--k:7}50.51%{--k:8}56.56%{--k:8}57.07%{--k:9}63.11%{--k:9}63.63%{--k:10}69.67%{--k:10}70.18%{--k:11}76.23%{--k:11}76.74%{--k:12}82.79%{--k:12}83.3%{--k:13}89.34%{--k:13}89.86%{--k:14}100%{--k:14}}
+@keyframes snt{0%{--t:0}6.35%{--t:0}7.58%{--t:1}12.91%{--t:1}14.14%{--t:2}19.47%{--t:2}20.7%{--t:3}26.02%{--t:3}27.25%{--t:4}32.58%{--t:4}33.81%{--t:5}39.14%{--t:5}40.37%{--t:6}45.7%{--t:6}46.93%{--t:7}52.25%{--t:7}53.48%{--t:8}58.81%{--t:8}60.04%{--t:9}65.37%{--t:9}66.6%{--t:10}71.93%{--t:10}73.16%{--t:11}78.48%{--t:11}79.71%{--t:12}85.04%{--t:12}86.27%{--t:13}91.6%{--t:13}92.83%{--t:14}100%{--t:14}}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:400px;margin:0 auto 10px;text-align:center;font-weight:bold}
+.tabs div{position:relative;border:1.5px solid var(--sub);border-radius:16px;padding:3px 0;color:var(--sub)}
+.tabs span{position:absolute;inset:-1.5px;border:1.5px solid var(--hi);border-radius:16px;padding:3px 0;background:var(--hi);color:var(--on)}
+.net{position:relative;height:184px}
+svg{position:absolute;inset:0;width:100%;height:100%}
+path{stroke:var(--fg);stroke-width:1.5px;fill:none;vector-effect:non-scaling-stroke}
+path.fat{stroke-width:6px}
+path,.b{opacity:clamp(0,min(var(--t) - var(--a) + 1,var(--b) + 1 - var(--t)),1)}
+.f,.cap p,.tabs span{opacity:clamp(0,min(var(--k) - var(--a) + 1,var(--b) + 1 - var(--k)),1)}
+.b{position:absolute;transform:translate(-50%,-50%);box-sizing:border-box;min-width:42px;height:32px;padding:0 4px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--fg);background:var(--bg)}
+.b.n{min-width:30px;padding:0 2px}
+.b.c{background:var(--c)}
+.b.d{background:var(--d)}
+.f{position:absolute;top:36px;height:124px;box-sizing:border-box;border:2px dashed var(--hi);border-radius:6px}
+.f b{position:absolute;left:50%;top:100%;transform:translate(-50%,-2px);padding:0 10px;border-radius:0 0 6px 6px;background:var(--hi);color:var(--on);white-space:nowrap}
+math{font-size:16px}
+.cap{position:relative;height:74px;margin-top:8px}
+.cap p{position:absolute;inset:0;margin:0;text-align:center}
+.cap b{display:block;font-size:18px;line-height:1.5}
+.cap b math{font-size:19px}
+.nav{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;margin:6px auto;overflow:hidden}
+.nav span{border:1px solid var(--sub);border-radius:4px;padding:5px 0;text-align:center}
+.nav i{font-style:normal}
+.h{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:translateX(calc(max(0,max(var(--i) - var(--k),var(--k) - var(--i)) - .5)*99999px))}
+.nav label{cursor:pointer}
+.play{position:absolute;left:34%;width:32%;top:0;bottom:0}
+.off,#auto:checked~.st .play{display:none}
+.sr:not(#auto):checked~.st .on{display:none}
+.sr:not(#auto):checked~.st .off{display:inline}
+.sr:focus-visible~.st .nav{outline:2px solid var(--hi);outline-offset:2px}
+.leg{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 20px;color:var(--sub);font-size:13px}
+.leg math{font-size:14px}
+.leg u{display:inline-block;width:24px;height:1.5px;margin-right:6px;vertical-align:middle;background:var(--fg)}
+.leg u.fat{height:6px}
+@media (prefers-reduced-motion:reduce){
+#auto:checked~.st{animation:none}
+.st{transition:none}
+.nav>span:nth-child(2),.pause{visibility:hidden}
+.play{display:none}
+}
+</style>
